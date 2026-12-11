@@ -58,14 +58,14 @@
         <slf4j.version>2.0.16</slf4j.version>
         <logback.version>1.5.18</logback.version>
 
-        <compiler-plugin.version>3.13.0</compiler-plugin.version>
-        <surefire.version>3.5.2</surefire.version>
-        <enforcer-plugin.version>3.5.0</enforcer-plugin.version>
-        <source-plugin.version>3.3.1</source-plugin.version>
-        <javadoc-plugin.version>3.11.2</javadoc-plugin.version>
-        <jar-plugin.version>3.4.2</jar-plugin.version>
+        <compiler-plugin.version>3.16.0</compiler-plugin.version>
+        <surefire.version>3.6.1</surefire.version>
+        <enforcer-plugin.version>3.7.0</enforcer-plugin.version>
+        <source-plugin.version>3.4.0</source-plugin.version>
+        <javadoc-plugin.version>3.12.0</javadoc-plugin.version>
+        <jar-plugin.version>3.5.1</jar-plugin.version>
         <invoker-plugin.version>3.10.1</invoker-plugin.version>
-        <spotless.version>2.44.2</spotless.version>
+        <spotless.version>3.12.0</spotless.version>
         <palantir-java-format.version>2.50.0</palantir-java-format.version>
         <cyclonedx-plugin.version>2.9.3</cyclonedx-plugin.version>
         <gpg-plugin.version>3.2.8</gpg-plugin.version>
