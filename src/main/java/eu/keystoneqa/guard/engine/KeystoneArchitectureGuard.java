@@ -30,9 +30,9 @@ final class KeystoneArchitectureGuard implements GuardGroup {
                     "step definitions do not call HTTP directly",
                     p -> KeystoneRules.stepsDoNotCallHttpDirectly(p.steps())),
             rule(
-                    "steps-do-not-use-playwright",
-                    "step definitions do not use Playwright",
-                    p -> KeystoneRules.stepsDoNotUsePlaywright(p.steps())),
+                    "steps-do-not-use-ui-driver",
+                    "step definitions do not use a UI driver",
+                    p -> KeystoneRules.stepsDoNotUseUiDriver(p.steps())),
             rule(
                     "domain-does-not-depend-on-steps",
                     "domain code does not depend on step definitions",

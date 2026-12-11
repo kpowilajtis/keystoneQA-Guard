@@ -6,9 +6,10 @@ sources:
   - docs/installation.md
   - docs/user-guide.md
   - docs/troubleshooting.md
+  - docs/configuration.md
   - src/it/guards-first
   - src/main/java/eu/keystoneqa/guard/engine/KeystoneGuardEngine.java
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Guard ordering
@@ -29,6 +30,11 @@ library.
 - **Guards first.** The guards get their own Surefire execution in `process-test-classes`, the phase before `test`,
   or their own Gradle task that `test` depends on. A guard failure then stops the build before the project's tests
   start ([guards-first Surefire execution](../decisions/guards-first-surefire-execution.md)).
+- **Guards first, tests anyway.** With `keystoneqa.guard.continue-on-failure=true` (on the command line or in
+  `junit-platform.properties`) a failing check is reported as a skipped test with its failure message and stays
+  failed in the guard report; the guard execution passes and `default-test` runs the project's tests. Configuration
+  errors still fail ([installation 3.4](../../docs/installation.md#34-run-the-guards-before-the-tests),
+  [configuration reference](../../docs/configuration.md#base-properties)).
 
 ## How the project uses it
 
@@ -71,9 +77,11 @@ covered by an automated test.
 
 ## Examples
 
-The [`guards-first`](../../src/it/guards-first/pom.xml) integration test runs three builds: with a failing guard the
+The [`guards-first`](../../src/it/guards-first/pom.xml) integration test runs four builds: with a failing guard the
 build stops in the `keystoneqa-guards` execution and `default-test` never starts; with the guards switched off, and
-with `-Dtest=OrderTest`, the guard execution runs first and `default-test` runs `OrderTest` exactly once
+with `-Dtest=OrderTest`, the guard execution runs first and `default-test` runs `OrderTest` exactly once; with
+`-Dkeystoneqa.guard.continue-on-failure=true` the failing check is skipped, its JSON result still says `FAIL`, and
+`default-test` runs `OrderTest` ([`verify.groovy`](../../src/it/guards-first/verify.groovy))
 ([integration tests](../sources/integration-tests.md)).
 
 ## See also

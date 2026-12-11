@@ -9,7 +9,7 @@ sources:
   - src/main/resources/META-INF/keystoneqa/keystoneqa-guards.schema.json
   - docs/configuration.md
   - docs/user-guide.md
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Severity
@@ -42,7 +42,8 @@ The "problems" are the same under `fail` and `warn`: new violations plus the
   ([`GuardEnforcer.java`](../../src/main/java/eu/keystoneqa/guard/enforcement/GuardEnforcer.java)).
 - **Engine.** For `off`, the engine writes an `OFF` result to the report and aborts the test, which JUnit reports as
   skipped; the violations are not computed. For `FAIL` it throws an `AssertionError` whose first line names the
-  severity and the rules file; for `WARN` it logs the summary and the problem list as a warning
+  severity and the rules file (or, with `keystoneqa.guard.continue-on-failure=true`, logs that message at error level and
+  aborts the test, so the build goes on while the report keeps `FAIL`); for `WARN` it logs the summary and the problem list as a warning
   ([`Enforcement.java`](../../src/main/java/eu/keystoneqa/guard/engine/Enforcement.java)).
 - **SARIF.** New violations of `fail` checks get level `error`, of `warn` checks level `warning`
   ([user guide §12](../../docs/user-guide.md#12-the-guard-report), [SARIF report](../entities/sarif-report.md)).
@@ -57,16 +58,14 @@ The user guide's order of options puts severity changes last
 - `off` - "The check does not apply to the project at all". It is "a team decision", visible as a skipped test that
   names the setting ([team practices](team-practices.md)).
 
+For `warn`, the [configuration reference](../../docs/configuration.md#severity-values) and the JSON Schema's
+definition of `severity`
+([`keystoneqa-guards.schema.json`](../../src/main/resources/META-INF/keystoneqa/keystoneqa-guards.schema.json))
+agree: violations are logged as a warning and reported in `target/keystoneqa-guards` (`report.html`, `report.md`,
+`report.sarif` at level `warning`, `checks/<check>.json`), but never fail the build.
+
 The `Severity` Javadoc describes the typical path of a new check on an existing suite: `warn`, then `fail` with a
 [baseline](baseline.md), then fix the baseline down to zero.
-
-> [!WARNING]
-> Contradiction: the JSON Schema's definition of `severity`
-> ([`keystoneqa-guards.schema.json`](../../src/main/resources/META-INF/keystoneqa/keystoneqa-guards.schema.json))
-> says `warn` is "reported in target/keystoneqa-guards/report.md only", while the
-> [configuration reference](../../docs/configuration.md#severity-values) says it is written to the log and the report,
-> the [user guide §12](../../docs/user-guide.md#12-the-guard-report) puts `warn` violations into `report.sarif` at level
-> `warning`, and `Enforcement.java` logs them as a warning.
 
 ## Examples
 

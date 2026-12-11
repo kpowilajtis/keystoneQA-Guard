@@ -16,7 +16,7 @@ All notable changes to `keystoneqa-guard` are documented here. The format follow
   header (with "Guard" in the Guard green) and the Guard favicon, all inlined. The report opens in a dark theme and has
   a light/dark toggle that remembers the reader's choice; print stays light. The README shows the logo.
 
-- 29 new checks, all defaulting to `fail` (adopt them with `-Dkeystoneqa.guard.baseline.update=true`):
+- 28 new checks, all defaulting to `fail` (adopt them with `-Dkeystoneqa.guard.baseline.update=true`):
   - `KeystoneGherkinGuard`: `gherkin.banned-phrases`, `single-when`, `max-steps`, `unique-scenario-names`,
     `scenario-outline-rows`, `no-empty-feature`, `title-case`, `background-size`.
   - `KeystoneReferenceGuard`: `references.path-matches-service`, `service-is-configured`, `personas-are-defined`,
@@ -48,9 +48,10 @@ All notable changes to `keystoneqa-guard` are documented here. The format follow
 - Environment files may be YAML (`<environment>.yml` or `.yaml`), flattened to dot-separated keys, as well as
   `.properties`. Violations name the actual file.
 - Published to Maven Central under the Apache License 2.0, with GPG signatures and a CycloneDX SBOM; no repository
-  declaration or token is needed any more.
-- GitHub Actions: CI on JDK 17, 21 and 25 (Linux and Windows), release to Maven Central on a version tag, CodeQL and
-  Dependabot. `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, issue and pull request templates.
+  declaration or token is needed any more. The jar contains `META-INF/LICENSE` and `META-INF/NOTICE`; `NOTICE` sets
+  the terms for the keystoneQA brand assets, which are not covered by the Apache License.
+- GitHub Actions: CI on JDK 17, 21 and 25 on Linux and JDK 21 on Windows, release to Maven Central on a version tag,
+  CodeQL and Dependabot. `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, issue and pull request templates.
 - Documented API stability and versioning policy (development guide).
 - Settings for the new checks in the `steps`, `gherkin`, `references` and `code` sections of `keystoneqa-guards.yml`
   (limits, phrase and API lists, naming rules, key templates), validated with their YAML path.
@@ -71,6 +72,16 @@ All notable changes to `keystoneqa-guard` are documented here. The format follow
   development guide. The README is now an overview with a quick start.
 
 ### Changed
+
+- `architecture.steps-do-not-use-playwright` is now `architecture.steps-do-not-use-ui-driver` and also keeps Selenium
+  WebDriver (`org.openqa.selenium..`) and Selenide (`com.codeborne.selenide..`) out of step definitions, besides
+  Playwright. Rename the key under `architecture.rules` and the check id in baselines and suppressions. The Java API
+  `KeystoneRules.stepsDoNotUsePlaywright` is now `stepsDoNotUseUiDriver`, with the packages in `UI_DRIVER_PACKAGES`.
+  The hint of `architecture.no-thread-sleep` no longer names Playwright only.
+- `references.perf-sla-matches-simulation` passes when there are no environment files (projects that keep their
+  configuration in Maven profiles or elsewhere), instead of reporting every simulation.
+- `-Dkeystoneqa.guard.baseline.update=true` drops the baseline sections of unknown (renamed or removed) checks with a
+  warning, instead of failing like the normal run; the file no longer has to be edited by hand.
 
 - Product name spelled `keystoneQA Guard` everywhere it is displayed: engine and guard display names (for example
   `keystoneQA Guard: features`), report titles, baseline header, SARIF tool name, Maven `name` and documentation.

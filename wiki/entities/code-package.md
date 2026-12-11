@@ -6,7 +6,7 @@ sources:
   - src/main/java/eu/keystoneqa/guard/code
   - src/main/java/eu/keystoneqa/guard/engine/KeystoneCodeGuard.java
   - docs/checks.md
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Code package
@@ -64,10 +64,8 @@ not counted either.
 The credential check only sees a literal that directly follows `=`: a field or variable initialiser, an assignment or
 an annotation attribute. A credential passed as a method argument (for example to a map) is not found.
 
-> [!WARNING]
-> Contradiction: the [checks reference](../../docs/checks.md#codetodo-has-issue) shows the violation
-> `TODO without an issue key: "// TODO poll the user service instead"`. `JavaSource` stores comment text without the
-> `//` marker, so `SourceChecks.todoHasIssue` quotes `"TODO poll the user service instead"`.
+`JavaSource` stores comment text without the `//` marker, so the message quotes `"TODO poll the user service
+instead"`, as the [checks reference](../../docs/checks.md#codetodo-has-issue) shows.
 
 ## Class checks
 

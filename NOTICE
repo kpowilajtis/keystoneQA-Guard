@@ -6,3 +6,8 @@ This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 The keystoneQA and keystoneQA Guard names, logos and icons (docs/images/brand/ and
 src/main/resources/META-INF/keystoneqa/report/*.svg) are brand assets of keystoneQA brand release 1.0.
 They are not licensed under the Apache License; no open-source license is granted to the brand artwork.
+
+You may use and redistribute the brand assets unmodified, only as part of this product (including its released
+jar) and of the reports it generates (for example report.html, which embeds the logo and the favicon), and to refer
+to keystoneQA Guard. Any other use, and any modification, requires prior written permission. Nothing here grants a
+trademark license.

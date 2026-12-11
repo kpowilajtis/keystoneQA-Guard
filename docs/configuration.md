@@ -146,6 +146,10 @@ the file and the YAML path or line:
 | Unquoted tag | `... - YAML reserves @, quote tags: "@api"` |
 | Root is not a mapping | `Invalid keystoneqa-guards.yml: the root must be a mapping of guard sections` |
 
+One leniency: where a list is expected (`tags`, `required-if`, `allowed-if`, `persona-keys`, `orphan-dirs`, ...), a
+single value is read as a one-element list, so `required-if: "@api"` means `required-if: ["@api"]`. The JSON Schema
+types these settings as arrays, so the editor still flags the single value; write lists to keep both quiet.
+
 ### Editor support (JSON Schema)
 
 The jar contains `META-INF/keystoneqa/keystoneqa-guards.schema.json` (JSON Schema draft-07, `$id`
@@ -396,7 +400,7 @@ of the project's layers (`..` matches any number of packages).
 | `no-java-util-logging` | `fail` | [`architecture.no-java-util-logging`](checks.md#architectureno-java-util-logging) |
 | `no-thread-sleep` | `fail` | [`architecture.no-thread-sleep`](checks.md#architectureno-thread-sleep) |
 | `steps-do-not-call-http` | `fail` | [`architecture.steps-do-not-call-http`](checks.md#architecturesteps-do-not-call-http) |
-| `steps-do-not-use-playwright` | `fail` | [`architecture.steps-do-not-use-playwright`](checks.md#architecturesteps-do-not-use-playwright) |
+| `steps-do-not-use-ui-driver` | `fail` | [`architecture.steps-do-not-use-ui-driver`](checks.md#architecturesteps-do-not-use-ui-driver) |
 | `domain-does-not-depend-on-steps` | `fail` | [`architecture.domain-does-not-depend-on-steps`](checks.md#architecturedomain-does-not-depend-on-steps) |
 | `perf-does-not-depend-on-cucumber` | `fail` | [`architecture.perf-does-not-depend-on-cucumber`](checks.md#architectureperf-does-not-depend-on-cucumber) |
 
@@ -441,7 +445,7 @@ Behaviour (expired, unused, precedence) is described in the [user guide](user-gu
 | `KeystoneFeatureGuard` | `features.tag-taxonomy`, `features.kebab-case-paths`, `steps.coverage`, `steps.no-unused`, `steps.no-near-duplicates`, `steps.cucumber-expressions-only`, `steps.parameter-types-registered`, `steps.max-length` |
 | `KeystoneGherkinGuard` | `gherkin.banned-phrases`, `gherkin.single-when`, `gherkin.max-steps`, `gherkin.unique-scenario-names`, `gherkin.scenario-outline-rows`, `gherkin.no-empty-feature`, `gherkin.title-case`, `gherkin.background-size` |
 | `KeystoneReferenceGuard` | `references.path-matches-service`, `references.service-is-configured`, `references.personas-are-defined`, `references.resources-exist`, `references.no-orphan-resources`, `references.environment-parity`, `references.perf-sla-matches-simulation`, `references.tag-targets` |
-| `KeystoneArchitectureGuard` | `architecture.static-fields-are-final`, `architecture.no-standard-streams`, `architecture.no-java-util-logging`, `architecture.no-thread-sleep`, `architecture.steps-do-not-call-http`, `architecture.steps-do-not-use-playwright`, `architecture.domain-does-not-depend-on-steps`, `architecture.perf-does-not-depend-on-cucumber` |
+| `KeystoneArchitectureGuard` | `architecture.static-fields-are-final`, `architecture.no-standard-streams`, `architecture.no-java-util-logging`, `architecture.no-thread-sleep`, `architecture.steps-do-not-call-http`, `architecture.steps-do-not-use-ui-driver`, `architecture.domain-does-not-depend-on-steps`, `architecture.perf-does-not-depend-on-cucumber` |
 | `KeystoneCodeGuard` | `code.forbidden-apis`, `code.naming`, `code.todo-has-issue`, `code.no-hardcoded-urls`, `code.no-hardcoded-credentials`, `code.no-test-order-dependency`, `code.assertions-library` |
 
 Check ids are used in suppressions, in the baseline, in the report and as test names in the Surefire reports.

@@ -4,7 +4,8 @@ type: source
 summary: The maintainers' guide; build commands and artifacts, project layout, dependency rules, test suites, adding a check, the versioning contract, releasing to Maven Central and CI.
 sources:
   - docs/development.md
-updated: 2026-12-09
+  - .github/workflows/ci.yml
+updated: 2026-12-11
 ---
 
 # Development guide
@@ -18,13 +19,16 @@ what CI runs.
 
 - **Requirements:** JDK 17+ (CI also builds on 21 and 25) and Maven 3.9+, both checked by `maven-enforcer-plugin`
   ([pom](pom.md)).
-- **Build** ([build](../../docs/development.md#build)): `mvn spotless:apply` formats with palantir-java-format (the
-  build fails on unformatted code); `mvn verify` runs unit, engine and architecture tests, Javadoc and the consumer
+- **Build** ([build](../../docs/development.md#build)): `mvn spotless:apply` formats with palantir-java-format
+  (`mvn verify` fails on unformatted code, except on JDK 25); `mvn verify` runs unit, engine and architecture tests, Javadoc and the consumer
   integration tests; `-Dinvoker.skip` leaves the integration tests out; `-Dinvoker.test=api-only` runs one;
   `mvn install -DskipTests` installs a local snapshot.
 - **Artifacts:** a reproducible jar (`project.build.outputTimestamp`) with `Automatic-Module-Name: eu.keystoneqa.guard`
   and `Implementation-Version` (reported by the engine to the JUnit Platform), sources jar, Javadoc jar, and a
-  CycloneDX SBOM of the runtime dependencies.
+  CycloneDX SBOM of the runtime dependencies. The Javadoc plugin uses doclint `all,-missing`: broken Javadoc (a bad
+  `{@link}`, malformed HTML) fails the build, missing Javadoc such as a missing `@param` does not. The SBOM is written
+  to `target/bom.json`, attached with the classifier `cyclonedx` and published as
+  `keystoneqa-guard-<version>-cyclonedx.json`.
 - **Project layout** ([project layout](../../docs/development.md#project-layout)): the packages `config`,
   `enforcement`, `engine`, `tags`, `gherkin`, `steps`, `references`, `code` and `architecture`, the engine
   registration under `META-INF/services`, `guards-defaults.yml` and the JSON Schema under `META-INF/keystoneqa`
@@ -54,33 +58,29 @@ what CI runs.
   token, GPG key and a `maven-central` GitHub environment with four secrets; each release sets the version, moves the
   `[Unreleased]` changelog entries, tags `v<version>` and lets the release workflow publish
   ([CI workflows](ci-workflows.md)). The release profile can be tried locally with `mvn -P release verify -Dgpg.skip`.
-- **CI** ([CI](../../docs/development.md#ci-githubworkflows)): a table of the four automation files (`ci.yml` also
-  lints the wiki), and recommended
+- **CI** ([CI](../../docs/development.md#ci-githubworkflows)): a table of the four automation files (`ci.yml`
+  runs `mvn verify` on JDK 17, 21 and 25 on Ubuntu and JDK 21 on Windows, with formatting checked on every JDK
+  except 25, where `-Dspotless.check.skip=true` is set because the Palantir formatter uses javac internals that
+  changed in JDK 25; it keeps integration-test logs on failure, and
+  lints the wiki in a second job; Dependabot groups updates and ignores JUnit and Cucumber majors), and recommended
   repository settings (protected `main`, secret scanning with push protection, private vulnerability reporting,
   Discussions).
 - **Project wiki** ([project wiki](../../docs/development.md#project-wiki)): introduces this wiki, its
   [schema](../AGENTS.md) and `wiki/tools/wiki.py`; changed sources are ingested in the same pull request, and CI lints
   the wiki. The layout also lists `wiki/` and the root `AGENTS.md` and `CLAUDE.md` for coding agents.
-- **Code conventions:** Spotless, `.editorconfig`, Javadoc on every public type and method, messages treated as user
+- **Code conventions:** Spotless, `.editorconfig`, Javadoc on every public type and method (doclint only fails the
+  build on broken Javadoc, so reviews check that it is there), messages treated as user
   documentation and covered by tests, records for configuration, no mutable static state.
 
 ## Key points
 
 - When a change affects what a consumer sees (messages, which checks run, the classpath), extend or add an
   integration test.
+- The integration-test table describes three builds of `guards-first` (failing guard, passing guards,
+  `-Dtest=OrderTest`); the project also runs a fourth build with `keystoneqa.guard.continue-on-failure=true`
+  ([`invoker.properties`](../../src/it/guards-first/invoker.properties), [integration tests](integration-tests.md)).
 - When `versions:set` does not update `project.build.outputTimestamp`, set it by hand to keep builds reproducible.
 - The schema URL on `main` is what projects reference; a release tag pins it.
-
-> [!WARNING]
-> Contradiction: the guide says the Javadoc plugin runs "with doclint: a broken `{@link}` or a missing `@param`
-> fails the build" and that "doclint enforces" Javadoc on every public type and method. [`pom.xml`](../../pom.xml)
-> configures `<doclint>all,-missing</doclint>` with the comment "missing Javadoc does not" fail the build
-> ([pom](pom.md)).
-
-> [!WARNING]
-> Contradiction: the artifact table names the SBOM `-cyclonedx.json` and its build file `target/bom.json` (the
-> release workflow attaches `target/bom.json`). The comment in [`pom.xml`](../../pom.xml) says the SBOM is
-> `target/keystoneqa-guard-<version>-cyclonedx.json`.
 
 ## Pages fed
 

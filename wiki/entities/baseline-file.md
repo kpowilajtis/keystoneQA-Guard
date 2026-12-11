@@ -9,7 +9,8 @@ sources:
   - docs/user-guide.md
   - docs/configuration.md
   - docs/troubleshooting.md
-updated: 2026-12-09
+  - CHANGELOG.md
+updated: 2026-12-11
 ---
 
 # Baseline file
@@ -58,8 +59,11 @@ The engine's [enforcement](enforcement.md) step loads the file for every check t
 ([`Enforcement.java`](../../src/main/java/eu/keystoneqa/guard/engine/Enforcement.java)):
 
 1. If the file contains a check id that the [guard config](guard-config.md) does not know (a renamed or removed
-   check), every check fails with `Invalid <file>: unknown check(s) [...] (known: [...]) - regenerate it with
-   -Dkeystoneqa.guard.baseline.update=true`. The code comment gives the reason: "its debt would silently disappear".
+   check), every check of a normal run fails with `Invalid <file>: unknown check(s) [...] (known: [...]) - regenerate
+   it with -Dkeystoneqa.guard.baseline.update=true`. The code comment gives the reason: "its debt would silently
+   disappear". With `-Dkeystoneqa.guard.baseline.update=true` the sections of unknown checks are dropped instead,
+   with the warning `<file>: dropping the baseline sections of unknown check(s) [...]`, "which ... shows the removal in
+   the diff".
 2. `GuardEnforcer` compares the check's violations with the check's entries: matching keys are *baselined*, entries
    with no matching violation are *stale* ([housekeeping problems](../concepts/housekeeping-problems.md)).
 3. With `-Dkeystoneqa.guard.baseline.update=true`, the engine re-reads the file (other checks may have rewritten their
@@ -69,19 +73,19 @@ The engine's [enforcement](enforcement.md) step loads the file for every check t
 
 Consequences of step 3, from the code: a check that passes loses its section; the file disappears with the last
 entry; sections of checks that are `off` or not run in this build are left as they are; suppressed violations are not
-recorded; expired and unused suppressions still count as problems after regeneration.
+recorded; expired and unused suppressions still count as problems after regeneration; sections of unknown check ids
+are dropped, so a renamed check's violations are recorded under its new id.
 
-> [!WARNING]
-> Contradiction: the error message for unknown check ids, the [user guide §9](../../docs/user-guide.md#9-the-baseline)
-> and the [troubleshooting guide](../../docs/troubleshooting.md#baseline-and-suppressions) say to regenerate the file
-> with `-Dkeystoneqa.guard.baseline.update=true`. In `Enforcement.java` the file is loaded and checked for unknown ids
-> before the update branch runs, so a run with `baseline.update=true` appears to fail with the same error; the
-> unknown section would have to be deleted by hand. Not verified by running it.
+The [user guide §9](../../docs/user-guide.md#9-the-baseline) and the
+[troubleshooting guide](../../docs/troubleshooting.md#baseline-and-suppressions) describe this: regenerate, then
+review the diff. A baseline file that is not valid YAML fails `Baseline.load` in the regeneration run as well, so it
+has to be deleted first and then regenerated. Until 2026-12-11 the regeneration run also failed on unknown check ids
+and the sections had to be deleted by hand; the [changelog](../../CHANGELOG.md#unreleased) records the change.
 
 ### Custom checks
 
 Projects that write [their own checks](../concepts/custom-checks.md) must not add their ids to this file, because it
-rejects unknown check ids; the user guide uses a separate file such as `project-guards-baseline.yml`
+rejects unknown check ids and a regeneration run would drop their sections; the user guide uses a separate file such as `project-guards-baseline.yml`
 ([user guide §13](../../docs/user-guide.md#13-writing-your-own-checks)).
 
 ## Configuration

@@ -8,7 +8,7 @@ sources:
   - src/main/java/eu/keystoneqa/guard/engine/KeystoneFeatureGuard.java
   - src/main/java/eu/keystoneqa/guard/engine/ProjectScan.java
   - src/main/resources/META-INF/keystoneqa/guards-defaults.yml
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Feature guard
@@ -35,10 +35,8 @@ explicitly but holds no feature files, every check fails with
 ([configuration](../../docs/configuration.md#base-properties)). The [Gherkin guard](gherkin-guard.md) uses the same
 condition.
 
-> [!WARNING]
-> Contradiction: [docs/checks.md](../../docs/checks.md#checks-reference) says "has feature files" means that
-> `keystoneqa.guard.features-dir` exists. `KeystoneFeatureGuard.applies()` and `ProjectScan.hasFeatureFiles` require
-> the default directory to exist *and* contain at least one `.feature` file, or the property to be set explicitly.
+The [checks reference](../../docs/checks.md#checks-reference) defines "has feature files" the same way: the
+property is set, or the default directory exists and contains at least one `.feature` file.
 
 Inputs beyond the feature files:
 

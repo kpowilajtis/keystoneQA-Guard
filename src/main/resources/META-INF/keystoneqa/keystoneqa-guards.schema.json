@@ -151,7 +151,7 @@
             "no-java-util-logging": { "description": "No java.util.logging; use SLF4J.", "$ref": "#/definitions/severity" },
             "no-thread-sleep": { "description": "No Thread.sleep; poll with a waiter.", "$ref": "#/definitions/severity" },
             "steps-do-not-call-http": { "description": "Step definitions do not use RestAssured directly.", "$ref": "#/definitions/severity" },
-            "steps-do-not-use-playwright": { "description": "Step definitions do not use Playwright directly.", "$ref": "#/definitions/severity" },
+            "steps-do-not-use-ui-driver": { "description": "Step definitions do not use a UI driver (Playwright, Selenium WebDriver, Selenide) directly.", "$ref": "#/definitions/severity" },
             "domain-does-not-depend-on-steps": { "description": "The domain layer does not depend on step definitions.", "$ref": "#/definitions/severity" },
             "perf-does-not-depend-on-cucumber": { "description": "Simulations depend neither on steps nor on Cucumber.", "$ref": "#/definitions/severity" }
           }
@@ -207,7 +207,7 @@
   },
   "definitions": {
     "severity": {
-      "description": "fail: violations fail the build. warn: reported in target/keystoneqa-guards/report.md only. off: check skipped.",
+      "description": "fail: violations fail the build. warn: violations are logged as a warning and reported in target/keystoneqa-guards (report.html, report.md, report.sarif at level warning, checks/<check>.json), but never fail the build. off: check skipped.",
       "enum": ["fail", "warn", "off"],
       "default": "fail"
     },

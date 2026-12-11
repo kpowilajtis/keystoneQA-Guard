@@ -4,7 +4,7 @@ type: source
 summary: How to add keystoneqa-guard to a Maven or Gradle project, run the guards first, verify the setup, wire up IDE and CI, upgrade and uninstall.
 sources:
   - docs/installation.md
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Installation manual
@@ -22,7 +22,9 @@ uninstalling, and a table of installation error messages.
   `.feature` files ([Java 17 baseline](../decisions/java-17-baseline.md),
   [Cucumber optional](../decisions/cucumber-optional.md)).
 - **Transitive dependencies:** `junit-platform-engine`, `junit-jupiter-api`, `archunit` (core, not the ArchUnit
-  JUnit engine), `jackson-databind` and `jackson-dataformat-yaml`, `slf4j-api`. The library never adds Cucumber,
+  JUnit engine), `jackson-databind` and `jackson-dataformat-yaml`, `slf4j-api`. `junit-jupiter-api` is there for the `DynamicTest`
+  helpers of the public building block `FeatureChecks`; `TestAbortedException` comes from `org.opentest4j`, which the
+  JUnit Platform brings. The library never adds Cucumber,
   AssertJ, a logging backend or `archunit-junit5` ([pom](pom.md)).
 - **Artifact** ([2](../../docs/installation.md#2-get-the-artifact)): Maven Central, no repository declaration or token.
   Proxies of Maven Central serve it too; air-gapped builds deploy the jar, sources jar and POM to an internal
@@ -39,15 +41,17 @@ uninstalling, and a table of installation error messages.
   its own properties, rules file, baseline and report; share the version through `<dependencyManagement>`.
 - **Guards first** ([3.4](../../docs/installation.md#34-run-the-guards-before-the-tests)): a separate Surefire
   execution `keystoneqa-guards` in `process-test-classes` with `includeJUnit5Engines`, its own `reportsDirectory`
-  and `failIfNoSpecifiedTests=false`; `default-test` excludes the engine. See
+  and `failIfNoSpecifiedTests=false`; `default-test` excludes the engine. With
+  `-Dkeystoneqa.guard.continue-on-failure=true` failing checks are reported as skipped, stay failed in the guard
+  report, and `default-test` still runs the project's tests. See
   [guard ordering](../concepts/guard-ordering.md), the
   [decision](../decisions/guards-first-surefire-execution.md) and the
   [checksum collision](../gotchas/surefire-checksum-collision.md).
 - **Gradle** ([4](../../docs/installation.md#4-add-the-dependency-gradle)): detected when the project has a
   `build.gradle(.kts)` and no `pom.xml`; compiled tests are read from `build/classes/java/test` and the report goes to
   `build/keystoneqa-guards`. Gradle does not forward `-D` options to the test JVM
-  ([gotcha](../gotchas/gradle-ignores-command-line-properties.md)). Guards first is a separate `Test` task with
-  `includeEngines("keystoneqa-guards")` that `test` depends on; on Gradle 9 it needs
+  ([gotcha](../gotchas/gradle-ignores-command-line-properties.md)). Guards first is a separate `Test` task (`keystoneGuards`, described as
+  "Runs the keystoneQA guards.") with `includeEngines("keystoneqa-guards")` that `test` depends on; on Gradle 9 it needs
   `failOnNoDiscoveredTests = false` ([gotcha](../gotchas/gradle-9-no-discovered-tests.md)). Gradle is not covered by
   an automated test.
 - **Base properties** ([5](../../docs/installation.md#5-base-properties)) live in `junit-platform.properties`; only
@@ -56,12 +60,15 @@ uninstalling, and a table of installation error messages.
   runs with severity `fail`), required with at least a tag taxonomy for projects with feature files
   ([rules file](../entities/rules-file.md)).
 - **Verify** ([7](../../docs/installation.md#7-verify-the-installation)): the guards show up in the Surefire output as
-  test classes `eu.keystoneqa.guard.engine.Keystone*Guard`, `TEST-...KeystoneArchitectureGuard.xml` exists, and so
+  test classes `eu.keystoneqa.guard.engine.Keystone*Guard` (8 tests each for the feature, Gherkin, reference and
+  architecture guards, 7 for the code guard), `TEST-...KeystoneArchitectureGuard.xml` exists, and so
   does `target/keystoneqa-guards/report.html`. A checklist covers the guards not appearing.
 - **IDE** ([8](../../docs/installation.md#8-ide-setup)): no plugin; the guards run when a module, package or class is
-  run, not for a single method. `-D` options of Maven do not reach IDE runs. The JSON Schema in the jar gives
+  run, not for a single method, and appear under the *keystoneQA Guard* engine with their display names
+  (*keystoneQA Guard: features*, *gherkin*, *references*, *architecture*, *code*). `-D` options of Maven do not reach IDE runs. The JSON Schema in the jar gives
   editor support for `keystoneqa-guards.yml` ([guard config](../entities/guard-config.md)).
-- **CI** ([9](../../docs/installation.md#9-ci-pipeline)): no pipeline change needed; examples for GitHub Actions with
+- **CI** ([9](../../docs/installation.md#9-ci-pipeline)): no pipeline change needed; the report is written in four forms (`report.html`,
+  `report.md`, `report.sarif`, `checks/<check>.json`); examples for GitHub Actions with
   SARIF upload and GitLab CI with a JUnit report ([CI integration](../concepts/ci-integration.md)).
 - **Upgrading** ([10](../../docs/installation.md#10-upgrading)): read the changelog, change the version, run
   `mvn test`. Semantic Versioning, with breaking changes allowed in minor versions before `1.0.0`. Moving from the
@@ -69,8 +76,8 @@ uninstalling, and a table of installation error messages.
   properties and file names are unchanged.
 - **Disabling** ([11](../../docs/installation.md#11-disabling-and-uninstalling)): `-Dkeystoneqa.guard.enabled=false`
   for one run, `off` for one check, the property in `junit-platform.properties` for the whole project.
-- **Installation problems** ([12](../../docs/installation.md#12-installation-problems)): artifact not found,
-  `UnsupportedClassVersionError` (class file version 61.0, a JDK older than 17), mixed JUnit Platform versions
+- **Installation problems** ([12](../../docs/installation.md#12-installation-problems)): artifact not found (wrong version,
+  offline build, or a proxy that does not mirror Maven Central), `UnsupportedClassVersionError` (class file version 61.0, a JDK older than 17), mixed JUnit Platform versions
   ([gotcha](../gotchas/junit-platform-version-mismatch.md)), missing Cucumber, missing glue, missing rules file.
 
 ## Key points
@@ -81,28 +88,9 @@ uninstalling, and a table of installation error messages.
   JUnit XML to `target/surefire-reports/keystoneqa-guards/`, so CI collectors need
   `target/surefire-reports/**/TEST-*.xml`.
 - Never run `-Dkeystoneqa.guard.baseline.update=true` in CI ([baseline](../concepts/baseline.md)).
-
-> [!WARNING]
-> Contradiction: the sample output in [installation 7](../../docs/installation.md#7-verify-the-installation) shows
-> `Tests run: 7` for `KeystoneReferenceGuard`, while the [README](../../README.md) lists 8 `references.*` checks,
-> `KeystoneReferenceGuard` defines 8 rules, and the `cucumber-compliant` integration test asserts `tests="8"`
-> ([`verify.groovy`](../../src/it/cucumber-compliant/verify.groovy)).
-
-> [!WARNING]
-> Contradiction: the transitive-dependency table says `junit-jupiter-api` is there "for `TestAbortedException` and
-> the public building blocks". The comment in [`pom.xml`](../../pom.xml) says it is only for the `DynamicTest`
-> helpers of `FeatureChecks`, and the engine imports `TestAbortedException` from `org.opentest4j`, not from Jupiter
-> ([`Enforcement.java`](../../src/main/java/eu/keystoneqa/guard/engine/Enforcement.java)).
-
-> [!WARNING]
-> Contradiction: [troubleshooting](../../docs/troubleshooting.md) says the installation manual covers "401/403"
-> errors, but [installation 12](../../docs/installation.md#12-installation-problems) has no such entry; with Maven
-> Central no token is needed ([changelog](changelog.md) removed the GitLab registry).
-
-> [!NOTE]
-> Open question: section 9 says the guards write "three reports" but its table lists four outputs
-> (`report.html`, `report.md`, `report.sarif`, `checks/<check>.json`). The sources do not say whether the JSON files
-> are counted as a report.
+- `keystoneqa.guard.continue-on-failure=true` (command line or `junit-platform.properties`) is the documented way to
+  run the tests even when a guard fails; configuration errors still fail
+  ([configuration reference](docs-configuration.md), [guard ordering](../concepts/guard-ordering.md)).
 
 ## Pages fed
 

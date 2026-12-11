@@ -8,7 +8,8 @@ sources:
   - docs/checks.md
   - docs/development.md
   - src/main/java/eu/keystoneqa/guard
-updated: 2026-12-09
+  - NOTICE
+updated: 2026-12-11
 ---
 
 # Overview
@@ -81,7 +82,9 @@ JUnit Platform ──ServiceLoader──► KeystoneGuardEngine ──► guard 
 
 By default the guards run in the same Surefire execution as the tests, in no guaranteed order; a separate
 execution runs them first and stops the build before the tests ([guard ordering](concepts/guard-ordering.md),
-[how-to](questions/run-guards-before-tests.md)). CI publishes the reports and uploads SARIF
+[how-to](questions/run-guards-before-tests.md)). With `keystoneqa.guard.continue-on-failure=true` a failing check is
+reported to JUnit as skipped, so the build and the tests go on while the reports keep it as `FAIL`
+([guard settings](entities/guard-settings.md)). CI publishes the reports and uploads SARIF
 ([CI integration](concepts/ci-integration.md)). The [gotchas](index.md#gotchas) collect the traps found while
 building this.
 
@@ -90,10 +93,15 @@ building this.
 Plans 1, 2, 4 and 5 of [the roadmap](concepts/roadmap.md) are implemented; quarantine governance, API contract
 coverage and report improvements are planned.
 
-## Contradictions on record
+## Contradictions and open questions
 
-Several pages record places where the documentation and the code disagree; `python wiki/tools/wiki.py search
-contradiction` lists them. They are candidates for documentation fixes.
+The doc-versus-code contradictions that earlier ingests recorded were resolved in the sources; no contradiction is on
+record at the moment. The known limitation recorded earlier is resolved: `-Dkeystoneqa.guard.baseline.update=true` now
+drops the sections of unknown check ids with a warning instead of failing; only a baseline that is not valid YAML still
+has to be deleted before it is regenerated ([baseline file](entities/baseline-file.md)). The keystoneQA brand assets are not under the Apache License, but
+`NOTICE`, which ships in `META-INF` of the jar, allows their unmodified redistribution as part of the jar and of the
+generated reports ([community files](sources/community-files.md), [HTML report](entities/html-report.md)). Gaps the
+sources do not answer are recorded as open questions; `python wiki/tools/wiki.py search open question` lists them.
 
 ## See also
 

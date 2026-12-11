@@ -5,7 +5,7 @@ summary: How to design tags for UI (and mixed API and UI) suites, and which chec
 sources:
   - docs/user-guide.md
   - docs/checks.md
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Tagging UI tests
@@ -39,8 +39,9 @@ Three things make UI tags more than labels:
 2. **Mixed suites.** A `layer` group (`@api`, `@ui`, `@e2e`) on every feature decides which other groups apply:
    `required-if` makes `page` mandatory for `@ui`, `allowed-if` keeps `endpoint` out of UI features and `browser` out
    of API features.
-3. **Layering of UI code.** The [Architecture guard](../entities/architecture-guard.md) keeps Playwright out of step
-   definitions (`architecture.steps-do-not-use-playwright`), so page objects stay in the domain layer.
+3. **Layering of UI code.** The [Architecture guard](../entities/architecture-guard.md) keeps Playwright, Selenium
+   WebDriver and Selenide out of step definitions (`architecture.steps-do-not-use-ui-driver`), so page objects stay in
+   the domain layer.
 
 ## Pages used
 

@@ -25,7 +25,7 @@ public record ArchitectureConfig(Packages packages, Rules rules) {
      * @param noJavaUtilLogging no {@code java.util.logging}; use SLF4J
      * @param noThreadSleep no {@code Thread.sleep}; poll with a waiter
      * @param stepsDoNotCallHttp step definitions do not use RestAssured directly
-     * @param stepsDoNotUsePlaywright step definitions do not use Playwright directly
+     * @param stepsDoNotUseUiDriver step definitions do not use Playwright, Selenium or Selenide directly
      * @param domainDoesNotDependOnSteps the domain layer does not depend on step definitions
      * @param perfDoesNotDependOnCucumber simulations depend neither on step definitions nor on Cucumber
      */
@@ -35,7 +35,7 @@ public record ArchitectureConfig(Packages packages, Rules rules) {
             Severity noJavaUtilLogging,
             Severity noThreadSleep,
             Severity stepsDoNotCallHttp,
-            Severity stepsDoNotUsePlaywright,
+            Severity stepsDoNotUseUiDriver,
             Severity domainDoesNotDependOnSteps,
             Severity perfDoesNotDependOnCucumber) {}
 }

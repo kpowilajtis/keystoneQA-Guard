@@ -1,14 +1,14 @@
 # Troubleshooting
 
-Find the symptom or the exact message. Installation problems (artifact not found, 401/403, JDK version, JUnit
-versions) are in the [installation manual](installation.md#12-installation-problems).
+Find the symptom or the exact message. Installation problems (artifact not found, JDK version, JUnit versions) are in
+the [installation manual](installation.md#12-installation-problems). Maven Central needs no account or token.
 
 ## The guards do not run
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| No `keystoneQA Guard: ...` tests in the output at all | The dependency is missing in the module, or `keystoneqa.guard.enabled=false` is set somewhere (`junit-platform.properties`, `-D`, Surefire `configurationParameters`) | `mvn dependency:tree -Dincludes=eu.keystoneqa`; search for `keystoneqa.guard.enabled` |
-| Only `KeystoneArchitectureGuard` and `KeystoneCodeGuard` run | No `src/test/resources/features` (or the configured `features-dir`): the feature, Gherkin and reference guards are only contributed for projects with feature files (the reference guard also for projects with environment files) | Expected for API-only projects. Otherwise set `keystoneqa.guard.features-dir` |
+| No `Keystone*Guard` tests in the Maven output at all (in the IDE: no *keystoneQA Guard: ...* entries) | The dependency is missing in the module, or `keystoneqa.guard.enabled=false` is set somewhere (`junit-platform.properties`, `-D`, Surefire `configurationParameters`) | `mvn dependency:tree -Dincludes=eu.keystoneqa`; search for `keystoneqa.guard.enabled` |
+| Only `KeystoneArchitectureGuard` and `KeystoneCodeGuard` run | No `.feature` file in `src/test/resources/features` and no `keystoneqa.guard.features-dir` set: the feature, Gherkin and reference guards are only contributed for projects with feature files (the reference guard also for projects with a `src/test/resources/environments` directory) | Expected for API-only projects. Otherwise set `keystoneqa.guard.features-dir` |
 | Only `KeystoneFeatureGuard`, `KeystoneGherkinGuard` and `KeystoneReferenceGuard` run | No `target/test-classes`: the project has no compiled test code | Expected for feature-only modules |
 | `mvn test -Dtest=OrderTest` runs no guard | `-Dtest` filters the guards like any test class | Add them: `-Dtest='OrderTest,Keystone*'` |
 | `mvn test -Dtest='Keystone*'` runs nothing (`No tests were executed!` or no tests at all) | Surefire starts the test engines only when one of the project's own test classes matches `-Dtest` | Add a project test class to the pattern, or run plain `mvn test` |
@@ -119,7 +119,10 @@ Good news: debt was fixed. Remove the listed entries, or regenerate the file and
 committing it, like any other change.
 
 **`Invalid <baseline file>: unknown check(s) [...]`.**
-The baseline contains a check id that does not exist (a typo, or an id from a newer or older version). Regenerate it.
+The baseline contains a check id that does not exist (a typo, or an id from a newer or older version). Regenerate with
+`mvn test -Dkeystoneqa.guard.baseline.update=true`: the sections of unknown checks are dropped (logged as a warning)
+and the current violations are recorded under the current ids. Review the diff. When the file is not valid YAML
+(`Invalid <baseline file>: ...`), delete it first, then regenerate.
 
 **A violation is still reported although I added a suppression.**
 - `until` is in the past: the suppression is expired and no longer applies (`N suppression(s) expired`).
@@ -148,8 +151,9 @@ keeps its old result. Compare the *Evaluated* column, or run `mvn clean test`.
 
 1. Look for the summary line each check logs through SLF4J (`<check>: STATUS (severity x) - n new, ...`). It is
    visible when the project has an SLF4J binding, such as Logback, on the test classpath.
-2. Run the module or test package in the IDE; the guards appear as *keystoneQA Guard: features* and
-   *keystoneQA Guard: architecture* with one test per check.
+2. Run the module or test package in the IDE; the guards appear as *keystoneQA Guard: features*, *gherkin*,
+   *references*, *architecture* and *code* (their display names; Maven prints the class names, such as
+   `KeystoneFeatureGuard`) with one test per check.
 3. Open an [issue](https://github.com/keystoneqa/keystoneqa-guard/issues/new/choose) with the library version,
    the full message, `junit-platform.properties` and `keystoneqa-guards.yml`, or ask in
    [Discussions](https://github.com/keystoneqa/keystoneqa-guard/discussions).

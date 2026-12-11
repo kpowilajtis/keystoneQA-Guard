@@ -78,7 +78,7 @@ architecture:
     no-java-util-logging: fail
     no-thread-sleep: fail
     steps-do-not-call-http: fail
-    steps-do-not-use-playwright: fail
+    steps-do-not-use-ui-driver: fail
     domain-does-not-depend-on-steps: fail
     perf-does-not-depend-on-cucumber: fail
 code:

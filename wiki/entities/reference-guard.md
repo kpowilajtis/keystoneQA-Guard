@@ -9,7 +9,7 @@ sources:
   - src/main/java/eu/keystoneqa/guard/engine/KeystoneReferenceGuard.java
   - src/main/java/eu/keystoneqa/guard/engine/ProjectScan.java
   - src/main/resources/META-INF/keystoneqa/guards-defaults.yml
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Reference guard
@@ -36,17 +36,16 @@ feature files: the project scan returns no features when the default features di
 environments when the default environments directory is missing. A directory set explicitly that does not exist
 fails the checks that read it (`No directory <dir>, the directory configured as keystoneqa.guard.environments-dir; ...`).
 
-> [!WARNING]
-> Contradiction: [docs/checks.md](../../docs/checks.md#checks-reference) says "has feature files" means that
-> `keystoneqa.guard.features-dir` exists. `KeystoneReferenceGuard.applies()` uses `ProjectScan.hasFeatureFiles`,
-> which also requires at least one `.feature` file in the default directory (the environments directory only has to
-> exist).
+The [checks reference](../../docs/checks.md#checks-reference) states the same condition: the project has feature
+files (property set, or at least one `.feature` file in the default directory) or environment files (property set,
+or the default directory exists).
 
 Inputs: the parsed features, the test sources (`keystoneqa.guard.test-sources`), the test resources
 (`keystoneqa.guard.test-resources`) and every `<environment>.properties`, `.yml` or `.yaml` file in the environments
 directory, YAML flattened to dot-separated keys. `perf-sla-matches-simulation` reads the compiled test classes if they
 exist (`classesIfPresent`); `tag-targets` imports them only when an entry has a `class-name`. A check whose input does
-not exist (no service tags, no environment files, no simulations) passes. See
+not exist (no service tags, no environment files, no simulations) passes; that includes `perf-sla-matches-simulation`
+without environment files, which then does not verify SLAs kept elsewhere (Maven profiles, system properties). See
 [environments, services and personas](../concepts/environments-services-personas.md).
 
 ## Checks

@@ -9,7 +9,8 @@ sources:
   - src/main/java/eu/keystoneqa/guard/engine/KeystoneArchitectureGuard.java
   - src/main/java/eu/keystoneqa/guard/engine/GuardSettings.java
   - src/main/resources/META-INF/keystoneqa/guards-defaults.yml
-updated: 2026-12-09
+  - PLANS.md
+updated: 2026-12-11
 ---
 
 # Architecture guard
@@ -31,10 +32,9 @@ as `keystoneQA Guard: architecture`. The rules themselves are in `KeystoneRules`
 [code guard](code-guard.md) uses the same condition. An explicitly configured directory that does not exist fails
 every check with `No compiled test classes in <dir>, the directory configured as keystoneqa.guard.test-classes; ...`.
 
-> [!WARNING]
-> Contradiction: [docs/checks.md](../../docs/checks.md#checks-reference) gives the default of
-> `keystoneqa.guard.test-classes` as `target/test-classes` only. `GuardSettings.testClasses()` and
-> [docs/configuration.md](../../docs/configuration.md#base-properties) use `build/classes/java/test` in Gradle projects.
+The [checks reference](../../docs/checks.md#checks-reference) gives the same defaults ("has compiled test classes":
+the property is set, or Maven `target/test-classes` or Gradle `build/classes/java/test` exists), as do the
+`GuardSettings` Javadoc and the [engine package documentation](../../src/main/java/eu/keystoneqa/guard/engine/package-info.java).
 
 ## Configuration
 
@@ -63,7 +63,7 @@ All severities default to `fail` in
 | [`architecture.no-java-util-logging`](../../docs/checks.md#architectureno-java-util-logging) | no java.util.logging | Uses of `java.util.logging` | `fail` | all classes |
 | [`architecture.no-thread-sleep`](../../docs/checks.md#architectureno-thread-sleep) | no Thread.sleep | Calls to `Thread.sleep(long)` | `fail` | all classes |
 | [`architecture.steps-do-not-call-http`](../../docs/checks.md#architecturesteps-do-not-call-http) | step definitions do not call HTTP directly | Step classes using `io.restassured.RestAssured`, `io.restassured.specification..` or `io.restassured.builder..` (response assertions stay allowed) | `fail` | `steps` |
-| [`architecture.steps-do-not-use-playwright`](../../docs/checks.md#architecturesteps-do-not-use-playwright) | step definitions do not use Playwright | Step classes depending on `com.microsoft.playwright..` | `fail` | `steps` |
+| [`architecture.steps-do-not-use-ui-driver`](../../docs/checks.md#architecturesteps-do-not-use-ui-driver) | step definitions do not use a UI driver | Step classes depending on `com.microsoft.playwright..`, `org.openqa.selenium..` or `com.codeborne.selenide..` | `fail` | `steps` |
 | [`architecture.domain-does-not-depend-on-steps`](../../docs/checks.md#architecturedomain-does-not-depend-on-steps) | domain code does not depend on step definitions | Domain classes depending on the steps package or `io.cucumber..` | `fail` | `domain`, `steps` |
 | [`architecture.perf-does-not-depend-on-cucumber`](../../docs/checks.md#architectureperf-does-not-depend-on-cucumber) | performance code does not depend on steps or Cucumber | Perf classes depending on the steps package or `io.cucumber..` | `fail` | `perf`, `steps` |
 
@@ -81,6 +81,11 @@ Method <com.example.steps.CheckoutSteps.aRegisteredUser()> calls method <java.la
 The checks reference quotes the reason of each rule (*Because:*), for example "use SLF4J" for
 `no-standard-streams` and "HTTP calls belong to domain API clients - steps only express intent" for
 `steps-do-not-call-http`.
+
+`steps-do-not-call-http` covers RestAssured only. Other HTTP clients (OkHttp, the JDK `HttpClient`, Spring
+`WebClient`) are not covered; a configurable client list is a plan, not a feature
+([checks reference](../../docs/checks.md#architecturesteps-do-not-call-http),
+[PLANS.md §9](../../PLANS.md#9-configurable-http-clients-for-steps), [roadmap](../concepts/roadmap.md)).
 
 ## Where in the code
 

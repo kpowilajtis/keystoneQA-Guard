@@ -10,7 +10,7 @@ sources:
   - src/main/java/eu/keystoneqa/guard/engine/KeystoneGuardEngine.java
   - src/main/java/eu/keystoneqa/guard/engine/ProjectScan.java
   - src/main/resources/META-INF/keystoneqa/guards-defaults.yml
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Code guard
@@ -40,12 +40,10 @@ It reads two inputs ([docs/checks.md](../../docs/checks.md#code-checks)):
 Even the three source checks run only when the compiled test classes exist, because `applies()` looks at the test
 classes directory alone.
 
-> [!WARNING]
-> Contradiction: the Javadoc of
-> [`KeystoneGuardEngine`](../../src/main/java/eu/keystoneqa/guard/engine/KeystoneGuardEngine.java) says "an API-only
-> project without feature files gets the architecture guard only". `KeystoneCodeGuard.applies()` uses the same
-> condition as the architecture guard, so such a project also gets the code guard (and the
-> [reference guard](reference-guard.md) when it has an environments directory).
+The [`KeystoneGuardEngine`](../../src/main/java/eu/keystoneqa/guard/engine/KeystoneGuardEngine.java) Javadoc, the
+[README](../../README.md) and the [user guide](../../docs/user-guide.md#1-concepts) agree: an API-only project without
+feature files gets the architecture and code guards, plus the [reference guard](reference-guard.md) when it has an
+environments directory.
 
 ## Checks
 
@@ -82,7 +80,7 @@ with the source path and line. Examples from [docs/checks.md](../../docs/checks.
 ```
 Method <com.example.steps.OrderSteps.today()> calls constructor <java.util.Date.<init>()> in (OrderSteps.java:18) - use java.time (Instant, LocalDate) with an injectable Clock
 Class <com.example.api.OrderSteps> is named *Steps but does not reside in a package matching '..steps..' in (OrderSteps.java:0) - move or rename it (code.naming-rules)
-com/example/steps/CheckoutSteps.java:11 TODO without an issue key: "// TODO poll the user service instead"
+com/example/steps/CheckoutSteps.java:11 TODO without an issue key: "TODO poll the user service instead"
 com/example/steps/LoginSteps.java:12 'ADMIN_PASSWORD' is assigned a string literal - read credentials from the environment or a secret store
 Class <com.example.OrderTest> is annotated with @TestMethodOrder in (OrderTest.java:0) - tests must not depend on their order
 ```

@@ -6,7 +6,8 @@ sources:
   - docs/installation.md
   - docs/troubleshooting.md
   - README.md
-updated: 2026-12-09
+  - docs/configuration.md
+updated: 2026-12-11
 ---
 
 # CI integration
@@ -39,7 +40,7 @@ when a guard fails. The job needs `security-events: write`. Code scanning is fre
 repositories need GitHub Advanced Security, otherwise keep the artifact and open `report.html`.
 
 **GitLab CI** (documented example): `mvn --batch-mode verify` in a Maven 3.9 / Temurin 21 image, artifacts
-`when: always` with `target/keystoneqa-guards/` exposed as the guard report, and `reports: junit:
+`when: always` with `target/keystoneqa-guards/` exposed as `keystoneqa guard report`, and `reports: junit:
 target/surefire-reports/TEST-*.xml` so the guards appear in the merge request test widget.
 
 Rules:
@@ -49,6 +50,9 @@ Rules:
   ([guard ordering](guard-ordering.md)).
 - **Never update the baseline in CI.** `-Dkeystoneqa.guard.baseline.update=true` is a reviewed change made on a
   developer machine ([baseline](baseline.md)).
+- **continue-on-failure hides failures from the job.** With `keystoneqa.guard.continue-on-failure=true` a failing
+  check is a skipped test and the job does not fail on it; the failure is only in the log (error level) and in the
+  guard reports, which still show it as failed ([configuration reference](../../docs/configuration.md#base-properties)).
 - **Failsafe** runs the guards a second time in `mvn verify` unless switched off for Failsafe
   ([Failsafe runs the guards twice](../gotchas/failsafe-runs-guards-twice.md)).
 - **Stale results.** The report is built from `checks/*.json`, which survive until `mvn clean`; in a workspace that
@@ -59,10 +63,6 @@ Rules:
 
 The SARIF paths are relative to the project, and the HTML links relative to the report; the `cucumber-drifting`
 integration test checks both ([integration tests](../sources/integration-tests.md)).
-
-> [!NOTE]
-> Open question: installation 9 says the guards write "three reports" and then lists four outputs, counting
-> `checks/<check>.json`. The sources do not say whether the JSON files count as a report.
 
 ## See also
 

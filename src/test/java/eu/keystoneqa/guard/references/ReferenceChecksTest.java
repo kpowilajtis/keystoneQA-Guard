@@ -201,6 +201,16 @@ class ReferenceChecksTest {
                         List.of(CheckoutLoadSimulation.class.getName())))
                 .as("simulations are also found by base class")
                 .anySatisfy(v -> assertThat(v).contains("no perf.checkout-load-simulation.sla.* keys"));
+        assertThat(ReferenceChecks.perfSlaMatchesSimulation(
+                        classes,
+                        "..perf..",
+                        Map.of(),
+                        "environments",
+                        "perf.{simulation}.sla.",
+                        "Simulation",
+                        List.of()))
+                .as("without environment files there is nothing to compare")
+                .isEmpty();
     }
 
     @Test

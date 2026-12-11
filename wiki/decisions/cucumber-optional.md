@@ -11,7 +11,7 @@ sources:
   - src/main/java/eu/keystoneqa/guard/engine/ProjectScan.java
   - src/it/api-only
   - src/it/features-without-cucumber
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Cucumber optional
@@ -24,10 +24,12 @@ optional dependency".
 ## Context
 
 - The library serves JUnit 5 projects "with or without Cucumber" ([README](../sources/readme.md)). An API-only
-  project gets only the architecture and code guards and "needs neither Cucumber nor any configuration".
+  project gets the architecture and code guards (plus the reference guard when it has an environments directory)
+  and "needs neither Cucumber nor any configuration".
 - Only two checks need Cucumber at run time: `steps.coverage` and `steps.no-unused` run a Cucumber dry-run
   ([installation 3.1](../../docs/installation.md#31-cucumber-projects),
-  [feature guard](../entities/feature-guard.md)).
+  [feature guard](../entities/feature-guard.md)); the comment on the optional dependency in
+  [`pom.xml`](../../pom.xml) says the same ([pom](../sources/pom.md)).
 - The development guide states the rule as "it must never reach an API-only consumer"
   ([dependency rules](../../docs/development.md#dependency-rules)), next to the same rule for logging backends,
   AssertJ and `archunit-junit5`: consumers choose those.
@@ -62,11 +64,6 @@ optional dependency".
 
 The sources describe the earlier state only implicitly: the changelog lists Cucumber becoming optional under
 *Changed*, together with "leaner transitive dependencies".
-
-> [!WARNING]
-> Contradiction: the [`pom.xml`](../../pom.xml) comment on the optional dependency says "only steps.coverage needs
-> it"; the installation manual, troubleshooting and the `features-without-cucumber` test say `steps.coverage` and
-> `steps.no-unused` both need it ([pom](../sources/pom.md)).
 
 ## See also
 

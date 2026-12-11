@@ -1,12 +1,12 @@
 ---
 title: Roadmap
 type: concept
-summary: What is implemented and what is planned for the guards; four roadmap sections shipped as 28 checks, quarantine governance, API contract coverage, report trends and build-level rules still proposed.
+summary: What is implemented and what is planned for the guards; four roadmap sections shipped as 28 checks, quarantine governance, configurable HTTP clients, API contract coverage, report trends and build-level rules still proposed.
 sources:
   - PLANS.md
   - CHANGELOG.md
   - docs/development.md
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Roadmap
@@ -27,8 +27,10 @@ marked *proposed* is a plan, not something the library does.
 | 6 | API contract coverage, `contract.*` | Proposed | — |
 | 7 | Report and feedback | SARIF implemented; the rest proposed | [SARIF report](../entities/sarif-report.md) |
 | 8 | Outside keystoneqa-guard (build and platform) | Proposed, not part of the library | — |
+| 9 | Configurable HTTP clients for steps | Proposed | [Architecture guard](../entities/architecture-guard.md) (RestAssured only today) |
 
-The implemented sections add up to 28 checks; with the 11 earlier ones that makes the 39 checks of the
+The implemented sections add up to 28 checks, the number [`CHANGELOG.md`](../../CHANGELOG.md) also announces
+([changelog](../sources/changelog.md)); with the 11 earlier ones that makes the 39 checks of the
 [checks reference](../sources/docs-checks.md).
 
 ## How the project uses it
@@ -55,10 +57,14 @@ When a check is added it is removed from `PLANS.md`, and the release is a minor 
 1. **Quarantine governance (§3):** `@quarantine` needs an issue key and an `@until` date, a budget of quarantined
    scenarios, `@wip` rejected on the default branch, reasons on `@Disabled` and `@Ignore`, and a quarantine section in
    `report.md`.
-2. **maven-enforcer rules and version alignment (§8)** in consumer POMs.
-3. **OpenAPI coverage (§6):** `@endpoint_` tags mapped to operations of local OpenAPI specs (no network), coverage per
+2. **Configurable HTTP clients (§9):** `architecture.steps-do-not-call-http` covers RestAssured only; a planned
+   `architecture.http-client-packages` list, defaulting to the RestAssured entries, would let projects add OkHttp, the
+   JDK client, Apache HttpClient, Spring clients or Feign, with response types still allowed in steps. The same shape
+   could later make the UI driver packages configurable.
+3. **maven-enforcer rules and version alignment (§8)** in consumer POMs.
+4. **OpenAPI coverage (§6):** `@endpoint_` tags mapped to operations of local OpenAPI specs (no network), coverage per
    service, stale schema copies, `@controller_` tags matching OpenAPI tags.
-4. **Report trend and a Maven goal or CLI (§7)**, then a **project archetype (§8)**.
+5. **Report trend and a Maven goal or CLI (§7)**, then a **project archetype (§8)**.
 
 Also in §7 and §8: fix hints, baseline burn-down, secret scanning, CODEOWNERS for the rules file and baseline, a
 review policy for guard-config changes, flaky-test tracking and grouped dependency updates.
@@ -74,9 +80,6 @@ review policy for guard-config changes, flaky-test tracking and grouped dependen
 `gherkin.unique-scenario-names` shows how open questions are settled: PLANS.md asked whether project-wide uniqueness
 should be the default; it shipped as opt-in with `gherkin.unique-scenario-names-scope: project`.
 
-> [!WARNING]
-> Contradiction: [`CHANGELOG.md`](../../CHANGELOG.md) announces "29 new checks" for the same work that PLANS.md counts
-> as 28 implemented checks; the changelog's own list has 28 ([changelog](../sources/changelog.md)).
 
 ## See also
 

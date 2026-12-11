@@ -11,6 +11,8 @@ import static org.junit.platform.testkit.engine.EventConditions.finishedWithFail
 import static org.junit.platform.testkit.engine.EventConditions.test;
 import static org.junit.platform.testkit.engine.TestExecutionResultConditions.message;
 
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -66,6 +68,19 @@ class KeystoneGuardEngineTest {
         drifting.remove(GuardSettings.BASELINE_UPDATE);
         run(drifting, WHOLE_RUN).testEvents().assertStatistics(s -> s.succeeded(39)
                 .failed(0));
+    }
+
+    @Test
+    void baseline_update_drops_sections_of_unknown_checks() throws IOException {
+        Path baseline = tmp.resolve("baseline.yml");
+        Files.writeString(baseline, "architecture.steps-do-not-use-playwright:\n  - old debt\n");
+        Map<String, String> compliant = fixture("compliant");
+        run(compliant, WHOLE_RUN).testEvents().assertStatistics(s -> s.failed(39));
+
+        compliant.put(GuardSettings.BASELINE_UPDATE, "true");
+        run(compliant, WHOLE_RUN).testEvents().assertStatistics(s -> s.succeeded(39));
+
+        assertThat(baseline).doesNotExist();
     }
 
     @Test

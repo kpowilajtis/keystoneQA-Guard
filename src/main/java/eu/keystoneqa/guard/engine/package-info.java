@@ -26,8 +26,8 @@
  *   <li>{@code keystoneqa.guard.features-dir} ({@code src/test/resources/features}): feature sources;
  *   <li>{@code keystoneqa.guard.features} ({@code classpath:features}): Cucumber location of the step dry-run;
  *   <li>{@code cucumber.glue}: glue packages, shared with the Cucumber engine;
- *   <li>{@code keystoneqa.guard.test-classes} ({@code target/test-classes}): classes checked by the architecture
- *       and code guards and the step checks;
+ *   <li>{@code keystoneqa.guard.test-classes} ({@code target/test-classes}, in Gradle projects
+ *       {@code build/classes/java/test}): classes checked by the architecture and code guards and the step checks;
  *   <li>{@code keystoneqa.guard.test-sources} ({@code src/test/java}): sources read by the source checks;
  *   <li>{@code keystoneqa.guard.test-resources} ({@code src/test/resources}): resources of the reference checks;
  *   <li>{@code keystoneqa.guard.environments-dir} ({@code src/test/resources/environments}): environment
@@ -36,12 +36,15 @@
  *       {@code keystoneqa.guard.baseline.update} ({@code false}): ratchet baseline;
  *   <li>{@code keystoneqa.guard.continue-on-failure} ({@code false}): {@code true} reports failing checks as skipped,
  *       so the build continues with the project's tests;
- *   <li>{@code keystoneqa.guard.report-dir} ({@code target/keystoneqa-guards}): report directory.
+ *   <li>{@code keystoneqa.guard.report-dir} ({@code target/keystoneqa-guards}, in Gradle projects
+ *       {@code build/keystoneqa-guards}): report directory.
  * </ul>
  *
  * <p>Every check has an id ({@code features.tag-taxonomy}, {@code architecture.no-thread-sleep}, ...) and goes through
  * {@link eu.keystoneqa.guard.enforcement}: severity {@code fail | warn | off}, expiring suppressions, the ratchet
- * baseline and the reports ({@code report.html}, {@code report.md}, {@code report.sarif}). A guard group is only contributed when the project has something it
- * checks: a project without feature files (API or performance only) gets no feature checks, and needs no Cucumber.
+ * baseline and the reports ({@code report.html}, {@code report.md}, {@code report.sarif}). A guard group is only
+ * contributed when the project has something it checks: a project without feature files (API or performance only)
+ * gets no feature or Gherkin checks, and needs no Cucumber; it gets the architecture and code guards, and the
+ * reference guard when it has an environments directory.
  */
 package eu.keystoneqa.guard.engine;

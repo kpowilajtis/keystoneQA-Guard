@@ -5,8 +5,9 @@ summary: Adding the dependency runs the guards alongside the tests in no fixed o
 sources:
   - docs/user-guide.md
   - docs/installation.md
+  - docs/configuration.md
   - src/it/guards-first
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Run the guards before the tests
@@ -31,9 +32,14 @@ To run them first and skip the tests when a guard fails, give the guards their o
   ([Gradle 9 and no discovered tests](../gotchas/gradle-9-no-discovered-tests.md)).
 
 The integration test [`src/it/guards-first`](../../src/it/guards-first/invoker.properties) proves the Maven setup in
-three builds: a failing guard stops the build before `default-test` starts; with the guards switched off,
-`default-test` still runs after the guard execution; and `-Dtest=OrderTest` skips the guards without failing the
-guard execution for running no test ([integration tests](../sources/integration-tests.md)).
+four builds: a failing guard stops the build before `default-test` starts; with the guards switched off,
+`default-test` still runs after the guard execution; `-Dtest=OrderTest` skips the guards without failing the
+guard execution for running no test; and with `keystoneqa.guard.continue-on-failure=true` a failing guard is
+reported as skipped and `default-test` still runs ([integration tests](../sources/integration-tests.md)).
+
+To keep the order but still run the tests when a guard fails (for example to see both results in one CI run), set
+`keystoneqa.guard.continue-on-failure=true`: JUnit sees a failing check as skipped (aborted, with the failure message), while the guard
+report still records it as `FAIL` ([configuration reference](../../docs/configuration.md#base-properties)).
 
 ## Pages used
 

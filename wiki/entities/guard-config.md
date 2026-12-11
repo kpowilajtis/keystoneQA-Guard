@@ -7,7 +7,7 @@ sources:
   - src/main/resources/META-INF/keystoneqa/guards-defaults.yml
   - src/main/resources/META-INF/keystoneqa/keystoneqa-guards.schema.json
   - docs/configuration.md
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Guard config
@@ -116,17 +116,15 @@ records for editors: `additionalProperties: false` everywhere, enums for severit
 and [PLANS.md](../../PLANS.md#rules-for-every-new-guard), a test (`GuardConfigSchemaTest`) keeps the schema and the
 records in sync. The schema `$id` points to the file in the GitHub repository, so editors can fetch it.
 
-> [!WARNING]
-> Contradiction: the [JSON Schema](../../src/main/resources/META-INF/keystoneqa/keystoneqa-guards.schema.json) types
-> list settings (`required-if`, `allowed-if`, `persona-keys`, `orphan-dirs`, ...) as `array`, and the
-> [configuration reference](../../docs/configuration.md#strict-validation) says a wrong type fails every check, while
-> `GuardConfig.java` enables `ACCEPT_SINGLE_VALUE_AS_ARRAY`, so the guards accept a single scalar where a list is
-> expected.
+The schema types list settings (`required-if`, `allowed-if`, `persona-keys`, `orphan-dirs`, ...) as `array`, while
+`GuardConfig.java` enables `ACCEPT_SINGLE_VALUE_AS_ARRAY`. The
+[configuration reference](../../docs/configuration.md#strict-validation) documents this as the one leniency of strict
+validation: a single value is read as a one-element list, but the editor still flags it, so lists keep both quiet.
 
-> [!WARNING]
-> Contradiction: the [config package documentation](../../src/main/java/eu/keystoneqa/guard/config/package-info.java)
-> names the top-level sections as `tags`, `features`, `steps` and `architecture`, while `GuardConfig.java` also has
-> `gherkin`, `references`, `code` and `suppressions`.
+The [package documentation](../../src/main/java/eu/keystoneqa/guard/config/package-info.java) names the same
+sections as `GuardConfig.java`: each guard owns its top-level sections (`tags`, `features`, `steps`, `gherkin`,
+`references`, `architecture`, `code`), and `suppressions` is shared by all checks. A new guard adds a section, a
+record, its defaults and its part of the schema.
 
 ## Where in the code
 

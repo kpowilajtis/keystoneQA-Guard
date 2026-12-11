@@ -35,7 +35,7 @@ baselined and suppressed by its id.
 | [`architecture.no-java-util-logging`](#architectureno-java-util-logging) | `KeystoneArchitectureGuard` | the project has compiled test classes |
 | [`architecture.no-thread-sleep`](#architectureno-thread-sleep) | `KeystoneArchitectureGuard` | the project has compiled test classes |
 | [`architecture.steps-do-not-call-http`](#architecturesteps-do-not-call-http) | `KeystoneArchitectureGuard` | the project has compiled test classes |
-| [`architecture.steps-do-not-use-playwright`](#architecturesteps-do-not-use-playwright) | `KeystoneArchitectureGuard` | the project has compiled test classes |
+| [`architecture.steps-do-not-use-ui-driver`](#architecturesteps-do-not-use-ui-driver) | `KeystoneArchitectureGuard` | the project has compiled test classes |
 | [`architecture.domain-does-not-depend-on-steps`](#architecturedomain-does-not-depend-on-steps) | `KeystoneArchitectureGuard` | the project has compiled test classes |
 | [`architecture.perf-does-not-depend-on-cucumber`](#architectureperf-does-not-depend-on-cucumber) | `KeystoneArchitectureGuard` | the project has compiled test classes |
 | [`code.forbidden-apis`](#codeforbidden-apis) | `KeystoneCodeGuard` | the project has compiled test classes |
@@ -46,9 +46,13 @@ baselined and suppressed by its id.
 | [`code.no-test-order-dependency`](#codeno-test-order-dependency) | `KeystoneCodeGuard` | the project has compiled test classes |
 | [`code.assertions-library`](#codeassertions-library) | `KeystoneCodeGuard` | the project has compiled test classes |
 
-"Has feature files" means: `keystoneqa.guard.features-dir` (default `src/test/resources/features`) exists.
-"Has environment files" means: `keystoneqa.guard.environments-dir` (default `src/test/resources/environments`) exists.
-"Has compiled test classes" means: `keystoneqa.guard.test-classes` (default `target/test-classes`) exists.
+"Has feature files" means: `keystoneqa.guard.features-dir` is set, or the default `src/test/resources/features`
+exists and contains at least one `.feature` file.
+"Has environment files" means: `keystoneqa.guard.environments-dir` is set, or the default
+`src/test/resources/environments` exists.
+"Has compiled test classes" means: `keystoneqa.guard.test-classes` is set, or the default (Maven
+`target/test-classes`, Gradle `build/classes/java/test`) exists.
+A directory that is set explicitly but does not exist fails the checks that read it.
 
 Every violation starts with its location (`file:line`, or the class and `(File.java:line)`). The line number is removed
 from the key used by the baseline and suppressions, so editing a file above a baselined violation does not make it
@@ -159,8 +163,9 @@ case for a [suppression](configuration.md#suppressions) with an issue.
 ### `steps.no-near-duplicates`
 
 **Finds** pairs of step expressions that differ by only a few characters: the normalised Levenshtein distance
-(lower case, whitespace collapsed) is at most `steps.near-duplicate-threshold` (default `0.1`, i.e. one character in
-ten).
+(lower case; punctuation and other characters that are neither letters, digits nor `{`/`}` replaced by spaces;
+whitespace collapsed and trimmed, so a trailing period does not count) is at most
+`steps.near-duplicate-threshold` (default `0.1`, i.e. one character in ten).
 
 **Why.** `a registered user` and `a registered users` are one step written twice. Feature authors pick either, and
 the two implementations drift apart.
@@ -376,7 +381,9 @@ resources (`keystoneqa.guard.test-resources`) and the environment files: every `
 `src/test/resources/environments`). YAML files are flattened to dot-separated keys (`service: {checkout: {base-url:
 x}}` is `service.checkout.base-url`), so both formats are checked the same way. Conventions (tag prefix, key
 templates, folders) are configured in the [`references`](configuration.md#references) section. A check whose input
-does not exist (no service tags, no environment files, no simulations) passes. The checks that depend on a naming
+does not exist (no service tags, no environment files, no simulations) passes. Without environment files,
+`perf-sla-matches-simulation` has nothing to compare and passes, so SLAs kept elsewhere (Maven profiles, system
+properties) are not verified. The checks that depend on a naming
 convention of your project, `path-matches-service` and `tag-targets`, are inactive until you configure it.
 
 ### `references.path-matches-service`
@@ -515,6 +522,8 @@ Class <com.example.perf.CheckoutLoadSimulation> (CheckoutLoadSimulation.java:0):
 environments/qa.properties: perf.search-load.sla.p95 belongs to no simulation in ..perf.. - rename or delete it
 ```
 
+Without environment files the check passes: SLAs kept elsewhere (Maven profiles, system properties) are not verified.
+
 **Fix.** Add the SLA keys (for example `perf.checkout-load.sla.p95-ms=800`) to every environment file, or rename or
 delete the orphaned keys.
 
@@ -595,7 +604,7 @@ library.
 **Finds** calls to `Thread.sleep(long)`.
 
 **Why.** Fixed sleeps are either too short (flaky) or too long (slow), usually both, depending on the environment.
-*Because:* "use Waiter (Awaitility) or Playwright auto-waiting instead of fixed sleeps".
+*Because:* "wait for a condition (Awaitility, the UI driver's auto-waiting or explicit waits) instead of fixed sleeps".
 
 **Violation:**
 
@@ -610,7 +619,8 @@ await().atMost(Duration.ofSeconds(30)).pollInterval(Duration.ofSeconds(1))
         .until(() -> ordersClient.status(orderId), is("PAID"));
 ```
 
-For UI tests, rely on Playwright's auto-waiting assertions (`assertThat(locator).isVisible()`).
+For UI tests, rely on the driver's waiting: Playwright's auto-waiting assertions (`assertThat(locator).isVisible()`),
+Selenide conditions (`$(".total").shouldBe(visible)`) or Selenium's `WebDriverWait`.
 
 ### `architecture.steps-do-not-call-http`
 
@@ -636,16 +646,27 @@ public void theCustomerPaysByCard() {
 }
 ```
 
-Response assertions on `io.restassured.response.Response` remain allowed in steps.
+Response assertions on `io.restassured.response.Response` remain allowed in steps. Other HTTP clients (OkHttp, the JDK
+`HttpClient`, Spring `WebClient`) are not covered yet; a configurable client list is
+[planned](../PLANS.md#9-configurable-http-clients-for-steps).
 
-### `architecture.steps-do-not-use-playwright`
+### `architecture.steps-do-not-use-ui-driver`
 
-**Finds** classes in the steps package that depend on `com.microsoft.playwright..`.
+**Finds** classes in the steps package that depend on a UI driver: Playwright (`com.microsoft.playwright..`),
+Selenium WebDriver (`org.openqa.selenium..`) or Selenide (`com.codeborne.selenide..`).
 
 **Why.** Locators and UI interactions in steps are duplicated and break with every UI change.
-*Because:* "locators and UI assertions belong to page objects".
+*Because:* "locators, UI interactions and UI assertions belong to page objects".
 
-**Fix.** Put locators and interactions in page objects in the domain package; steps call page object methods.
+**Violation:**
+
+```
+Method <com.example.steps.CheckoutSteps.thePaymentPageIsOpen()> calls method <com.codeborne.selenide.Selenide.open(java.lang.String)> in (CheckoutSteps.java:14)
+```
+
+**Fix.** Put locators, interactions and UI assertions (including Selenide `Condition`s and Playwright
+`assertThat(locator)`) in page objects in the domain package; steps call page object methods. The rule only looks at
+the steps package, so page objects may use any of the drivers.
 
 ### `architecture.domain-does-not-depend-on-steps`
 
@@ -718,7 +739,7 @@ the same comment line.
 **Violation:**
 
 ```
-com/example/steps/CheckoutSteps.java:11 TODO without an issue key: "// TODO poll the user service instead"
+com/example/steps/CheckoutSteps.java:11 TODO without an issue key: "TODO poll the user service instead"
 ```
 
 **Fix.** Create the issue and reference it: `// TODO ORDERS-123 poll the user service instead`, or do it now.

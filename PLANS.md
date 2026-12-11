@@ -168,14 +168,27 @@ These belong in the build or the platform rather than in unit-test guards, but t
 | Dependency updates | Renovate or Dependabot | Grouped weekly updates for the BOM; the guards and unit tests act as the safety net. |
 | Project archetype | `keystoneqa-archetype` | `mvn archetype:generate` creates a compliant project (parent, guards yml, folder layout, CI file, `.env.example`), so new projects start at zero drift. |
 
+## 9. Configurable HTTP clients for steps
+
+`architecture.steps-do-not-call-http` covers RestAssured only (`io.restassured.RestAssured`,
+`io.restassured.specification..`, `io.restassured.builder..`). Projects using other clients are not protected.
+
+- Add `architecture.http-client-packages` (list of ArchUnit package patterns or class names), defaulting to the
+  RestAssured entries, so the default behaviour does not change.
+- Document ready-made entries for OkHttp (`okhttp3..`), the JDK client (`java.net.http..`), Apache HttpClient
+  (`org.apache.hc..`, `org.apache.http..`), Spring `WebClient`/`RestTemplate`/`RestClient` and Feign.
+- Keep response types (`io.restassured.response..`) allowed in steps, as today; allow-list per client if needed.
+- Same shape could later make `UI_DRIVER_PACKAGES` configurable (for example to add Appium).
+
 ## Suggested order
 
 Done: §1, §2, §4 and §5. Remaining:
 
 1. **Quarantine governance (§3)**. Small effort, high value; it reuses the Gherkin parser and config loading.
-2. **maven-enforcer and version alignment (§8)**. Configuration only, protects every consumer.
-3. **OpenAPI coverage (§6)**. Depends on spec availability per service.
-4. **Report trend and the Maven goal (§7)**, then the **archetype (§8)**.
+2. **Configurable HTTP clients (§9)**. Small; makes the architecture guard useful beyond RestAssured.
+3. **maven-enforcer and version alignment (§8)**. Configuration only, protects every consumer.
+4. **OpenAPI coverage (§6)**. Depends on spec availability per service.
+5. **Report trend and the Maven goal (§7)**, then the **archetype (§8)**.
 
 ## Open questions
 

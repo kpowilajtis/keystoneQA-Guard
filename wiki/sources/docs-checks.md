@@ -4,7 +4,7 @@ type: source
 summary: The user-facing catalogue of all 39 checks in five guards, with what each finds, why, sample violations and the fix.
 sources:
   - docs/checks.md
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Checks reference (docs/checks.md)
@@ -27,10 +27,12 @@ and can be [baselined](../concepts/baseline.md) and [suppressed](../concepts/sup
 
 ## Key points
 
-- **When a guard runs.** The document defines "has feature files" as: `keystoneqa.guard.features-dir` (default
-  `src/test/resources/features`) exists; "has environment files" as: `keystoneqa.guard.environments-dir` (default
-  `src/test/resources/environments`) exists; "has compiled test classes" as: `keystoneqa.guard.test-classes` (default
-  `target/test-classes`) exists. The guard pages compare this with the code (see the contradictions there).
+- **When a guard runs.** The document defines "has feature files" as: `keystoneqa.guard.features-dir` is set, or
+  the default `src/test/resources/features` exists and contains at least one `.feature` file; "has environment
+  files" as: `keystoneqa.guard.environments-dir` is set, or the default `src/test/resources/environments` exists;
+  "has compiled test classes" as: `keystoneqa.guard.test-classes` is set, or the default (Maven
+  `target/test-classes`, Gradle `build/classes/java/test`) exists. A directory set explicitly that does not exist
+  fails the checks that read it. This matches the `applies()` methods of the guards.
 - **Violation format.** Every violation starts with its location: `file:line`, or the class and `(File.java:line)`.
   The line number is removed from the key used by the baseline and suppressions, so editing a file above a baselined
   violation does not make it new ([violation identity](../concepts/violation-identity.md)).
@@ -41,7 +43,12 @@ and can be [baselined](../concepts/baseline.md) and [suppressed](../concepts/sup
   compiled classes for four checks and the test sources for three.
 - **Opt-in checks.** `references.path-matches-service` is inactive until `references.service-path-pattern` is set,
   and `references.tag-targets` until `references.tag-target-list` has entries. A reference check whose input does
-  not exist passes; a package-based architecture rule whose pattern matches no class passes.
+  not exist passes; that includes `references.perf-sla-matches-simulation` without environment files, which then has
+  nothing to compare and does not verify SLAs kept elsewhere (Maven profiles, system properties). A package-based architecture rule whose pattern matches no class passes.
+- **HTTP clients in steps.** `architecture.steps-do-not-call-http` covers RestAssured only; the document notes that
+  other clients (OkHttp, the JDK `HttpClient`, Spring `WebClient`) are not covered yet and links the planned
+  configurable client list ([PLANS.md §9](../../PLANS.md#9-configurable-http-clients-for-steps),
+  [roadmap](../concepts/roadmap.md)).
 - **Requirements of `features.tag-taxonomy` and the step checks.** The tag check needs a `keystoneqa-guards.yml` with
   `tags.groups`. `steps.coverage` and `steps.no-unused` share one Cucumber dry-run and need `cucumber.glue` and
   `io.cucumber:cucumber-java` 7.x on the test classpath.

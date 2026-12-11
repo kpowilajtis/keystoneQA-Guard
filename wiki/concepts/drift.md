@@ -7,7 +7,7 @@ sources:
   - PLANS.md
   - README.md
   - src/main/java/eu/keystoneqa/guard/config/GuardConfig.java
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Drift
@@ -37,7 +37,7 @@ Each guard catches one family of drift:
 | Steps | undefined, ambiguous, unused or near-duplicate steps, regex expressions, long step methods | `steps.*` ([feature guard](../entities/feature-guard.md)) |
 | Gherkin style | UI mechanics or HTTP details in steps, several `When` blocks, long scenarios | `gherkin.*` ([Gherkin guard](../entities/gherkin-guard.md)) |
 | Cross-references | artefacts "that individually look fine but no longer fit together": service tags vs folders and environments, personas, payload files, environment keys, SLAs, tags vs page objects | `references.*` ([reference guard](../entities/reference-guard.md), [tag targets](tag-targets.md)) |
-| Layering and design | `Thread.sleep`, `System.out`, mutable statics, step definitions that call HTTP or Playwright | `architecture.*` ([architecture guard](../entities/architecture-guard.md)) |
+| Layering and design | `Thread.sleep`, `System.out`, mutable statics, step definitions that call HTTP or a UI driver (Playwright, Selenium, Selenide) | `architecture.*` ([architecture guard](../entities/architecture-guard.md)) |
 | Code conventions | banned APIs, misplaced classes, TODOs without ticket, hard-coded URLs and credentials, ordered tests, mixed assertion libraries | `code.*` ([code guard](../entities/code-guard.md)) |
 
 The cross-reference family is, in the roadmap's words, "the hardest to notice in review"

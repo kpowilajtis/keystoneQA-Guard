@@ -31,7 +31,7 @@ What the dependency adds to the test classpath:
 | Transitive dependency | Why |
 |---|---|
 | `org.junit.platform:junit-platform-engine` | The guards are a JUnit Platform test engine. |
-| `org.junit.jupiter:junit-jupiter-api` | For `TestAbortedException` and the public building blocks. |
+| `org.junit.jupiter:junit-jupiter-api` | For the `DynamicTest` helpers of the public building block `FeatureChecks` (`tagTaxonomyTests`); every JUnit 5 project has it anyway. `TestAbortedException` comes from `org.opentest4j`, which the JUnit Platform brings. |
 | `com.tngtech.archunit:archunit` (core) | Architecture rules. The ArchUnit JUnit engine is **not** added. |
 | `com.fasterxml.jackson.core:jackson-databind`, `com.fasterxml.jackson.dataformat:jackson-dataformat-yaml` | Reading `keystoneqa-guards.yml`, writing the report. |
 | `org.slf4j:slf4j-api` | Logging. No logging backend is added, so the project keeps its own. |
@@ -354,13 +354,14 @@ The Surefire output contains the guards as extra test classes:
 ```
 [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, ... -- in eu.keystoneqa.guard.engine.KeystoneFeatureGuard
 [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, ... -- in eu.keystoneqa.guard.engine.KeystoneGherkinGuard
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, ... -- in eu.keystoneqa.guard.engine.KeystoneReferenceGuard
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, ... -- in eu.keystoneqa.guard.engine.KeystoneReferenceGuard
 [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, ... -- in eu.keystoneqa.guard.engine.KeystoneArchitectureGuard
 [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, ... -- in eu.keystoneqa.guard.engine.KeystoneCodeGuard
 ```
 
 `KeystoneFeatureGuard`, `KeystoneGherkinGuard` and `KeystoneReferenceGuard` only appear in projects with feature
-files (the reference guard also with environment files). In addition:
+files (the reference guard also with a `src/test/resources/environments` directory). Maven names the guards by class;
+the IDE shows their display names instead ([section 8](#8-ide-setup)). In addition:
 
 - `target/surefire-reports/TEST-eu.keystoneqa.guard.engine.KeystoneArchitectureGuard.xml` exists;
 - `target/keystoneqa-guards/report.html` exists; open it in a browser: it lists every check that ran.
@@ -379,10 +380,12 @@ More problems and their exact messages are in [troubleshooting](troubleshooting.
 ## 8. IDE setup
 
 **IntelliJ IDEA, Eclipse, VS Code.** No plugin is needed. The IDEs run tests through the JUnit Platform, so the guards
-run whenever you run all tests of a module, a package or a test class, and appear as `KeystoneFeatureGuard`,
-`KeystoneGherkinGuard`, `KeystoneReferenceGuard`, `KeystoneArchitectureGuard` and `KeystoneCodeGuard` in the test
-tree. Running a single test method leaves them out. A failed check can be
-re-run on its own from the test tree.
+run whenever you run all tests of a module, a package or a test class, and appear in the test tree under the
+*keystoneQA Guard* engine as *keystoneQA Guard: features*, *keystoneQA Guard: gherkin*, *keystoneQA Guard: references*,
+*keystoneQA Guard: architecture* and *keystoneQA Guard: code* (the display names of `KeystoneFeatureGuard`,
+`KeystoneGherkinGuard`, `KeystoneReferenceGuard`, `KeystoneArchitectureGuard` and `KeystoneCodeGuard`, the class names
+that Maven prints). Each check is a test named `<check id>: <description>`. Running a single test method leaves them
+out. A failed check can be re-run on its own from the test tree.
 
 The IDE reads base properties from `junit-platform.properties` on the test classpath. Options that you pass to Maven
 with `-D` are not used by IDE runs. Add them to the VM options of the run configuration instead, for example
@@ -406,7 +409,8 @@ while typing:
 ## 9. CI pipeline
 
 No pipeline change is needed for the guards to run: they are part of `mvn test` or `mvn verify`, and a violation
-fails the job like any failing test. The guards write three reports to `target/keystoneqa-guards/`:
+fails the job like any failing test. The guards write their report in four forms to `target/keystoneqa-guards/`
+(Gradle: `build/keystoneqa-guards/`):
 
 | File | Use |
 |---|---|

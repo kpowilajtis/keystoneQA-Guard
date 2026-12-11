@@ -12,7 +12,8 @@ sources:
   - src/main/resources/META-INF/services/org.junit.platform.engine.TestEngine
   - docs/user-guide.md
   - docs/development.md
-updated: 2026-12-09
+  - docs/configuration.md
+updated: 2026-12-11
 ---
 
 # Check run pipeline
@@ -35,7 +36,7 @@ JUnit Platform ─► KeystoneGuardEngine.execute ─► GuardGroup.run(checkId)
                                                    │
                         GuardReport.write ─► checks/<id>.json, report.md, report.html, report.sarif
                                                    │
-                         pass │ TestAbortedException (off) │ AssertionError (fail)
+         pass │ TestAbortedException (off, or fail with continue-on-failure) │ AssertionError (fail)
 ```
 
 ## Stages
@@ -57,7 +58,7 @@ during discovery, so configuration problems cannot break discovery and hide the 
 
 ### 2. Test descriptors
 
-The tree is engine → guard group (a container with the group's class as `ClassSource`, displayed as
+The tree is engine (displayed as `keystoneQA Guard`) → guard group (a container with the group's class as `ClassSource`, displayed as
 `keystoneQA Guard: features`) → check (a test with `MethodSource(<group class>, <check id>)`, displayed as
 `<check id>: <description>`). Build tools therefore show a guard like a test class and a check like a test method:
 Surefire writes `TEST-eu.keystoneqa.guard.engine.KeystoneFeatureGuard.xml` and names a failed check
@@ -105,7 +106,8 @@ the directory is cleaned. Enforcement then logs a one-line SLF4J summary.
 | `WARN` | logs the problems at warn level, returns | successful | passed test; problems in the log and the report |
 | `OFF` | throws `TestAbortedException` | aborted | skipped test |
 | `FAIL` | throws `AssertionError` with the check, the config resource, the report path and the problems | failed | failed test; the build fails at the end of the test phase |
-| error (invalid baseline, missing Cucumber, missing configured directory, invalid configuration) | exception from the check | failed | failed test |
+| `FAIL` with `keystoneqa.guard.continue-on-failure=true` | logs the same message at error level, throws `TestAbortedException` (`FAILED, not failing the build because ...`) | aborted | skipped test; the build goes on, the report keeps `FAIL` |
+| error (invalid baseline, missing Cucumber, missing configured directory, invalid configuration) | exception from the check | failed | failed test, also with `continue-on-failure` ([configuration reference](../../docs/configuration.md#base-properties)) |
 
 The [user guide](../../docs/user-guide.md#7-reading-a-failure) shows the failure output. Because the guards are just
 another engine, a failing guard does not stop the project's other tests in the same Surefire execution, and the order

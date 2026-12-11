@@ -49,13 +49,14 @@ final class Enforcement {
         }
 
         Path baselineFile = settings.baselineFile();
-        Baseline baseline = loadBaseline(baselineFile, config);
+        boolean update = settings.updateBaseline();
+        Baseline baseline = loadBaseline(baselineFile, config, update);
         Collection<String> found = violations.get();
         CheckResult result = enforcer(config, baseline).evaluate(check, severity, found);
 
-        if (settings.updateBaseline()) {
+        if (update) {
             // Re-read: other checks of this run may have rewritten their sections meanwhile.
-            baseline = loadBaseline(baselineFile, config).with(check, GuardEnforcer.baselineKeys(result));
+            baseline = loadBaseline(baselineFile, config, true).with(check, GuardEnforcer.baselineKeys(result));
             baseline.save(baselineFile);
             CheckResult updated = enforcer(config, baseline).evaluate(check, severity, found);
             result = updated.withBaselineUpdated();
@@ -85,14 +86,22 @@ final class Enforcement {
         return new GuardEnforcer(config.suppressions(), baseline, LocalDate.now());
     }
 
-    // A section for an unknown check is a renamed or removed check: its debt would silently disappear.
-    private static Baseline loadBaseline(Path file, GuardConfig config) {
+    // A section for an unknown check is a renamed or removed check: its debt would silently disappear, so it fails
+    // unless the baseline is being regenerated, which drops the section and shows the removal in the diff.
+    private static Baseline loadBaseline(Path file, GuardConfig config, boolean dropUnknown) {
         Baseline baseline = Baseline.load(file);
         Set<String> unknown = new TreeSet<>(baseline.checks());
         unknown.removeAll(config.checks().keySet());
-        if (!unknown.isEmpty()) {
+        if (unknown.isEmpty()) {
+            return baseline;
+        }
+        if (!dropUnknown) {
             throw new IllegalStateException("Invalid " + file + ": unknown check(s) " + unknown + " (known: "
                     + config.checks().keySet() + ") - regenerate it with -Dkeystoneqa.guard.baseline.update=true");
+        }
+        LOG.warn("{}: dropping the baseline sections of unknown check(s) {}", file.toAbsolutePath(), unknown);
+        for (String check : unknown) {
+            baseline = baseline.with(check, Set.of());
         }
         return baseline;
     }

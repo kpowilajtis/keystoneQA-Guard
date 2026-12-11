@@ -9,7 +9,8 @@ sources:
   - src/main/java/eu/keystoneqa/guard/enforcement/CheckResult.java
   - src/main/java/eu/keystoneqa/guard/enforcement/GuardReport.java
   - src/main/java/eu/keystoneqa/guard/enforcement/HtmlReport.java
-updated: 2026-12-09
+  - src/main/java/eu/keystoneqa/guard/engine/Enforcement.java
+updated: 2026-12-11
 ---
 
 # Custom checks
@@ -64,7 +65,8 @@ built-in checks do ([violation identity](violation-identity.md)).
 
 - Own [check ids](check.md) are unknown to `keystoneqa-guards.yml`, so they cannot be configured or suppressed there.
 - They must not be written to the guards' [baseline file](../entities/baseline-file.md), which rejects unknown check
-  ids. Use a separate baseline file, as `project-guards-baseline.yml` above.
+  ids in a normal run and drops their sections when it is regenerated. Use a separate baseline file, as
+  `project-guards-baseline.yml` above.
 - Writing to the same report directory adds the check to `report.html`, `report.md` and `report.sarif`. The HTML report
   shows a check whose prefix belongs to no guard in its own section, named after the prefix (for example
   "Project checks", "Checks added by the project.") ([HTML report](../entities/html-report.md)).

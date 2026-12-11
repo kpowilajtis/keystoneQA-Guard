@@ -6,9 +6,12 @@ sources:
   - src/main/java/eu/keystoneqa/guard/enforcement/HtmlReport.java
   - src/main/resources/META-INF/keystoneqa/report/report.css
   - src/main/resources/META-INF/keystoneqa/report/report.js
+  - src/main/resources/META-INF/keystoneqa/report/logo.svg
+  - src/main/resources/META-INF/keystoneqa/report/favicon.svg
   - docs/user-guide.md
   - CHANGELOG.md
-updated: 2026-12-09
+  - NOTICE
+updated: 2026-12-11
 ---
 
 # HTML report
@@ -19,11 +22,20 @@ all `checks/*.json`, and a failing check's message names its absolute path. The 
 stylesheet [`report.css`](../../src/main/resources/META-INF/keystoneqa/report/report.css) and the script
 [`report.js`](../../src/main/resources/META-INF/keystoneqa/report/report.js) are read from the jar and inlined, the
 ring chart is inline SVG, and fonts are the brand stack `Inter, system-ui, sans-serif` without an embedded font file.
-The keystoneQA Guard logo (`logo.svg`) is inlined in the header and the Guard favicon (`favicon.svg`) as a
-`data:` URI. The favicon is an unmodified brand release 1.0 asset; the logo is the Guard lockup cut from the brand
-overview, with \
-[self-contained HTML report](../decisions/self-contained-html-report.md). The
-[changelog](../../CHANGELOG.md#unreleased) introduces the page in the unreleased version.
+The keystoneQA Guard logo ([`logo.svg`](../../src/main/resources/META-INF/keystoneqa/report/logo.svg)) is inlined
+in the header and the Guard favicon ([`favicon.svg`](../../src/main/resources/META-INF/keystoneqa/report/favicon.svg),
+the 16-pixel cobalt Guard icon) as a base64 `data:` URI. The logo is the Guard lockup from the keystoneQA brand
+release 1.0 overview; `HtmlReport` strips its comment and adds `class="logo"` and `aria-label="keystoneQA Guard"`,
+and `report.css` recolours its parts (`logo-symbol`, `logo-name`, `logo-product`) per theme. Why the page is one
+file: [self-contained HTML report](../decisions/self-contained-html-report.md). The
+[changelog](../../CHANGELOG.md#unreleased) introduces the page and the brand styling in the unreleased version.
+
+[`NOTICE`](../../NOTICE) says the names, logos and icons, including
+`src/main/resources/META-INF/keystoneqa/report/*.svg`, are brand assets that are not licensed under Apache-2.0, and
+allows them to be used and redistributed unmodified as part of the product (including its released jar) and of the
+reports it generates, naming `report.html`, which embeds the logo and the favicon. Any other use or modification
+needs prior written permission, and no trademark licence is granted. `NOTICE` ships in `META-INF` of the jar
+([pom](../sources/pom.md)).
 
 ## Layout
 
@@ -67,11 +79,19 @@ overview, with \
 - the light/dark theme toggle, which sets `data-theme` on `<html>` and remembers the choice in `localStorage`.
   A small script in the head applies the saved choice before the page paints.
 
-`report.css` uses the keystoneQA brand release 1.0 tokens (`--kqa-*`) with the brand's light and dark roles. The page opens
-in the dark theme (`data-theme="dark"`) unless the reader chose light before; print is always light. Statuses always carry a word and a glyph, never colour
-alone. It has responsive layouts at 1080,
-900 and 680 pixels, turns off the ring animation under `prefers-reduced-motion`, and has print styles that hide the
-toolbar and menu.
+The toggle button is hidden without script, and the page then stays in the dark theme. The stored key is
+`keystoneqa-guard-theme`; when storage is unavailable (some `file://` pages) the choice lasts for the current view
+only.
+
+`report.css` uses the keystoneQA brand release 1.0 tokens (`--kqa-*`) with the brand's light and dark roles. The
+page is written with `data-theme="dark"`, so it opens dark unless the reader chose light before; the dark roles apply
+only under `@media screen`, so print is always light. The stylesheet does not read `prefers-color-scheme`. Statuses
+always carry a word and a glyph, never colour alone. It has responsive layouts at 1080, 900 and 680 pixels, turns off
+the ring animation under `prefers-reduced-motion`, and has print styles that hide the toolbar, menu and theme toggle.
+
+[User guide 12](../../docs/user-guide.md#12-the-guard-report) and the [changelog](../../CHANGELOG.md#unreleased)
+describe the same behaviour: the page opens in a dark theme whatever the system setting, the toggle switches between
+dark and light, the browser remembers the choice (`localStorage`), and printing uses the light colours.
 
 ## Where in the code
 

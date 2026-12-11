@@ -27,7 +27,7 @@ the suite drifts.
 
 | Term | Meaning |
 |---|---|
-| **Guard** | A group of related checks, shown as a test class: `KeystoneFeatureGuard`, `KeystoneGherkinGuard`, `KeystoneReferenceGuard`, `KeystoneArchitectureGuard` and `KeystoneCodeGuard`. |
+| **Guard** | A group of related checks, shown as a test class: `KeystoneFeatureGuard`, `KeystoneGherkinGuard`, `KeystoneReferenceGuard`, `KeystoneArchitectureGuard` and `KeystoneCodeGuard` in the Maven/Surefire output, *keystoneQA Guard: features*, *gherkin*, *references*, *architecture* and *code* in the IDE test tree. |
 | **Check** | One rule, shown as a test of its guard. It has an id such as `features.tag-taxonomy` or `architecture.no-thread-sleep`. There are 39 checks, see the [checks reference](checks.md). |
 | **Violation** | One finding of a check, as one line of text, for example `features/a.feature:2 Feature: unknown tag @smoke - ...`. |
 | **Severity** | Per check, in `keystoneqa-guards.yml`: `fail` (default), `warn` or `off`. |
@@ -46,10 +46,10 @@ engines. That is why they need no test class, runner or plugin configuration in 
 |---|---|
 | compiled test classes | `KeystoneArchitectureGuard` (8 checks: layering, logging, sleeps), `KeystoneCodeGuard` (7 checks: forbidden APIs, naming, TODOs, hard-coded URLs and credentials, test order, assertions) |
 | `.feature` files in `src/test/resources/features` | `KeystoneFeatureGuard` (8 checks: tags, paths, step definitions), `KeystoneGherkinGuard` (8 checks: declarative, well-formed Gherkin), `KeystoneReferenceGuard` (8 checks: services, personas, resources, environments, SLAs, tag targets) |
-| environment files in `src/test/resources/environments`, without features | `KeystoneReferenceGuard` |
+| environment directory `src/test/resources/environments`, without features | `KeystoneReferenceGuard` |
 
-An API-only project therefore gets the architecture and code guards only, and needs neither Cucumber nor any
-configuration.
+An API-only project (no feature files) therefore gets the architecture and code guards, plus the reference guard when
+it has a `src/test/resources/environments` directory, and needs neither Cucumber nor any configuration.
 
 ## 2. Quick start: API-only project
 
@@ -113,7 +113,7 @@ Feature: User login
 ```
 [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0 -- in eu.keystoneqa.guard.engine.KeystoneFeatureGuard
 [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0 -- in eu.keystoneqa.guard.engine.KeystoneGherkinGuard
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0 -- in eu.keystoneqa.guard.engine.KeystoneReferenceGuard
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0 -- in eu.keystoneqa.guard.engine.KeystoneReferenceGuard
 [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0 -- in eu.keystoneqa.guard.engine.KeystoneArchitectureGuard
 [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0 -- in eu.keystoneqa.guard.engine.KeystoneCodeGuard
 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- in com.example.RunCucumberTest
@@ -424,7 +424,7 @@ The architecture guard checks the compiled test code (`target/test-classes`) aga
 
 | Package (default pattern) | Contains | May not use |
 |---|---|---|
-| `..steps..` | Cucumber step definitions: express intent, delegate work | RestAssured request building, Playwright |
+| `..steps..` | Cucumber step definitions: express intent, delegate work | RestAssured request building, UI drivers (Playwright, Selenium WebDriver, Selenide) |
 | `..domain..` | API clients, page objects, models, test data builders: reusable | step definitions, Cucumber |
 | `..perf..` | performance tests (Gatling, JMeter DSL, ...) | step definitions, Cucumber |
 | everywhere | | mutable `static` fields, `System.out`/`System.err`, `java.util.logging`, `Thread.sleep` |
@@ -433,9 +433,9 @@ A suggested layout:
 
 ```
 src/test/java/com/example/qa/
-  steps/            OrderSteps.java          -> calls domain, no HTTP, no Playwright
+  steps/            OrderSteps.java          -> calls domain, no HTTP, no UI driver
   domain/api/       OrdersClient.java        -> RestAssured lives here
-  domain/ui/        CheckoutPage.java        -> Playwright lives here
+  domain/ui/        CheckoutPage.java        -> Playwright, Selenium or Selenide live here
   domain/model/     Order.java
   perf/             OrdersSimulation.java    -> reuses domain, not steps
 ```
@@ -456,8 +456,9 @@ rule exists and how to fix a violation is in the [checks reference](checks.md#ar
 The code guard adds conventions on top of the layers: classes named `*Steps`, `*Simulation`, `*Client` and `*Service`
 live in their layer (`code.naming`), APIs your project bans are listed with their replacement
 (`code.forbidden-apis`), and one assertion library is used (AssertJ by default; `code.assertion-library` and
-`code.banned-assertions` choose another). Projects on Selenium, Playwright or another UI driver ban direct driver
-calls outside page objects with a `code.forbidden-api-list` entry and `allowed-in: ["..pages.."]`. See the
+`code.banned-assertions` choose another). Step definitions never use Playwright, Selenium WebDriver or Selenide
+(`architecture.steps-do-not-use-ui-driver`); to also keep another UI driver, or any driver outside page objects, add a
+`code.forbidden-api-list` entry with `allowed-in: ["..pages.."]`. See the
 [code checks](checks.md#code-checks).
 
 ### Environments, services and personas
@@ -491,7 +492,9 @@ By default personas appear in steps as `Given the "buyer" is logged in` and need
 other keys, such as a realm or tenant, with `references.persona-keys`); payloads live in `payloads/`, `schemas/` or
 `data/`. If features live in one folder per service, set `references.service-path-pattern` to check that each carries
 `@service_<service>`. Every name is configurable in the [`references`](configuration.md#references) section, and every
-check passes while the convention is not used (no service tags, no environment files, no simulations).
+check passes while the convention is not used (no service tags, no environment files, no simulations). A project that
+keeps its configuration in Maven profiles or elsewhere has no environment files: the environment checks then pass
+without verifying anything, including `references.perf-sla-matches-simulation`.
 
 ## 7. Reading a failure
 
@@ -578,6 +581,9 @@ the baseline must only grow when the team decided to accept more debt (for examp
   regenerate the file. This keeps the baseline honest: fixed debt cannot come back unnoticed.
 - A baseline with a check id that does not exist (a renamed or removed check) fails every check:
   `Invalid ...keystoneqa-guards-baseline.yml: unknown check(s) [...] - regenerate it with -Dkeystoneqa.guard.baseline.update=true`.
+  Regenerating drops the sections of unknown checks (with a warning in the log) and records the current violations
+  under the current ids; review the diff. A baseline file that is not valid YAML
+  (`Invalid ...keystoneqa-guards-baseline.yml: ...`) cannot be regenerated: delete it, then regenerate it.
 - Never generate the baseline in CI. It is a reviewed change.
 
 ## 10. Suppressions
@@ -641,7 +647,7 @@ A large suite will not pass all checks on the first run. Introduce the guards in
        no-java-util-logging: warn
        no-thread-sleep: warn
        steps-do-not-call-http: warn
-       steps-do-not-use-playwright: warn
+       steps-do-not-use-ui-driver: warn
        domain-does-not-depend-on-steps: warn
        perf-does-not-depend-on-cucumber: warn
    ```
@@ -687,7 +693,9 @@ artifact and behind a firewall. It shows:
 
 Status is never shown by colour alone: every badge also has a symbol and a word.
 
-It follows the light or dark setting of the system and prints the open checks.
+It opens in a dark theme, whatever the system setting. The toggle in the header switches between dark and light, and
+the browser remembers the choice (`localStorage`) for the next report it opens. Printing always uses the light colours
+and prints the open checks.
 
 ![HTML report of a project with five failing checks](images/html-report.png)
 

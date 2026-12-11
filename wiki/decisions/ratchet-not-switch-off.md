@@ -9,7 +9,7 @@ sources:
   - docs/user-guide.md
   - src/main/java/eu/keystoneqa/guard/config/Severity.java
   - src/main/resources/META-INF/keystoneqa/guards-defaults.yml
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Ratchet, not switch-off
@@ -48,11 +48,8 @@ document individual exceptions."
   ([violation identity](../concepts/violation-identity.md)).
 - Checks that need project input (`references.tag-targets`, `references.path-matches-service`) are inactive until
   configured rather than off ([generic tagging](generic-tagging.md)).
-
-> [!WARNING]
-> Contradiction: the [CHANGELOG](../../CHANGELOG.md) announces "29 new checks, all defaulting to `fail`", but the
-> checks it lists add up to 28 (8 `gherkin`, 8 `references`, 5 `steps`, 7 `code`), and
-> [PLANS](../../PLANS.md) says the implemented sections hold "28 checks".
+- The [CHANGELOG](../../CHANGELOG.md#unreleased) announces "28 new checks, all defaulting to `fail`" (8 `gherkin`,
+  8 `references`, 5 `steps`, 7 `code`), matching the "28 checks" in [PLANS](../../PLANS.md).
 
 ## Alternatives
 

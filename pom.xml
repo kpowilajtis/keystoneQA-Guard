@@ -129,7 +129,8 @@
             <groupId>org.junit.platform</groupId>
             <artifactId>junit-platform-engine</artifactId>
         </dependency>
-        <!-- Only for the DynamicTest helpers of FeatureChecks; every JUnit 5 project has it anyway. -->
+        <!-- Only for the DynamicTest helpers of FeatureChecks; every JUnit 5 project has it anyway.
+             TestAbortedException comes from org.opentest4j, a dependency of junit-platform-engine. -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
@@ -138,7 +139,8 @@
             <groupId>com.tngtech.archunit</groupId>
             <artifactId>archunit</artifactId>
         </dependency>
-        <!-- Optional: only steps.coverage needs it, and projects with feature files bring their own Cucumber. -->
+        <!-- Optional: only steps.coverage and steps.no-unused need it (their shared Cucumber dry-run), and projects
+             with feature files bring their own Cucumber. -->
         <dependency>
             <groupId>io.cucumber</groupId>
             <artifactId>cucumber-core</artifactId>
@@ -190,6 +192,20 @@
     </dependencies>
 
     <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <!-- LICENSE and NOTICE (with the brand-asset terms) ship in the jar. -->
+            <resource>
+                <directory>${project.basedir}</directory>
+                <targetPath>META-INF</targetPath>
+                <includes>
+                    <include>LICENSE</include>
+                    <include>NOTICE</include>
+                </includes>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -337,7 +353,8 @@
                 </executions>
             </plugin>
 
-            <!-- Software bill of materials: target/keystoneqa-guard-<version>-cyclonedx.json, published with the jar. -->
+            <!-- Software bill of materials: written to target/bom.json, attached with classifier cyclonedx and published
+                 as keystoneqa-guard-<version>-cyclonedx.json next to the jar. -->
             <plugin>
                 <groupId>org.cyclonedx</groupId>
                 <artifactId>cyclonedx-maven-plugin</artifactId>

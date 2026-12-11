@@ -7,7 +7,8 @@ sources:
   - src/main/java/eu/keystoneqa/guard/enforcement/GuardEnforcer.java
   - src/main/java/eu/keystoneqa/guard/engine/Enforcement.java
   - docs/user-guide.md
-updated: 2026-12-09
+  - docs/configuration.md
+updated: 2026-12-11
 ---
 
 # Check status
@@ -23,7 +24,7 @@ violations. The result is written to `checks/<check-id>.json` and rendered in th
 |---|---|---|
 | `PASS` | No new violation and nothing stale, expired or unused. Baselined and suppressed violations may exist. | The test passes. |
 | `WARN` | Problems found, severity `warn`. | The test passes; the engine logs the problems as a warning. |
-| `FAIL` | Problems found, severity `fail`. | The test fails with an `AssertionError`, and so the build. |
+| `FAIL` | Problems found, severity `fail`. | The test fails with an `AssertionError`, and so the build. With `keystoneqa.guard.continue-on-failure=true` the test is skipped (aborted) with the failure message, logged at error level, and the build goes on; the result stays `FAIL` in the report. |
 | `OFF` | Severity `off`; the check did not run. | The test is skipped. |
 
 "Problems" are counted by `CheckResult.problems()`: new violations + stale baseline entries + expired suppressions +

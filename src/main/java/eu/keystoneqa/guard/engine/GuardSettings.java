@@ -35,7 +35,10 @@ final class GuardSettings {
     /** Feature location of the step coverage dry-run, in Cucumber syntax. Default {@code classpath:features}. */
     static final String FEATURES = "keystoneqa.guard.features";
 
-    /** Compiled test classes checked by the architecture guard. Default {@code target/test-classes}. */
+    /**
+     * Compiled test classes checked by the architecture and code guards and the {@code steps.*} checks. Default
+     * {@code target/test-classes}, in Gradle projects {@code build/classes/java/test}.
+     */
     static final String TEST_CLASSES = "keystoneqa.guard.test-classes";
 
     /** Java test sources read by the source-based checks. Default {@code src/test/java}. */
@@ -59,7 +62,10 @@ final class GuardSettings {
      */
     static final String CONTINUE_ON_FAILURE = "keystoneqa.guard.continue-on-failure";
 
-    /** Directory of the guard report. Default {@code target/keystoneqa-guards}. */
+    /**
+     * Directory of the guard report. Default {@code target/keystoneqa-guards}, in Gradle projects
+     * {@code build/keystoneqa-guards}.
+     */
     static final String REPORT_DIR = "keystoneqa.guard.report-dir";
 
     /** Cucumber glue packages, shared with the Cucumber engine. */

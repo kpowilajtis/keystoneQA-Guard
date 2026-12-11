@@ -6,7 +6,7 @@ sources:
   - src/main/java/eu/keystoneqa/guard/engine/GuardSettings.java
   - src/main/java/eu/keystoneqa/guard/engine/package-info.java
   - docs/configuration.md
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Guard settings
@@ -49,14 +49,10 @@ is a JUnit Platform configuration parameter, so it can be set in `src/test/resou
   per run; both are lazy and synchronized, so all guard groups share them. The engine creates one `GuardSettings` per
   discovery and passes it to all five groups.
 
-> [!WARNING]
-> Contradiction: the Javadoc in the code gives fixed Maven defaults. `GuardSettings.TEST_CLASSES` says "Default
-> `target/test-classes`" and "checked by the architecture guard", and the
-> [package documentation](../../src/main/java/eu/keystoneqa/guard/engine/package-info.java) lists
-> `target/test-classes` and `target/keystoneqa-guards` as the defaults. The implementation (`testClasses()`,
-> `reportDir()`) switches to `build/classes/java/test` and `build/keystoneqa-guards` for Gradle projects, and the
-> test classes are also read by the code guard and the `steps.*` checks, as
-> [configuration](../../docs/configuration.md#base-properties) says.
+The Javadoc of `GuardSettings`, the [package documentation](../../src/main/java/eu/keystoneqa/guard/engine/package-info.java)
+and the [configuration reference](../../docs/configuration.md#base-properties) give the same defaults as the
+implementation: `target/test-classes` and `target/keystoneqa-guards`, in Gradle projects `build/classes/java/test` and
+`build/keystoneqa-guards`; the test classes are read by the architecture and code guards and the `steps.*` checks.
 
 ## Where in the code
 

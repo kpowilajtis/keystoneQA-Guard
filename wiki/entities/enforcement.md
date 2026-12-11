@@ -10,7 +10,7 @@ sources:
   - src/main/java/eu/keystoneqa/guard/enforcement/package-info.java
   - docs/user-guide.md
   - docs/troubleshooting.md
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Enforcement
@@ -31,14 +31,15 @@ its `run` method.
 2. **Severity `off`:** write an `OFF` result to the report and throw `TestAbortedException` (`<check> is off in
    <config resource>`). The violation supplier is never called, so the check does no work. The engine reports the
    test as aborted (skipped).
-3. Load the baseline file. A section for a check id that the configuration does not know fails with
+3. Load the baseline file. In a normal run, a section for a check id that the configuration does not know fails with
    `IllegalStateException` (`Invalid <file>: unknown check(s) [...] (known: [...]) - regenerate it with
    -Dkeystoneqa.guard.baseline.update=true`): a renamed or removed check would otherwise make its debt disappear
-   silently.
+   silently. With `keystoneqa.guard.baseline.update=true` such sections are dropped instead, with a warning
+   (`<file>: dropping the baseline sections of unknown check(s) [...]`), so the removal shows in the diff.
 4. Compute the violations (the check itself) and evaluate them with `GuardEnforcer`, using the suppressions of the
    configuration and today's date.
 5. **Baseline update** (`keystoneqa.guard.baseline.update=true`): re-read the baseline file (other checks of the run
-   may have rewritten their sections), replace this check's section with `GuardEnforcer.baselineKeys(result)`, save
+   may have rewritten their sections; unknown sections are dropped again), replace this check's section with `GuardEnforcer.baselineKeys(result)`, save
    the file, evaluate again against the new baseline, mark the result `baselineUpdated` and log
    `<check>: baseline regenerated with N entr(ies) in <file>`.
 6. Write the result to the report.

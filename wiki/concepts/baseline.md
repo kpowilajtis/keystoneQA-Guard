@@ -8,7 +8,7 @@ sources:
   - src/main/java/eu/keystoneqa/guard/enforcement/GuardEnforcer.java
   - src/main/java/eu/keystoneqa/guard/engine/Enforcement.java
   - PLANS.md
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Baseline
@@ -48,8 +48,11 @@ Rules from the user guide:
 - Never generate the baseline in CI; it is a reviewed change.
 - Delete a stale entry, or regenerate the file, in the same merge request that fixed the violation
   ([team practices](team-practices.md)).
-- A baseline section for an unknown check id (a renamed or removed check) fails every check. See the contradiction
-  on [baseline file](../entities/baseline-file.md#use-during-a-run) about how to resolve it.
+- A baseline section for an unknown check id (a renamed or removed check) fails every check in a normal run.
+  `-Dkeystoneqa.guard.baseline.update=true` drops such sections (with a warning in the log) and records the current
+  violations under the current ids; review the diff. A baseline that is not valid YAML cannot be regenerated: delete
+  it, then regenerate
+  ([baseline file](../entities/baseline-file.md#use-during-a-run), [user guide §9](../../docs/user-guide.md#9-the-baseline)).
 
 ### Baseline or suppression?
 
@@ -75,7 +78,8 @@ suppressions, not by switching them off" ([PLANS.md](../../PLANS.md#rules-for-ev
 ### Own checks
 
 The same classes work for project checks: `new GuardEnforcer(suppressions, Baseline.load(file), LocalDate.now())`
-with a separate file, because the guards' baseline rejects unknown check ids ([custom checks](custom-checks.md)).
+with a separate file, because the guards' baseline rejects unknown check ids, and regenerating it would drop their
+sections ([custom checks](custom-checks.md)).
 
 ### Reporting
 

@@ -74,7 +74,7 @@ Every page of the wiki with its one-line summary. Agents read this first when an
 - [Custom checks](concepts/custom-checks.md): How a project adds its own checks as ordinary JUnit tests from the public building blocks, and how GuardEnforcer gives them severity, baseline and report without touching the guards' configuration.
 - [Guard ordering](concepts/guard-ordering.md): When the guards run relative to the project's own tests; in one Surefire execution in no fixed order by default, or first in their own execution or Gradle task.
 - [CI integration](concepts/ci-integration.md): How consumer projects run the guards in CI; nothing to change for them to run, plus collecting the HTML, Markdown, SARIF and JUnit outputs.
-- [Roadmap](concepts/roadmap.md): What is implemented and what is planned for the guards; four roadmap sections shipped as 28 checks, quarantine governance, API contract coverage, report trends and build-level rules still proposed.
+- [Roadmap](concepts/roadmap.md): What is implemented and what is planned for the guards; four roadmap sections shipped as 28 checks, quarantine governance, configurable HTTP clients, API contract coverage, report trends and build-level rules still proposed.
 
 ## Decisions
 
@@ -85,7 +85,7 @@ Every page of the wiki with its one-line summary. Agents read this first when an
 - [JUnit Platform engine](decisions/junit-platform-engine.md): The guards are delivered as a JUnit Platform test engine found through ServiceLoader, replacing the earlier guard test classes; a Maven plugin or goal remains an open roadmap question.
 - [No network access](decisions/no-network-access.md): The guards make no network calls and need no secrets or running system; they read only the project's files, so they run anywhere mvn test runs.
 - [Ratchet, not switch-off](decisions/ratchet-not-switch-off.md): New checks ship enabled at fail; projects adopt them with a generated baseline or with expiring suppressions rather than by switching them off, so existing debt is frozen and only new drift fails.
-- [Self-contained HTML report](decisions/self-contained-html-report.md): report.html embeds its stylesheet, script and chart and uses only system fonts, so it opens offline, from a CI artifact and behind a firewall.
+- [Self-contained HTML report](decisions/self-contained-html-report.md): report.html embeds its stylesheet, script, chart, logo and favicon and loads no fonts, so it opens offline, from a CI artifact and behind a firewall.
 
 ## Gotchas
 
@@ -108,8 +108,8 @@ Every page of the wiki with its one-line summary. Agents read this first when an
 
 ## Sources
 
-- [Changelog](sources/changelog.md): CHANGELOG.md in Keep a Changelog format; so far one Unreleased section with the engine, 28 new checks, the reports, Maven Central publishing, Java 17 and the rename from keystoneqa-testkit.
-- [CI workflows](sources/ci-workflows.md): The three GitHub Actions workflows of the library; CI on a JDK matrix, CodeQL analysis, and the tag-triggered release to Maven Central with a GitHub release.
+- [Changelog](sources/changelog.md): CHANGELOG.md in Keep a Changelog format; so far one Unreleased section with the engine, 28 new checks, continue-on-failure, the branded reports, Maven Central publishing, Java 17 and the rename from keystoneqa-testkit.
+- [CI workflows](sources/ci-workflows.md): The three GitHub Actions workflows of the library; CI on a JDK matrix with a wiki lint job, CodeQL analysis kept as a build artifact, and the tag-triggered release to Maven Central with a GitHub release.
 - [Community files](sources/community-files.md): CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, NOTICE, LICENSE, the issue and pull request templates and the Dependabot configuration.
 - [Checks reference (docs/checks.md)](sources/docs-checks.md): The user-facing catalogue of all 39 checks in five guards, with what each finds, why, sample violations and the fix.
 - [Configuration reference (docs/configuration.md)](sources/docs-configuration.md): The configuration reference - base properties in junit-platform.properties and every key of keystoneqa-guards.yml, with defaults, merge rules, strict validation, the JSON Schema, suppressions and the check ids.
@@ -119,6 +119,6 @@ Every page of the wiki with its one-line summary. Agents read this first when an
 - [Troubleshooting](sources/docs-troubleshooting.md): Symptom and message tables for guards that do not run, do not run first or run twice, rejected configuration, missing setup, surprising check results, baseline, suppressions and the report.
 - [User guide (docs/user-guide.md)](sources/docs-user-guide.md): The user guide - concepts, quick starts, when the guards run, tag taxonomy design, layout, failures, baseline, suppressions, adoption, report, own checks and team practices.
 - [Integration tests](sources/integration-tests.md): The five consumer projects in src/it that maven-invoker builds against the packaged jar; what each one sets up and what its verify.groovy asserts.
-- [Plans](sources/plans.md): PLANS.md, the roadmap; rules for every new guard, the design record of the four implemented sections and the proposals for quarantine, API contract coverage, report trends and build-level rules.
+- [Plans](sources/plans.md): PLANS.md, the roadmap; rules for every new guard, the design record of the four implemented sections and the proposals for quarantine, API contract coverage, report trends, build-level rules and configurable HTTP clients for steps.
 - [Pom](sources/pom.md): pom.xml; coordinates and versions, the minimal runtime dependency list with Cucumber optional, and the build plugins for enforcement, formatting, Javadoc, integration tests, SBOM and the release profile.
 - [README](sources/readme.md): The repository front page; what the library does, the five guards, the three-step quick start and where the documentation lives.

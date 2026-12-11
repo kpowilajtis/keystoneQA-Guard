@@ -359,7 +359,8 @@ public final class ReferenceChecks {
 
     /**
      * {@code references.perf-sla-matches-simulation}: every simulation has SLA keys in every environment, and every
-     * simulation-specific key belongs to an existing simulation.
+     * simulation-specific key belongs to an existing simulation. Without environment files there is nothing to compare
+     * and the check passes (SLAs kept elsewhere, for example in Maven profiles, are not verified).
      *
      * @param classes compiled test classes
      * @param perfPackage ArchUnit package pattern of the simulations
@@ -396,10 +397,6 @@ public final class ReferenceChecks {
         simulations.forEach((id, simulation) -> {
             String prefix = slaPrefix.replace("{simulation}", id);
             String at = "Class <" + simulation.getName() + "> " + simulation.getSourceCodeLocation();
-            if (environments.isEmpty()) {
-                violations.add(
-                        at + ": no " + prefix + "* keys - there are no environment files in " + environmentsLabel);
-            }
             environments.forEach((environment, properties) -> {
                 if (properties.keySet().stream().noneMatch(k -> k.startsWith(prefix))) {
                     violations.add(at + ": no " + prefix + "* keys in " + environmentsLabel + "/" + environment

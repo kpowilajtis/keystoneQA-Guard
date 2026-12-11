@@ -9,7 +9,8 @@ sources:
   - src/main/resources/META-INF/keystoneqa/guards-defaults.yml
   - docs/checks.md
   - docs/user-guide.md
-updated: 2026-12-09
+  - CHANGELOG.md
+updated: 2026-12-11
 ---
 
 # References package
@@ -80,22 +81,19 @@ The reference is group 1 when the pattern has a group that matched, else the who
 one of `references.perf-simulation-base-classes`. Its id is the kebab-case simple name without the suffix
 (`CheckoutLoadSimulation` → `checkout-load`). Then:
 
-1. With no environment files at all, each simulation is reported (`no perf.<id>.sla.* keys - there are no environment
-   files in ...`).
-2. Otherwise each environment file must contain at least one key starting with `references.perf-sla-prefix` (with
+1. Each environment file must contain at least one key starting with `references.perf-sla-prefix` (with
    `{simulation}` replaced by the id).
-3. Each key in the SLA namespace (the prefix up to `{simulation}`, `perf.` by default) whose next segment is not a
+2. Each key in the SLA namespace (the prefix up to `{simulation}`, `perf.` by default) whose next segment is not a
    known simulation id is reported.
 
 The classes come from `ProjectScan.classesIfPresent()`, so a project without compiled test classes has no
 simulations.
 
-> [!WARNING]
-> Contradiction: the [checks reference](../../docs/checks.md#reference-checks) says "A check whose input does not
-> exist (no service tags, no environment files, no simulations) passes", and the
-> [user guide](../../docs/user-guide.md#environments-services-and-personas) says every check passes while the
-> convention is not used. `ReferenceChecks.perfSlaMatchesSimulation` reports every simulation when there are no
-> environment files.
+With no environment files both loops run over nothing, so the check passes: SLAs kept elsewhere (Maven profiles,
+system properties) are not verified ([checks reference](../../docs/checks.md#referencesperf-sla-matches-simulation),
+[user guide](../../docs/user-guide.md#environments-services-and-personas)). Until 2026-12-11 it reported every
+simulation in that case, as the one exception to "a check whose input does not exist passes"
+([changelog](../../CHANGELOG.md#unreleased)).
 
 ### Tag targets
 

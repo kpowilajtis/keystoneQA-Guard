@@ -8,7 +8,8 @@ sources:
   - docs/checks.md
   - src/main/java/eu/keystoneqa/guard/references
   - src/main/resources/META-INF/keystoneqa/guards-defaults.yml
-updated: 2026-12-09
+  - CHANGELOG.md
+updated: 2026-12-11
 ---
 
 # Environments, services and personas
@@ -72,17 +73,16 @@ The implementation, including the matching rules and edge cases, is on the
 
 ### Conventions not used
 
-The documentation states that each check passes while its convention is not used: no service tags, no environment
-files, no simulations. `path-matches-service` stays inactive until `service-path-pattern` is set. A missing default
+The documentation states that each check passes while its convention is not used (no service tags, no environment
+files, no simulations). This includes `references.perf-sla-matches-simulation`: without environment files it has
+nothing to compare and passes, so SLAs kept elsewhere (Maven profiles, system properties) are not verified
+([user guide](../../docs/user-guide.md#environments-services-and-personas),
+[checks reference](../../docs/checks.md#reference-checks)); `ReferenceChecks.perfSlaMatchesSimulation` does the same.
+Until 2026-12-11 that check reported every simulation when there were no environment files
+([changelog](../../CHANGELOG.md#unreleased)). `path-matches-service` stays inactive until `service-path-pattern` is set. A missing default
 environments directory gives no environment files; a directory configured explicitly with
 `keystoneqa.guard.environments-dir` that does not exist fails the checks, so that a typo cannot disable them
 ([configuration reference](../../docs/configuration.md#base-properties)).
-
-> [!WARNING]
-> Contradiction: the [user guide](../../docs/user-guide.md#environments-services-and-personas) and the
-> [checks reference](../../docs/checks.md#reference-checks) say every reference check passes when there are no
-> environment files. In `ReferenceChecks.perfSlaMatchesSimulation`, a project with simulation classes but no
-> environment files gets one violation per simulation ("there are no environment files in ...").
 
 ## Examples
 

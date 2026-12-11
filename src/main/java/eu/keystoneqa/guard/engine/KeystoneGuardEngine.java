@@ -29,8 +29,9 @@ import org.opentest4j.TestAbortedException;
  * Surefire/Failsafe, Gradle and IDEs find it like the Jupiter or Cucumber engine. It contributes its guards whenever a
  * test run selects classes, packages or classpath roots (a normal {@code mvn test}), and not when only single test
  * methods are selected. A guard group is only contributed when the project has something it checks: an API-only
- * project without feature files gets the architecture guard only. A Surefire {@code -Dtest=...} filter applies to the guards like to any test class
- * ({@link SurefireTestFilter}): {@code -Dtest=OrderTest} runs without them.
+ * project without feature files gets the architecture and code guards (when it has compiled test classes), plus the
+ * reference guard when it has an environments directory. A Surefire {@code -Dtest=...} filter applies to the guards
+ * like to any test class ({@link SurefireTestFilter}): {@code -Dtest=OrderTest} runs without them.
  *
  * <p>Base properties (locations, on/off) are JUnit configuration parameters, see {@link GuardSettings}; the rules are
  * configured in {@code keystoneqa-guards.yml}.

@@ -7,7 +7,7 @@ sources:
   - src/main/java/eu/keystoneqa/guard/engine/KeystoneFeatureGuard.java
   - src/main/java/eu/keystoneqa/guard/engine/ProjectScan.java
   - docs/checks.md
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Steps package
@@ -74,11 +74,9 @@ keyword (annotation simple name) and the expression.
 Expressions that differ only by a trailing period or similar punctuation therefore have distance 0 and are always
 reported.
 
-> [!WARNING]
-> Contradiction: the [checks reference](../../docs/checks.md#stepsno-near-duplicates) describes the normalisation
-> as "lower case, whitespace collapsed"; `StepHygiene.normalise` also replaces punctuation and other non-word
-> characters (except `{` and `}`) by spaces before the distance is computed, so for example a trailing period does
-> not count at all.
+The [checks reference](../../docs/checks.md#stepsno-near-duplicates) describes the same normalisation: lower case,
+punctuation and other characters that are neither letters, digits nor `{`/`}` replaced by spaces, whitespace
+collapsed and trimmed, so a trailing period does not count.
 
 ### Statement count
 

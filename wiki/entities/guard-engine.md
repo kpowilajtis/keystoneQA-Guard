@@ -16,7 +16,7 @@ sources:
   - src/main/java/eu/keystoneqa/guard/engine/KeystoneReferenceGuard.java
   - src/main/java/eu/keystoneqa/guard/engine/KeystoneArchitectureGuard.java
   - src/main/java/eu/keystoneqa/guard/engine/KeystoneCodeGuard.java
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Guard engine
@@ -66,13 +66,10 @@ imported classes) and are reported together like the tests of one class.
 A location the project configured explicitly always applies, so a wrong path fails a check instead of hiding the
 group (see [project scan](project-scan.md)).
 
-> [!WARNING]
-> Contradiction: the Javadoc of `KeystoneGuardEngine` says "an API-only project without feature files gets the
-> architecture guard only". The code contributes the code guard under the same condition as the architecture guard,
-> and the [README](../../README.md) and [user guide 1](../../docs/user-guide.md#1-concepts) say an API-only project
-> gets "the architecture and code guards only". The README and user guide in turn leave out that the reference guard
-> also applies when `src/test/resources/environments` exists, which the user guide's table and
-> [troubleshooting](../../docs/troubleshooting.md#the-guards-do-not-run) do mention.
+The `KeystoneGuardEngine` Javadoc, the [engine package documentation](../../src/main/java/eu/keystoneqa/guard/engine/package-info.java),
+the [README](../../README.md) and [user guide 1](../../docs/user-guide.md#1-concepts) all describe this: an API-only
+project without feature files gets the architecture and code guards (when it has compiled test classes), plus the
+reference guard when it has an environments directory.
 
 ## Discovery
 
@@ -115,7 +112,7 @@ finished. The outcome maps as follows:
 | `run` ends with | Test result |
 |---|---|
 | normal return | successful |
-| `TestAbortedException` (severity `off`) | aborted (skipped) |
+| `TestAbortedException` (severity `off`, or a failing check with `keystoneqa.guard.continue-on-failure=true`) | aborted (skipped) |
 | `OutOfMemoryError` | rethrown, "like JUnit itself" |
 | any other `Throwable` (an `AssertionError` from enforcement, a configuration error) | failed |
 

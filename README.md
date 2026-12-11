@@ -18,13 +18,14 @@ fail the build on drift. No test class, runner or build plugin configuration is 
 | `KeystoneFeatureGuard` | `features.*` (2), `steps.*` (6) | features breaking the tag taxonomy; feature paths that are not kebab-case; undefined, ambiguous or unused steps (Cucumber dry-run with `cucumber.glue`); near-duplicate step expressions, regex expressions, misplaced parameter types, long step methods |
 | `KeystoneGherkinGuard` | `gherkin.*` (8) | implementation details in steps (click, xpath, status codes); several `When` blocks; long scenarios and backgrounds; duplicate scenario names; poor outlines; features without description or scenarios; inconsistent capitalisation |
 | `KeystoneReferenceGuard` | `references.*` (8) | service tags not matching the folder or the environment configuration; undefined personas; missing or orphaned payloads; environment files with different keys or `localhost` URLs; simulations without SLAs; tags whose page object, class or data file is missing |
-| `KeystoneArchitectureGuard` | `architecture.*` (8) | static mutable state, `System.out`/`err`, `java.util.logging`, `Thread.sleep`; `..steps..` using RestAssured or Playwright; `..domain..` depending on `..steps..`; `..perf..` depending on steps or Cucumber |
+| `KeystoneArchitectureGuard` | `architecture.*` (8) | static mutable state, `System.out`/`err`, `java.util.logging`, `Thread.sleep`; `..steps..` using RestAssured or a UI driver (Playwright, Selenium, Selenide); `..domain..` depending on `..steps..`; `..perf..` depending on steps or Cucumber |
 | `KeystoneCodeGuard` | `code.*` (7) | forbidden APIs; classes outside their layer; TODOs without an issue; hard-coded URLs and credentials; ordered tests and static mutable collections; assertions outside the project's assertion library (AssertJ by default) |
 
 The guards are a JUnit Platform test engine (`keystoneqa-guards`, registered through `ServiceLoader`), so Maven
 Surefire, Gradle and IDEs pick them up the same way they pick up the Jupiter or Cucumber engine. A guard only runs
-when the project has something it checks: an API-only project without feature files gets the architecture and code guards only,
-and needs neither Cucumber nor any configuration.
+when the project has something it checks: an API-only project without feature files gets the architecture and code guards
+(plus the reference guard when it has a `src/test/resources/environments` directory), and needs neither Cucumber nor
+any configuration.
 
 ## Quick start
 
@@ -60,8 +61,9 @@ tags:
     suite: { tags: ["@smoke", "@regression"], min: 1, max: 1 }
 ```
 
-Then run `mvn test`. The guards appear as *keystoneQA Guard: features*, *gherkin*, *references*, *architecture* and
-*code*, and reports are written to `target/keystoneqa-guards/` after every run, passed or failed: `report.html` to
+Then run `mvn test`. The guards appear in the Maven output as `KeystoneFeatureGuard`, ... and in the IDE as
+*keystoneQA Guard: features*, *gherkin*, *references*, *architecture* and *code*, and reports are written to
+`target/keystoneqa-guards/` after every run, passed or failed: `report.html` to
 read in a browser, `report.md` for pull request comments, and `report.sarif` for inline annotations in GitHub code
 scanning and other SARIF tools.
 
@@ -102,4 +104,5 @@ Bug reports, check proposals and pull requests are welcome: read [CONTRIBUTING.m
 
 ## License
 
-[Apache License 2.0](LICENSE).
+[Apache License 2.0](LICENSE). The keystoneQA names, logos and icons are brand assets and not covered by it; they
+ship unmodified in the jar and in the generated reports. See [NOTICE](NOTICE).

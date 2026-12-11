@@ -6,6 +6,7 @@ import static com.tngtech.archunit.library.GeneralCodingRules.NO_CLASSES_SHOULD_
 import static com.tngtech.archunit.library.GeneralCodingRules.NO_CLASSES_SHOULD_USE_JAVA_UTIL_LOGGING;
 
 import com.tngtech.archunit.lang.ArchRule;
+import java.util.List;
 
 /**
  * ArchUnit rules that encode the keystoneQA design principles, for use in the {@code ArchitectureTest} of a test
@@ -65,7 +66,8 @@ public final class KeystoneRules {
         return noClasses()
                 .should()
                 .callMethod(Thread.class, "sleep", long.class)
-                .because("use Waiter (Awaitility) or Playwright auto-waiting instead of fixed sleeps");
+                .because("wait for a condition (Awaitility, the UI driver's auto-waiting or explicit waits) instead of"
+                        + " fixed sleeps");
     }
 
     /**
@@ -88,19 +90,27 @@ public final class KeystoneRules {
     }
 
     /**
-     * Step definitions never touch Playwright; locators and UI assertions live in page objects.
+     * ArchUnit package patterns of the UI drivers kept out of step definitions: Playwright, Selenium WebDriver and
+     * Selenide.
+     */
+    public static final List<String> UI_DRIVER_PACKAGES =
+            List.of("com.microsoft.playwright..", "org.openqa.selenium..", "com.codeborne.selenide..");
+
+    /**
+     * Step definitions never touch a UI driver (Playwright, Selenium WebDriver or Selenide); locators, interactions
+     * and UI assertions live in page objects.
      *
      * @param stepsPackage ArchUnit package pattern of the step definitions, for example {@code ..steps..}
      * @return rule over classes in {@code stepsPackage}
      */
-    public static ArchRule stepsDoNotUsePlaywright(String stepsPackage) {
+    public static ArchRule stepsDoNotUseUiDriver(String stepsPackage) {
         return noClasses()
                 .that()
                 .resideInAPackage(stepsPackage)
                 .should()
                 .dependOnClassesThat()
-                .resideInAPackage("com.microsoft.playwright..")
-                .because("locators and UI assertions belong to page objects");
+                .resideInAnyPackage(UI_DRIVER_PACKAGES.toArray(String[]::new))
+                .because("locators, UI interactions and UI assertions belong to page objects");
     }
 
     /**

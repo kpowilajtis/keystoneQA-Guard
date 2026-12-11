@@ -11,7 +11,7 @@ For maintainers of `keystoneqa-guard`. Users of the library start with the [inst
 ## Build
 
 ```
-mvn spotless:apply              # format (palantir-java-format; the build fails on unformatted code)
+mvn spotless:apply              # format (palantir-java-format; `mvn verify` fails on unformatted code, except on JDK 25, see CI)
 mvn verify                      # unit, engine and architecture tests, Javadoc, consumer integration tests
 mvn verify -Dinvoker.skip       # the same without the integration tests (faster)
 mvn verify "-Dinvoker.test=api-only"   # one integration test
@@ -24,8 +24,8 @@ The build produces:
 |---|---|
 | `keystoneqa-guard-<version>.jar` | Reproducible (`project.build.outputTimestamp`). Manifest: `Automatic-Module-Name: eu.keystoneqa.guard`, `Implementation-Version` (reported by the engine to the JUnit Platform) |
 | `-sources.jar` | `maven-source-plugin` |
-| `-javadoc.jar` | `maven-javadoc-plugin` with doclint: a broken `{@link}` or a missing `@param` fails the build |
-| `-cyclonedx.json` | CycloneDX software bill of materials of the runtime dependencies (`target/bom.json`) |
+| `-javadoc.jar` | `maven-javadoc-plugin` with doclint `all,-missing`: broken Javadoc (a bad `{@link}`, malformed HTML) fails the build; missing Javadoc, such as a missing `@param`, does not |
+| `-cyclonedx.json` | CycloneDX software bill of materials of the runtime dependencies. The build writes `target/bom.json` (the plugin's default name); it is attached with the classifier `cyclonedx` and published as `keystoneqa-guard-<version>-cyclonedx.json` |
 
 ## Project layout
 
@@ -221,7 +221,7 @@ For a major release, add an upgrade section to the release notes and to
 
 | Workflow | When | What |
 |---|---|---|
-| `ci.yml` | Pushes to `main`, pull requests | `mvn verify` on JDK 17, 21 and 25 (Ubuntu) and JDK 21 (Windows): formatting, tests, Javadoc, SBOM, integration tests. On failure it keeps the integration-test logs and reports as an artifact. A second job lints the wiki (`python wiki/tools/wiki.py lint`) |
+| `ci.yml` | Pushes to `main`, pull requests | `mvn verify` on JDK 17, 21 and 25 (Ubuntu) and JDK 21 (Windows): tests, Javadoc, SBOM, integration tests, and formatting on every JDK except 25 (`-Dspotless.check.skip=true`, because the current Palantir formatter uses javac internals that changed in JDK 25). On failure it keeps the integration-test logs and reports as an artifact. A second job lints the wiki (`python wiki/tools/wiki.py lint`) |
 | `release.yml` | Tags `v<major>.<minor>.<patch>` | Checks tag = POM version, publishes to Maven Central, creates the GitHub release |
 | `codeql.yml` | Pushes to `main`, pull requests, weekly | CodeQL security analysis of the Java code |
 | `dependabot.yml` | Weekly | Grouped updates for Maven dependencies, plugins and GitHub Actions; JUnit and Cucumber majors are ignored |
@@ -247,7 +247,8 @@ code disagree. This repository is its source; the wiki never changes it.
 ## Code conventions
 
 - Formatting: palantir-java-format via Spotless; `.editorconfig` for other files (LF, 2-space YAML/JSON/feature).
-- Every public type and method has Javadoc; doclint enforces it.
+- Every public type and method has Javadoc. Doclint (`all,-missing`) only fails the build on broken Javadoc, so
+  missing Javadoc is caught in review, not by the build.
 - Messages are user documentation: they say what is wrong, where, and what to do, and they are covered by tests.
   When a message changes, update [troubleshooting.md](troubleshooting.md) and [checks.md](checks.md).
 - Records for configuration and values; no mutable static state (the library obeys its own rules).

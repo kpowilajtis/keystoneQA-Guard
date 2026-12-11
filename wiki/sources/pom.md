@@ -4,7 +4,7 @@ type: source
 summary: pom.xml; coordinates and versions, the minimal runtime dependency list with Cucumber optional, and the build plugins for enforcement, formatting, Javadoc, integration tests, SBOM and the release profile.
 sources:
   - pom.xml
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Pom
@@ -38,14 +38,19 @@ is kept minimal.
 | Dependency | Scope | Note in the POM |
 |---|---|---|
 | `junit-platform-engine` | compile | The engine API ([guard engine](../entities/guard-engine.md)). |
-| `junit-jupiter-api` | compile | "Only for the DynamicTest helpers of FeatureChecks" ([tags package](../entities/tags-package.md)). |
+| `junit-jupiter-api` | compile | "Only for the DynamicTest helpers of FeatureChecks"; `TestAbortedException` comes from `org.opentest4j`, a dependency of `junit-platform-engine` ([tags package](../entities/tags-package.md)). |
 | `archunit` | compile | Core only; `archunit-junit5` is test-scoped ([architecture package](../entities/architecture-package.md)). |
-| `cucumber-core` | **optional** | "Only steps.coverage needs it, and projects with feature files bring their own Cucumber" ([Cucumber optional](../decisions/cucumber-optional.md)). |
+| `cucumber-core` | **optional** | "Only steps.coverage and steps.no-unused need it (their shared Cucumber dry-run), and projects with feature files bring their own Cucumber" ([Cucumber optional](../decisions/cucumber-optional.md)). |
 | `jackson-databind`, `jackson-dataformat-yaml` | compile | Reading the rules file, writing reports. |
 | `slf4j-api` | compile | No backend. |
 | `junit-jupiter`, `junit-platform-testkit`, `assertj-core`, `archunit-junit5`, `cucumber-java`, `logback-classic` | test | The library's own tests. |
 
 BOMs imported: Cucumber, JUnit and Jackson.
+
+### Resources
+
+Besides `src/main/resources`, the build copies `LICENSE` and `NOTICE` from the project directory into `META-INF` of
+the jar, so the brand-asset terms of `NOTICE` ship with the artifact ([community files](community-files.md)).
 
 ### Build plugins
 
@@ -58,7 +63,7 @@ BOMs imported: Cucumber, JUnit and Jackson.
 | `maven-invoker-plugin` | Clones `src/it` to `target/it`, uses the local repository `target/it-repo` and `src/it/settings.xml`, runs goal `test`, then the `verify` post-build script, streams logs on failure and writes a JUnit report ([integration tests](integration-tests.md)). |
 | `maven-source-plugin` | Sources jar. |
 | `maven-javadoc-plugin` | `doclint` `all,-missing`, quiet: broken Javadoc fails the build, missing Javadoc does not. |
-| `cyclonedx-maven-plugin` | Library SBOM in JSON at `package`, without test scope. |
+| `cyclonedx-maven-plugin` | Library SBOM in JSON at `package`, without test scope: written to `target/bom.json`, attached with the classifier `cyclonedx` and published as `keystoneqa-guard-<version>-cyclonedx.json` next to the jar. |
 
 The `release` profile adds `maven-gpg-plugin` (sign at `verify`) and `central-publishing-maven-plugin`
 (`publishingServerId` `central`, auto-publish, wait until published). It is run by the release workflow
@@ -73,23 +78,10 @@ The `release` profile adds `maven-gpg-plugin` (sign at `verify`) and `central-pu
   invoker plugin ([invoker does not filter verify.groovy](../gotchas/invoker-verify-not-filtered.md)).
 - The `<description>` still names only "tag taxonomy, feature paths, step definition coverage and architecture
   rules", the set before the four sections of the [roadmap](../concepts/roadmap.md) were implemented.
-
-> [!WARNING]
-> Contradiction: the comment on `cucumber-core` says only `steps.coverage` needs Cucumber. The
-> [installation manual](../../docs/installation.md#31-cucumber-projects), troubleshooting and the
-> `features-without-cucumber` integration test (`failures="2"`) say both `steps.coverage` and `steps.no-unused` need
-> it.
-
-> [!WARNING]
-> Contradiction: the POM comment and the [development guide](../../docs/development.md#build) disagree on doclint
-> (missing Javadoc does not fail here; the guide says a missing `@param` fails) and on the SBOM file name
-> (`target/keystoneqa-guard-<version>-cyclonedx.json` here, `target/bom.json` in the guide and the release workflow).
-> See [development guide](docs-development.md).
-
-> [!WARNING]
-> Contradiction: the POM comment says `junit-jupiter-api` is only for the `DynamicTest` helpers; the
-> [installation manual](../../docs/installation.md#1-prerequisites) says it is for `TestAbortedException` and the
-> public building blocks.
+- The declared licence is `Apache-2.0` only; the exception for the brand assets travels in `META-INF/NOTICE` of the
+  jar ([community files](community-files.md)).
+- The POM comments on the optional Cucumber dependency, `junit-jupiter-api`, doclint and the SBOM file names agree
+  with the [installation manual](docs-installation.md) and the [development guide](docs-development.md).
 
 ## Pages fed
 

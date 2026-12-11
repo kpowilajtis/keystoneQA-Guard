@@ -7,7 +7,7 @@ sources:
   - docs/configuration.md
   - src/main/java/eu/keystoneqa/guard/engine/KeystoneGherkinGuard.java
   - src/main/resources/META-INF/keystoneqa/guards-defaults.yml
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Gherkin guard
@@ -26,10 +26,7 @@ is set explicitly, or the features directory (default `src/test/resources/featur
 calls `ProjectScan.requireFeatures()`, so an explicitly configured directory without feature files fails every check
 with `No feature files in <dir>, ...`.
 
-> [!WARNING]
-> Contradiction: [docs/checks.md](../../docs/checks.md#checks-reference) says the Gherkin checks run when
-> `keystoneqa.guard.features-dir` exists. `KeystoneGherkinGuard.applies()` requires the default directory to contain
-> at least one `.feature` file, or the property to be set explicitly.
+The [checks reference](../../docs/checks.md#checks-reference) states the same condition ("has feature files").
 
 The checks read the parsed features below the features directory, backgrounds, `Rule`s, outlines, tables and doc
 strings included. Features with a `# language:` other than English are skipped, because the checks rely on English
