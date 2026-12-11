@@ -1,0 +1,112 @@
+# KeystoneQA guard defaults. A project's keystoneqa-guards.yml is merged over this file (mappings key by key, lists
+# and scalars replace). Severities: fail (violations fail the build), warn (reported only), off (check skipped).
+tags:
+  unknown-tags: fail
+features:
+  tag-taxonomy: fail
+  kebab-case-paths: fail
+steps:
+  coverage: fail
+  no-unused: fail
+  no-near-duplicates: fail
+  cucumber-expressions-only: fail
+  parameter-types-registered: fail
+  max-length: fail
+  near-duplicate-threshold: 0.1
+  max-statements: 10
+gherkin:
+  banned-phrases: fail
+  banned-phrase-list:
+    - pattern: '(?i)\bclick(s|ed|ing)?\b'
+      reason: "describe intent, not UI mechanics"
+    - pattern: '(?i)\bbuttons?\b'
+      reason: "describe intent, not UI elements"
+    - pattern: '(?i)\b(xpath|css)\b'
+      reason: "locators belong in page objects"
+    - pattern: '(?i)\bstatus code\s*\d{3}\b'
+      reason: "assert the business outcome; keep HTTP details in the steps"
+    - pattern: '(?i)\bjson ?path\b'
+      reason: "assert the business outcome; keep response parsing in the steps"
+    - pattern: '(?i)\bhttps?://'
+      reason: "URLs come from the environment configuration"
+    - pattern: '(?i)\bsleep(s|ing)?\b'
+      reason: "describe the expected outcome, not a delay"
+    - pattern: '(?i)\bwait(s|ing)? for\b'
+      reason: "describe the expected outcome; waiting is a step implementation detail"
+  single-when: fail
+  max-steps: fail
+  max-steps-limit: 10
+  unique-scenario-names: fail
+  unique-scenario-names-scope: feature
+  scenario-outline-rows: fail
+  scenario-outline-min-rows: 2
+  no-empty-feature: fail
+  title-case: fail
+  title-case-style: sentence
+  title-case-exceptions: []
+  background-size: fail
+  background-size-limit: 5
+  persona-pattern: 'the "([^"]+)" (?:is logged in|logs in)'
+references:
+  path-matches-service: fail
+  service-is-configured: fail
+  personas-are-defined: fail
+  resources-exist: fail
+  no-orphan-resources: fail
+  environment-parity: fail
+  perf-sla-matches-simulation: fail
+  tag-targets: fail
+  service-tag-prefix: "@service_"
+  service-url-key: "service.{service}.base-url"
+  persona-keys: ["persona.{persona}.username"]
+  reference-patterns:
+    - '(?<![\w-])(?:payloads|schemas|data)/[\w./-]+\.(?:json|xml|csv|ya?ml|txt|graphql)'
+  orphan-dirs: [payloads, schemas, data]
+  local-environments: [local]
+  perf-sla-prefix: "perf.{simulation}.sla."
+  tag-target-list: []
+  perf-simulation-suffix: Simulation
+  perf-simulation-base-classes: [io.gatling.javaapi.core.Simulation]
+architecture:
+  packages:
+    steps: "..steps.."
+    domain: "..domain.."
+    perf: "..perf.."
+  rules:
+    static-fields-are-final: fail
+    no-standard-streams: fail
+    no-java-util-logging: fail
+    no-thread-sleep: fail
+    steps-do-not-call-http: fail
+    steps-do-not-use-playwright: fail
+    domain-does-not-depend-on-steps: fail
+    perf-does-not-depend-on-cucumber: fail
+code:
+  forbidden-apis: fail
+  forbidden-api-list:
+    - api: "java.lang.System#getenv"
+      use: "the project configuration (environment properties, secrets)"
+      allowed-in: ["..config.."]
+    - api: "java.util.Date#new"
+      use: "java.time (Instant, LocalDate) with an injectable Clock"
+  naming: fail
+  naming-rules:
+    Steps: steps
+    Simulation: perf
+    Client: domain
+    Service: domain
+  todo-has-issue: fail
+  issue-pattern: '[A-Z][A-Z0-9]+-\d+'
+  no-hardcoded-urls: fail
+  allowed-urls:
+    - 'https?://(www\.)?w3\.org/.*'
+    - 'https?://json-schema\.org/.*'
+  urls-allowed-in: ["..config.."]
+  no-hardcoded-credentials: fail
+  credential-name-pattern: '(?i)(?!.*(key|name|property|prop|param|header|field|label|path|env|var|url|uri)$).*(password|passwd|secret|token).*'
+  no-test-order-dependency: fail
+  assertions-library: fail
+  assertion-library: "AssertJ (Assertions.assertThat)"
+  banned-assertions: [org.junit.Assert, junit.framework.Assert, org.testng.Assert, org.hamcrest.MatcherAssert]
+  banned-assertions-in-steps: [org.junit.jupiter.api.Assertions]
+suppressions: []

@@ -1,0 +1,47 @@
+name: Bug report
+description: A check reports something wrong, misses a violation, or the engine fails.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: keystoneqa-guard version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Java, Maven or Gradle, JUnit and Cucumber versions
+      placeholder: Temurin 21, Maven 3.9.9, JUnit 5.11.4, Cucumber 7.20.1
+    validations:
+      required: true
+  - type: input
+    id: check
+    attributes:
+      label: Check id
+      description: For example features.tag-taxonomy. Leave empty for engine or configuration problems.
+  - type: textarea
+    id: config
+    attributes:
+      label: Relevant part of keystoneqa-guards.yml
+      render: yaml
+  - type: textarea
+    id: input
+    attributes:
+      label: Minimal input
+      description: The feature file, class or environment file that triggers the problem.
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: The violation or stack trace, ideally from target/keystoneqa-guards/report.md.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Unit test logging for the KeystoneQA module build: framework at INFO, noisy libraries at WARN. -->
+<configuration>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+    <logger name="eu.keystoneqa" level="INFO"/>
+    <logger name="com.tngtech.archunit" level="WARN"/>
+    <logger name="io.gatling" level="WARN"/>
+    <logger name="io.netty" level="WARN"/>
+    <root level="WARN">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>

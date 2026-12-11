@@ -1,0 +1,3 @@
+tags:
+  groups:
+    layer: { tags: ["@api", "@ui"], applies-to: feature, min: 1, max: 1 }

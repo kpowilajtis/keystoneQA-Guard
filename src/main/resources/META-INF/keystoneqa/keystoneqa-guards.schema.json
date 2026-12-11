@@ -1,0 +1,264 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/keystoneqa/keystoneqa-guard/main/src/main/resources/META-INF/keystoneqa/keystoneqa-guards.schema.json",
+  "title": "KeystoneQA guards (keystoneqa-guards.yml)",
+  "description": "Rules the tests of a KeystoneQA project must follow, checked on every `mvn test`. Values not set here come from the KeystoneQA defaults.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "tags": {
+      "description": "Tag taxonomy every feature file must follow.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "unknown-tags": {
+          "description": "What to do with tags that belong to no group. Use 'ignore' only during a migration.",
+          "enum": ["fail", "ignore"],
+          "default": "fail"
+        },
+        "groups": {
+          "description": "Tag groups, in the order they are reported. Each tag belongs to exactly one group.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "$ref": "#/definitions/tagGroup" }
+        }
+      }
+    },
+    "features": {
+      "description": "Severities of the feature file checks.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tag-taxonomy": { "description": "Check features.tag-taxonomy: every feature file follows the tag taxonomy.", "$ref": "#/definitions/severity" },
+        "kebab-case-paths": { "description": "Check features.kebab-case-paths: feature file and folder names are kebab-case.", "$ref": "#/definitions/severity" }
+      }
+    },
+    "steps": {
+      "description": "Severities and limits of the step definition checks.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "coverage": { "description": "Check steps.coverage: Cucumber dry-run, every step has exactly one definition.", "$ref": "#/definitions/severity" },
+        "no-unused": { "description": "Check steps.no-unused: every step definition of the project is used by at least one Gherkin step.", "$ref": "#/definitions/severity" },
+        "no-near-duplicates": { "description": "Check steps.no-near-duplicates: no two step expressions that differ only by a few characters.", "$ref": "#/definitions/severity" },
+        "cucumber-expressions-only": { "description": "Check steps.cucumber-expressions-only: step annotations use Cucumber expressions, not regexes (^...$).", "$ref": "#/definitions/severity" },
+        "parameter-types-registered": { "description": "Check steps.parameter-types-registered: each @ParameterType is declared once, in the parameter types package.", "$ref": "#/definitions/severity" },
+        "max-length": { "description": "Check steps.max-length: a step definition method has at most max-statements statements; move logic to the domain layer.", "$ref": "#/definitions/severity" },
+        "near-duplicate-threshold": { "description": "Normalised Levenshtein distance (0 to below 1) up to which two step expressions are near duplicates.", "type": "number", "minimum": 0, "exclusiveMaximum": 1, "default": 0.1 },
+        "parameter-types-package": { "description": "ArchUnit package pattern where @ParameterType methods live. Default: architecture.packages.steps.", "type": "string" },
+        "max-statements": { "description": "Maximum number of statements (and control structures) of a step definition method.", "type": "integer", "minimum": 1, "default": 10 }
+      }
+    },
+    "gherkin": {
+      "description": "Severities and limits of the Gherkin quality checks: features stay declarative business documentation.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "banned-phrases": { "description": "Check gherkin.banned-phrases: no implementation-leak phrase (click, xpath, status code 200, ...) in names and steps.", "$ref": "#/definitions/severity" },
+        "banned-phrase-list": {
+          "description": "Banned phrases. Replaces the default list when set.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["pattern", "reason"],
+            "properties": {
+              "pattern": { "description": "Java regex searched in feature names, scenario names and step texts. Single quotes keep backslashes.", "type": "string", "format": "regex" },
+              "reason": { "description": "What to write instead, shown in the violation.", "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "single-when": { "description": "Check gherkin.single-when: at most one When block per scenario.", "$ref": "#/definitions/severity" },
+        "max-steps": { "description": "Check gherkin.max-steps: at most max-steps-limit steps per scenario, background included.", "$ref": "#/definitions/severity" },
+        "max-steps-limit": { "description": "Maximum number of steps of a scenario, background included.", "type": "integer", "minimum": 1, "default": 10 },
+        "unique-scenario-names": { "description": "Check gherkin.unique-scenario-names: no two scenarios with the same name.", "$ref": "#/definitions/severity" },
+        "unique-scenario-names-scope": { "description": "feature: unique within each feature. project: unique across all features.", "enum": ["feature", "project"], "default": "feature" },
+        "scenario-outline-rows": { "description": "Check gherkin.scenario-outline-rows: outlines have enough example rows and every column is used.", "$ref": "#/definitions/severity" },
+        "scenario-outline-min-rows": { "description": "Minimum number of example rows of a scenario outline (below it, write a plain scenario).", "type": "integer", "minimum": 1, "default": 2 },
+        "no-empty-feature": { "description": "Check gherkin.no-empty-feature: a feature has a description, at least one scenario, and every scenario has steps.", "$ref": "#/definitions/severity" },
+        "title-case": { "description": "Check gherkin.title-case: feature and scenario names follow title-case-style and do not end with a period.", "$ref": "#/definitions/severity" },
+        "title-case-style": { "description": "sentence: first word capitalised only. title: every major word capitalised. any: only the trailing period is checked.", "enum": ["sentence", "title", "any"], "default": "sentence" },
+        "title-case-exceptions": { "description": "Capitalised words allowed anywhere in a sentence-case name (proper nouns, acronyms are always allowed).", "type": "array", "items": { "type": "string" } },
+        "background-size": { "description": "Check gherkin.background-size: backgrounds have at most background-size-limit steps, all Given.", "$ref": "#/definitions/severity" },
+        "background-size-limit": { "description": "Maximum number of steps of a background.", "type": "integer", "minimum": 0, "default": 5 },
+        "persona-pattern": { "description": "Java regex finding persona names in steps (group 1); used by references.personas-are-defined.", "type": "string", "format": "regex" }
+      }
+    },
+    "references": {
+      "description": "Cross-reference checks between features, folders, environment files, resources and simulations.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path-matches-service": { "description": "Check references.path-matches-service: a feature whose path matches service-path-pattern carries the service tag of its folder, and service tags match the folder. Inactive without service-path-pattern.", "$ref": "#/definitions/severity" },
+        "service-is-configured": { "description": "Check references.service-is-configured: every tagged service is in the service registry and has a base URL in every environment.", "$ref": "#/definitions/severity" },
+        "personas-are-defined": { "description": "Check references.personas-are-defined: every persona named in a step has its persona-keys in every environment.", "$ref": "#/definitions/severity" },
+        "resources-exist": { "description": "Check references.resources-exist: every payload, schema or data file referenced by a feature or Java source exists.", "$ref": "#/definitions/severity" },
+        "no-orphan-resources": { "description": "Check references.no-orphan-resources: every file in the orphan-dirs is referenced.", "$ref": "#/definitions/severity" },
+        "environment-parity": { "description": "Check references.environment-parity: all environment files define the same keys; only local environments point to localhost.", "$ref": "#/definitions/severity" },
+        "perf-sla-matches-simulation": { "description": "Check references.perf-sla-matches-simulation: every simulation has SLA keys in every environment and every SLA key has a simulation.", "$ref": "#/definitions/severity" },
+        "tag-targets": { "description": "Check references.tag-targets: every tag of a family in tag-target-list points to an existing class or test resource.", "$ref": "#/definitions/severity" },
+        "service-tag-prefix": { "description": "Prefix of service tags.", "type": "string", "pattern": "^@", "default": "@service_" },
+        "service-path-pattern": { "description": "Java regex matched against the feature path below the features directory; group 1 is the service folder, e.g. '([^/]+)/.+' for features/<service>/... Not set: path-matches-service is inactive.", "type": "string", "format": "regex" },
+        "service-registry": { "description": "Fully qualified name of the enum listing the services (constants compared lower-case, _ as -). Not set: registry not checked.", "type": "string" },
+        "service-url-key": { "description": "Environment key of a service's base URL; {service} is the service name.", "type": "string", "pattern": "\\{service\\}", "default": "service.{service}.base-url" },
+        "persona-keys": { "description": "Environment keys every persona needs; {persona} is the kebab-case persona name.", "type": "array", "items": { "type": "string", "pattern": "\\{persona\\}" } },
+        "reference-patterns": { "description": "Java regexes finding resource references in features and Java sources (group 1 if present, else the whole match).", "type": "array", "items": { "type": "string", "format": "regex" } },
+        "orphan-dirs": { "description": "Folders below the test resources whose files must be referenced.", "type": "array", "items": { "type": "string" } },
+        "local-environments": { "description": "Environments (properties file names without extension) allowed to point to localhost.", "type": "array", "items": { "type": "string" } },
+        "perf-sla-prefix": { "description": "Prefix of a simulation's SLA keys; {simulation} is the kebab-case simulation name without 'Simulation'.", "type": "string", "pattern": "\\{simulation\\}", "default": "perf.{simulation}.sla." },
+        "tag-target-list": {
+          "description": "Tag families and what each tag points to. {name} is the name captured by group 1 of tag, {Name} the same name in PascalCase.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["tag"],
+            "oneOf": [{ "required": ["class-name"] }, { "required": ["resource"] }],
+            "properties": {
+              "tag": { "description": "Java regex matching the whole tag, group 1 captures the name, e.g. '@page_([a-z0-9-]+)'.", "type": "string", "format": "regex" },
+              "class-name": { "description": "Simple name of the class each tag needs, e.g. '{Name}Page'.", "type": "string" },
+              "in-package": { "description": "ArchUnit package pattern the class must be in, e.g. '..pages..' (optional).", "type": "string" },
+              "resource": { "description": "Path below the test resources each tag needs, e.g. 'data/{name}.csv'.", "type": "string" }
+            }
+          }
+        },
+        "perf-simulation-suffix": { "description": "Class name suffix of a performance simulation, removed from its id ({simulation}).", "type": "string", "default": "Simulation" },
+        "perf-simulation-base-classes": { "description": "Fully qualified base classes or interfaces that make a class a simulation (Gatling by default; add JMeter DSL, k6 wrappers...).", "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "architecture": {
+      "description": "Design rules checked on the compiled test code.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "packages": {
+          "description": "ArchUnit package patterns of the project's layers.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "steps": { "description": "Step definitions.", "type": "string", "default": "..steps.." },
+            "domain": { "description": "API clients and domain types.", "type": "string", "default": "..domain.." },
+            "perf": { "description": "Gatling simulations.", "type": "string", "default": "..perf.." }
+          }
+        },
+        "rules": {
+          "description": "Severities of the design rules (check ids architecture.<rule>); all fail by default. Lowering one is a team decision.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "static-fields-are-final": { "description": "No static mutable state (breaks parallel runs).", "$ref": "#/definitions/severity" },
+            "no-standard-streams": { "description": "No System.out / System.err; use a logger.", "$ref": "#/definitions/severity" },
+            "no-java-util-logging": { "description": "No java.util.logging; use SLF4J.", "$ref": "#/definitions/severity" },
+            "no-thread-sleep": { "description": "No Thread.sleep; poll with a waiter.", "$ref": "#/definitions/severity" },
+            "steps-do-not-call-http": { "description": "Step definitions do not use RestAssured directly.", "$ref": "#/definitions/severity" },
+            "steps-do-not-use-playwright": { "description": "Step definitions do not use Playwright directly.", "$ref": "#/definitions/severity" },
+            "domain-does-not-depend-on-steps": { "description": "The domain layer does not depend on step definitions.", "$ref": "#/definitions/severity" },
+            "perf-does-not-depend-on-cucumber": { "description": "Simulations depend neither on steps nor on Cucumber.", "$ref": "#/definitions/severity" }
+          }
+        }
+      }
+    },
+    "code": {
+      "description": "Code conventions checked on the compiled test classes and the test sources.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "forbidden-apis": { "description": "Check code.forbidden-apis: no use of the APIs in forbidden-api-list.", "$ref": "#/definitions/severity" },
+        "forbidden-api-list": {
+          "description": "Banned APIs, each with its replacement. Replaces the default list when set.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["api", "use"],
+            "properties": {
+              "api": { "description": "pkg.Class (any use), pkg.Class#method (calls), pkg.Class#new (constructor calls) or pkg.. (any class of the package).", "type": "string" },
+              "use": { "description": "What to use instead, shown in the violation.", "type": "string", "minLength": 1 },
+              "reason": { "description": "Why the API is banned (optional).", "type": "string" },
+              "allowed-in": { "description": "ArchUnit package patterns where the API stays allowed, e.g. ..config..", "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "naming": { "description": "Check code.naming: classes with a configured suffix live in the configured package.", "$ref": "#/definitions/severity" },
+        "naming-rules": {
+          "description": "Class name suffix to ArchUnit package pattern, or to a layer of architecture.packages (steps, domain, perf). Set a suffix to null to remove a default rule.",
+          "type": "object",
+          "additionalProperties": { "type": ["string", "null"] }
+        },
+        "todo-has-issue": { "description": "Check code.todo-has-issue: every TODO / FIXME comment carries an issue key.", "$ref": "#/definitions/severity" },
+        "issue-pattern": { "description": "Java regex of an issue key, searched on the TODO / FIXME comment line.", "type": "string", "format": "regex", "default": "[A-Z][A-Z0-9]+-\\d+" },
+        "no-hardcoded-urls": { "description": "Check code.no-hardcoded-urls: no http(s):// string literals in the test sources; URLs come from the environment.", "$ref": "#/definitions/severity" },
+        "allowed-urls": { "description": "Java regexes of URL literals that are not environment specific (XML namespaces, JSON schema ids).", "type": "array", "items": { "type": "string", "format": "regex" } },
+        "urls-allowed-in": { "description": "ArchUnit package patterns where URL literals are allowed.", "type": "array", "items": { "type": "string" } },
+        "no-hardcoded-credentials": { "description": "Check code.no-hardcoded-credentials: no string literal assigned to a credential-like name.", "$ref": "#/definitions/severity" },
+        "credential-name-pattern": { "description": "Java regex of field and variable names that hold credentials.", "type": "string", "format": "regex" },
+        "no-test-order-dependency": { "description": "Check code.no-test-order-dependency: no @TestMethodOrder / @Order / @FixMethodOrder and no static mutable collections.", "$ref": "#/definitions/severity" },
+        "assertions-library": { "description": "Check code.assertions-library: one assertion library; no assert keyword, no banned-assertions, no banned-assertions-in-steps in step definitions.", "$ref": "#/definitions/severity" },
+        "assertion-library": { "description": "The project's assertion library, shown in violations as what to use instead.", "type": "string", "default": "AssertJ (Assertions.assertThat)" },
+        "banned-assertions": { "description": "Assertion classes (pkg.Class) or packages (pkg..) banned everywhere. Replaces the default list when set.", "type": "array", "items": { "type": "string", "pattern": "^[\\w$]+(\\.[\\w$]+)*(\\.\\.)?$" } },
+        "banned-assertions-in-steps": { "description": "Assertion classes or packages banned in step definitions only.", "type": "array", "items": { "type": "string", "pattern": "^[\\w$]+(\\.[\\w$]+)*(\\.\\.)?$" } }
+      }
+    },
+    "suppressions": {
+      "description": "Accepted violations. Each needs a reason, a ticket and an end date; expired or unused suppressions fail their check.",
+      "type": "array",
+      "items": { "$ref": "#/definitions/suppression" }
+    }
+  },
+  "definitions": {
+    "severity": {
+      "description": "fail: violations fail the build. warn: reported in target/keystoneqa-guards/report.md only. off: check skipped.",
+      "enum": ["fail", "warn", "off"],
+      "default": "fail"
+    },
+    "suppression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["check", "match", "reason", "issue", "until"],
+      "properties": {
+        "check": { "description": "Check id, e.g. features.tag-taxonomy, steps.coverage, gherkin.single-when, architecture.no-thread-sleep, code.naming.", "type": "string" },
+        "match": { "description": "Java regex searched in the violation text (without line numbers). Single quotes keep backslashes.", "type": "string", "format": "regex" },
+        "reason": { "description": "Why the violation is accepted.", "type": "string", "minLength": 1 },
+        "issue": { "description": "Ticket that removes the suppression.", "type": "string", "minLength": 1 },
+        "until": { "description": "Last day the suppression applies (yyyy-mm-dd); afterwards the check fails.", "type": "string", "format": "date" }
+      }
+    },
+    "tag": { "type": "string", "pattern": "^@\\S+$" },
+    "tagGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "anyOf": [{ "required": ["tags"] }, { "required": ["pattern"] }],
+      "properties": {
+        "description": { "description": "Purpose of the group, shown in violation messages.", "type": "string" },
+        "tags": {
+          "description": "Allowed tags. Quote them: YAML reserves @.",
+          "type": "array",
+          "items": { "$ref": "#/definitions/tag" },
+          "uniqueItems": true
+        },
+        "pattern": {
+          "description": "Java regex for parameterised tags, e.g. '@endpoint_[a-z0-9]+(-[a-z0-9]+)*'. Use single quotes so backslashes stay as written.",
+          "type": "string",
+          "format": "regex"
+        },
+        "applies-to": {
+          "description": "feature: Feature line only, counted per feature. scenario: Rule/Scenario/Examples only, counted per executable scenario. any: anywhere, counted per executable scenario including inherited tags.",
+          "enum": ["feature", "scenario", "any"],
+          "default": "any"
+        },
+        "min": { "description": "Minimum number of tags of the group.", "type": "integer", "minimum": 0, "default": 0 },
+        "max": { "description": "Maximum number of tags of the group (default unbounded).", "type": "integer", "minimum": 0 },
+        "required-if": {
+          "description": "min applies only to features/scenarios carrying one of these tags (max always applies).",
+          "type": "array",
+          "items": { "$ref": "#/definitions/tag" }
+        },
+        "allowed-if": {
+          "description": "Tags of the group are allowed only on features/scenarios carrying one of these tags, e.g. endpoint tags only with @api.",
+          "type": "array",
+          "items": { "$ref": "#/definitions/tag" }
+        }
+      }
+    }
+  }
+}

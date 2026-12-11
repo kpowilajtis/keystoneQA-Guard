@@ -1,0 +1,17 @@
+target/
+build/
+.gradle/
+.idea/
+*.iml
+.vscode/
+.obsidian/
+.classpath
+.project
+.settings/
+.DS_Store
+
+# Secrets - never commit.
+.env
+.env.*
+*.gpg
+*.asc

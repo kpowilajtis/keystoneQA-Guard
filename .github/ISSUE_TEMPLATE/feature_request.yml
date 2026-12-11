@@ -1,0 +1,22 @@
+name: Feature request
+description: Propose a new check, a new setting or a change in behaviour.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: drift
+    attributes:
+      label: Which drift should this catch?
+      description: The problem in a real test project, and why review does not catch it.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Check id, configuration keys and an example violation message.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
