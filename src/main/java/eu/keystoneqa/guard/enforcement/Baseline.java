@@ -38,7 +38,7 @@ public final class Baseline {
 
     private static final String HEADER =
             """
-            # KeystoneQA guard baseline: known violations that do not fail the build (existing debt).
+            # keystoneQA Guard baseline: known violations that do not fail the build (existing debt).
             # GENERATED - do not edit by hand. Regenerate with: mvn test -Dkeystoneqa.guard.baseline.update=true
             # Entries that no longer occur fail the build until removed, so this file only shrinks.
             """;

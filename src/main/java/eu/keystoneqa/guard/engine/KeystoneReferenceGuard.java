@@ -14,7 +14,7 @@ import java.util.TreeSet;
 import java.util.function.BiFunction;
 
 /**
- * KeystoneQA guard: cross-reference consistency between feature files, test resources, environment files and code.
+ * keystoneQA Guard: cross-reference consistency between feature files, test resources, environment files and code.
  *
  * <p>Checks the {@code references.*} rules of {@code keystoneqa-guards.yml}: service tags match the feature paths and
  * the configured services, personas are defined, referenced resources exist and are all referenced, the environment
@@ -97,7 +97,7 @@ final class KeystoneReferenceGuard implements GuardGroup {
 
     @Override
     public String displayName() {
-        return "KeystoneQA guard: references";
+        return "keystoneQA Guard: references";
     }
 
     @Override

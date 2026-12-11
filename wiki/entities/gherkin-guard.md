@@ -16,7 +16,7 @@ updated: 2026-12-09
 features describe behaviour for the business, not UI mechanics, HTTP details or scripts. It runs eight `gherkin.*`
 [checks](../concepts/check.md) on the parsed feature files: banned phrases, one `When` per scenario, scenario size,
 unique scenario names, outline examples, empty features, title case and background size. In the
-[guard engine](guard-engine.md) it is the group `gherkin`, shown as `KeystoneQA guard: gherkin`.
+[guard engine](guard-engine.md) it is the group `gherkin`, shown as `keystoneQA Guard: gherkin`.
 
 ## When it runs
 

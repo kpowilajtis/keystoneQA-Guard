@@ -2,6 +2,32 @@
   "use strict";
   document.documentElement.classList.add("js");
 
+  var THEME_KEY = "keystoneqa-guard-theme";
+  var toggle = document.getElementById("theme-toggle");
+
+  function setTheme(theme, persist) {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (toggle) {
+      var next = theme === "dark" ? "light" : "dark";
+      toggle.setAttribute("aria-label", "Switch to " + next + " theme");
+      toggle.querySelector(".label").textContent = next === "light" ? "Light theme" : "Dark theme";
+    }
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch (ignored) {
+        // Storage can be unavailable for file:// pages; the choice then lasts for this view only.
+      }
+    }
+  }
+
+  setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark", false);
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+    });
+  }
+
   var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
   var search = document.getElementById("search");
   var empty = document.getElementById("empty");

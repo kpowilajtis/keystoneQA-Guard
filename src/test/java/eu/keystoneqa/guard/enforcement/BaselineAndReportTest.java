@@ -31,7 +31,7 @@ class BaselineAndReportTest {
                 .save(file);
 
         String yaml = Files.readString(file);
-        assertThat(yaml).startsWith("# KeystoneQA guard baseline").contains("GENERATED");
+        assertThat(yaml).startsWith("# keystoneQA Guard baseline").contains("GENERATED");
         assertThat(yaml.indexOf("architecture.no-thread-sleep")).isLessThan(yaml.indexOf("steps.coverage"));
         Baseline loaded = Baseline.load(file);
         assertThat(loaded.checks()).containsExactly("architecture.no-thread-sleep", "steps.coverage");
@@ -110,7 +110,8 @@ class BaselineAndReportTest {
         String html =
                 Files.readString(project.resolve("target/keystoneqa-guards").resolve(HtmlReport.FILE));
         assertThat(html)
-                .startsWith("<!doctype html>")
+                .startsWith("<!doctype html>\n<html lang=\"en\" data-theme=\"dark\">")
+                .contains("<button type=\"button\" class=\"theme-toggle\" id=\"theme-toggle\"")
                 .contains("<h1 id=\"verdict\">1 of 1 check fails</h1>")
                 .contains("<details class=\"check s-fail\" id=\"check-gherkin.single-when\" data-status=\"fail\" open>")
                 .contains("<a href=\"#guard-gherkin\">")
@@ -120,7 +121,13 @@ class BaselineAndReportTest {
                         + "src/test/resources/features/pay order.feature:12</a>")
                 .contains("2026-01-15 10:00:00</time>")
                 .contains("<section class=\"panel guard\" id=\"guard-custom-myteam\"")
-                .doesNotContain("http://", "<link", "src=\"");
+                .contains("<svg class=\"logo\" aria-label=\"keystoneQA Guard\"")
+                .contains("<path class=\"logo-product\"")
+                .contains("<link rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml;base64,")
+                .contains("--kqa-brand-cobalt: #2856C8")
+                .doesNotContain("src=\"")
+                .doesNotContainPattern("(?<!xmlns)=\"http://")
+                .doesNotContainPattern("<link(?![^>]*href=\"data:)");
         assertThat(html.indexOf("\">Feature guard</h2>"))
                 .as("built-in guards in documentation order, then custom prefixes")
                 .isPositive()

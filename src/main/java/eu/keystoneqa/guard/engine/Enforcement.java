@@ -19,7 +19,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Runs one guard check the KeystoneQA way: severity from {@code keystoneqa-guards.yml}, suppressions, baseline (or
+ * Runs one guard check the keystoneQA way: severity from {@code keystoneqa-guards.yml}, suppressions, baseline (or
  * baseline regeneration), guard report, and finally pass, abort (skip) or fail the calling guard test.
  */
 final class Enforcement {
@@ -34,7 +34,8 @@ final class Enforcement {
      * @param settings base properties of this run
      * @param check check id as listed by {@link GuardConfig#checks()}
      * @param violations computes the raw violations; not called when the check is off
-     * @throws TestAbortedException when the check is off (reported as skipped)
+     * @throws TestAbortedException when the check is off, or when it fails and
+     *     {@code keystoneqa.guard.continue-on-failure} is {@code true} (reported as skipped)
      * @throws AssertionError when the check has severity {@code fail} and problems remain
      */
     static void enforce(GuardSettings settings, String check, Supplier<? extends Collection<String>> violations) {
@@ -68,9 +69,15 @@ final class Enforcement {
         report.write(result);
         log(result);
         if (result.status() == CheckResult.Status.FAIL) {
-            throw new AssertionError(check + " (severity fail in " + settings.configResource() + ", report: "
+            String failure = check + " (severity fail in " + settings.configResource() + ", report: "
                     + settings.reportDir().resolve(HtmlReport.FILE).toAbsolutePath() + ")"
-                    + System.lineSeparator() + result.describeProblems());
+                    + System.lineSeparator() + result.describeProblems();
+            if (settings.continueOnFailure()) {
+                LOG.error("{}", failure);
+                throw new TestAbortedException("FAILED, not failing the build because "
+                        + GuardSettings.CONTINUE_ON_FAILURE + "=true: " + failure);
+            }
+            throw new AssertionError(failure);
         }
     }
 

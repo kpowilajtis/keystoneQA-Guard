@@ -8,7 +8,7 @@ import static com.tngtech.archunit.library.GeneralCodingRules.NO_CLASSES_SHOULD_
 import com.tngtech.archunit.lang.ArchRule;
 
 /**
- * ArchUnit rules that encode the KeystoneQA design principles, for use in the {@code ArchitectureTest} of a test
+ * ArchUnit rules that encode the keystoneQA design principles, for use in the {@code ArchitectureTest} of a test
  * project and of the framework itself.
  *
  * <pre>{@code

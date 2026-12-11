@@ -1,4 +1,8 @@
-KeystoneQA Guard
-Copyright 2026 KeystoneQA contributors
+keystoneQA Guard
+Copyright 2026 keystoneQA contributors
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The keystoneQA and keystoneQA Guard names, logos and icons (docs/images/brand/ and
+src/main/resources/META-INF/keystoneqa/report/*.svg) are brand assets of keystoneQA brand release 1.0.
+They are not licensed under the Apache License; no open-source license is granted to the brand artwork.

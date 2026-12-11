@@ -187,6 +187,26 @@ class KeystoneGuardEngineTest {
                                 abortedWithReason(message(m -> m.contains("is off")))));
     }
 
+    @Test
+    void continue_on_failure_reports_failing_checks_as_aborted() {
+        Map<String, String> parameters = fixture("drifting");
+        parameters.put(GuardSettings.CONTINUE_ON_FAILURE, "true");
+
+        run(parameters, WHOLE_RUN)
+                .testEvents()
+                .assertStatistics(s -> s.started(39).succeeded(30).aborted(9).failed(0))
+                .assertThatEvents()
+                .haveExactly(
+                        1,
+                        event(
+                                test("architecture.no-thread-sleep"),
+                                abortedWithReason(message(m -> m.contains(GuardSettings.CONTINUE_ON_FAILURE)
+                                        && m.contains("architecture.no-thread-sleep")))));
+        assertThat(tmp.resolve("report").resolve("checks").resolve("architecture.no-thread-sleep.json"))
+                .content()
+                .contains("\"FAIL\"");
+    }
+
     private Map<String, String> fixture(String name) {
         Map<String, String> parameters = new HashMap<>();
         parameters.put(SurefireTestFilter.PROPERTY, "");

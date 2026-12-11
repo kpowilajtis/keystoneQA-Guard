@@ -1,5 +1,5 @@
 /**
- * Adoption mechanics shared by all KeystoneQA guards: what happens with the violations a check finds.
+ * Adoption mechanics shared by all keystoneQA guards: what happens with the violations a check finds.
  *
  * <ul>
  *   <li>{@link eu.keystoneqa.guard.config.Severity Severity} per check ({@code fail | warn | off}) in

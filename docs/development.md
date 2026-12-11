@@ -175,7 +175,7 @@ a version tag is pushed.
 2. Generate a user token on the Central Portal (*Account > Generate User Token*).
 3. Create a GPG key for signing and publish its public key:
    ```
-   gpg --quick-generate-key "KeystoneQA Guard Releases <releases@example.org>" rsa4096 sign 2y
+   gpg --quick-generate-key "keystoneQA Guard Releases <releases@example.org>" rsa4096 sign 2y
    gpg --keyserver keyserver.ubuntu.com --send-keys <KEY_ID>
    gpg --armor --export-secret-keys <KEY_ID>        # value of GPG_PRIVATE_KEY
    ```

@@ -18,7 +18,7 @@ consistent as a suite grows. It runs eight [checks](../concepts/check.md): two `
 files themselves ([tag taxonomy](../concepts/tag-taxonomy.md) and kebab-case paths) and six `steps.*` checks on the
 step definitions (coverage, unused, near duplicates, Cucumber expressions, parameter types, length). Like every guard
 it is a group of tests of the [guard engine](guard-engine.md): group id `features`, shown as
-`KeystoneQA guard: features`, one test per check.
+`keystoneQA Guard: features`, one test per check.
 
 ## When it runs
 

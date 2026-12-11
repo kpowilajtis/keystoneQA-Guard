@@ -38,7 +38,7 @@ public final class StepDefinitionCoverage {
      * cleared for the dry-run and restored afterwards.
      *
      * @param features feature location, for example {@code classpath:features}
-     * @param gluePackages packages with step definitions, hooks and parameter types, including the KeystoneQA glue
+     * @param gluePackages packages with step definitions, hooks and parameter types, including the keystoneQA glue
      *     packages the project uses
      * @return Cucumber exit status: {@code 0} when every step has exactly one definition
      */

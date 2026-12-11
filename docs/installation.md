@@ -242,6 +242,9 @@ execution. It runs in `process-test-classes`, the phase just before `test`, so a
   guard execution runs no test.
 - Everything else works as before: `-Dkeystoneqa.guard.enabled=false`, `-Dtest='OrderTest,Keystone*'`, the baseline
   and the report. `mvn test-compile` and `mvn process-test-classes` now also run the guards.
+- **To run the tests even when a guard fails**, add `-Dkeystoneqa.guard.continue-on-failure=true` (or set it in
+  `junit-platform.properties`). Failing checks are then reported as skipped with their failure message and stay
+  failed in the guard report, the guard execution passes and `default-test` runs the project's tests.
 - In a multi-module build, put the plugin configuration in the `<pluginManagement>` of the parent POM.
 
 The consumer integration test `src/it/guards-first` covers this setup.
@@ -286,7 +289,7 @@ own task and make `test` depend on it:
 
 ```kotlin
 val keystoneGuards by tasks.registering(Test::class) {
-    description = "Runs the KeystoneQA guards."
+    description = "Runs the keystoneQA guards."
     group = "verification"
     testClassesDirs = sourceSets.test.get().output.classesDirs
     classpath = sourceSets.test.get().runtimeClasspath

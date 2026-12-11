@@ -36,7 +36,7 @@ in [JUnit Platform engine](../decisions/junit-platform-engine.md).
 | Class | `eu.keystoneqa.guard.engine.KeystoneGuardEngine` (public, final; the rest of the `engine` package is package-private) |
 | Engine id | `keystoneqa-guards` (`ENGINE_ID`), for `@IncludeEngines`, `@ExcludeEngines`, Surefire `includeJUnit5Engines` / `excludeJUnit5Engines`, Gradle `includeEngines` |
 | Group id / artifact id | `eu.keystoneqa` / `keystoneqa-guard` |
-| Root display name | `KeystoneQA guards` |
+| Root display name | `keystoneQA Guard` |
 | Guard groups | `KeystoneFeatureGuard`, `KeystoneGherkinGuard`, `KeystoneReferenceGuard`, `KeystoneArchitectureGuard`, `KeystoneCodeGuard`, in this order (`groups()`) |
 
 The development guide says the jar's `Implementation-Version` is reported by the engine to the JUnit Platform
@@ -50,7 +50,7 @@ imported classes) and are reported together like the tests of one class.
 | Method | Meaning |
 |---|---|
 | `id()` | Unique id segment: `features`, `gherkin`, `references`, `architecture`, `code` |
-| `displayName()` | Shown in IDEs and reports, for example `KeystoneQA guard: features` |
+| `displayName()` | Shown in IDEs and reports, for example `keystoneQA Guard: features` |
 | `checks()` | The checks in execution order, each a `Check(id, description)` record. Fixed, so discovery does not read the project. |
 | `applies()` | Whether the project has anything this group checks. Called during discovery. |
 | `run(checkId)` | Runs one check through [enforcement](enforcement.md) |
@@ -98,8 +98,8 @@ failing checks, never as an engine error that would hide the project's own tests
 
 | Level | Unique id segment | Display name | Source | Type |
 |---|---|---|---|---|
-| Engine | `[engine:keystoneqa-guards]` | `KeystoneQA guards` | | |
-| Group | `[guard:<group id>]` | `KeystoneQA guard: features` | `ClassSource` of the group class, for example `eu.keystoneqa.guard.engine.KeystoneFeatureGuard` | container |
+| Engine | `[engine:keystoneqa-guards]` | `keystoneQA Guard` | | |
+| Group | `[guard:<group id>]` | `keystoneQA Guard: features` | `ClassSource` of the group class, for example `eu.keystoneqa.guard.engine.KeystoneFeatureGuard` | container |
 | Check | `[check:<check id>]` | `<check id>: <description>` | `MethodSource(<group class>, <check id>)` | test |
 
 The legacy reporting name of a check is its id. Surefire therefore reports each group as a test class

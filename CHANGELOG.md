@@ -7,6 +7,15 @@ All notable changes to `keystoneqa-guard` are documented here. The format follow
 
 ### Added
 
+- `keystoneqa.guard.continue-on-failure` (default `false`): `true` reports failing checks as skipped instead of
+  failed, so the build goes on; in the guards-first Surefire setup the project's tests then still run. The guard
+  report keeps the checks as failed.
+
+- keystoneQA brand release 1.0: the HTML report uses the brand tokens (ink, cobalt, paper and dark surfaces, semantic
+  status colors), Inter with a system fallback, a 2 px focus ring, 40 px controls, the keystoneQA Guard logo in the
+  header (with "Guard" in the Guard green) and the Guard favicon, all inlined. The report opens in a dark theme and has
+  a light/dark toggle that remembers the reader's choice; print stays light. The README shows the logo.
+
 - 29 new checks, all defaulting to `fail` (adopt them with `-Dkeystoneqa.guard.baseline.update=true`):
   - `KeystoneGherkinGuard`: `gherkin.banned-phrases`, `single-when`, `max-steps`, `unique-scenario-names`,
     `scenario-outline-rows`, `no-empty-feature`, `title-case`, `background-size`.
@@ -63,6 +72,9 @@ All notable changes to `keystoneqa-guard` are documented here. The format follow
 
 ### Changed
 
+- Product name spelled `keystoneQA Guard` everywhere it is displayed: engine and guard display names (for example
+  `keystoneQA Guard: features`), report titles, baseline header, SARIF tool name, Maven `name` and documentation.
+  Package names, artifact ids and property keys are unchanged.
 - Requires Java 17 or newer (was 21).
 - The JSON Schema `$id` and the documented `yaml-language-server` URL point to the schema in the GitHub repository.
 - ArchUnit 1.5.1 (reads class files of Java 25) and Jackson 2.23.0.

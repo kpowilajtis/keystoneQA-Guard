@@ -14,12 +14,12 @@ updated: 2026-12-09
 
 # Architecture guard
 
-`KeystoneArchitectureGuard` is the guard group that applies the KeystoneQA design rules to the compiled test code
+`KeystoneArchitectureGuard` is the guard group that applies the keystoneQA design rules to the compiled test code
 with [ArchUnit](https://www.archunit.org). Its eight `architecture.*` [checks](../concepts/check.md) keep the layers of
 a test project apart (step definitions express intent, the domain layer holds API clients and page objects, the perf
 layer holds load tests) and ban a few habits everywhere: mutable static fields, standard streams,
 `java.util.logging` and `Thread.sleep`. In the [guard engine](guard-engine.md) it is the group `architecture`, shown
-as `KeystoneQA guard: architecture`. The rules themselves are in `KeystoneRules` of the
+as `keystoneQA Guard: architecture`. The rules themselves are in `KeystoneRules` of the
 [architecture package](architecture-package.md).
 
 ## When it runs

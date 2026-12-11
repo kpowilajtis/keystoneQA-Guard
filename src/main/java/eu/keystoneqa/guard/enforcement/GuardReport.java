@@ -106,7 +106,7 @@ public final class GuardReport {
                         HtmlReport.render(all, locator, this::link),
                         StandardCharsets.UTF_8);
             } catch (IOException e) {
-                throw new UncheckedIOException("Cannot write the KeystoneQA guard report to " + dir, e);
+                throw new UncheckedIOException("Cannot write the keystoneQA Guard report to " + dir, e);
             }
         }
     }
@@ -121,7 +121,7 @@ public final class GuardReport {
         List<CheckResult> sorted = results.stream()
                 .sorted(Comparator.comparing(CheckResult::check))
                 .toList();
-        StringBuilder md = new StringBuilder("# KeystoneQA guard report\n\n");
+        StringBuilder md = new StringBuilder("# keystoneQA Guard report\n\n");
         Map<CheckResult.Status, Long> byStatus = sorted.stream()
                 .collect(Collectors.groupingBy(CheckResult::status, TreeMap::new, Collectors.counting()));
         md.append("Checks: ")

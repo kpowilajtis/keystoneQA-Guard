@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.function.Function;
 
 /**
- * KeystoneQA guard: applies the KeystoneQA design rules to the compiled test code of a project.
+ * keystoneQA Guard: applies the keystoneQA design rules to the compiled test code of a project.
  *
  * <p>Configured by the {@code architecture} section of {@code keystoneqa-guards.yml}: package patterns (default
  * {@code ..steps..}, {@code ..domain..}, {@code ..perf..}) and one severity per rule (check id
@@ -59,7 +59,7 @@ final class KeystoneArchitectureGuard implements GuardGroup {
 
     @Override
     public String displayName() {
-        return "KeystoneQA guard: architecture";
+        return "keystoneQA Guard: architecture";
     }
 
     @Override

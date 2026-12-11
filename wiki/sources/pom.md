@@ -18,8 +18,8 @@ tests, produce the SBOM and, in the `release` profile, sign and publish to Maven
 
 ### Project data
 
-Name *KeystoneQA :: Guard*, URL and SCM on GitHub, issue management on GitHub, CI on GitHub Actions, licence
-Apache-2.0, developers "KeystoneQA contributors", inception year 2025.
+Name *keystoneQA Guard*, URL and SCM on GitHub, issue management on GitHub, CI on GitHub Actions, licence
+Apache-2.0, developers "keystoneQA contributors", inception year 2025.
 
 ### Properties
 

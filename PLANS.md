@@ -1,4 +1,4 @@
-# KeystoneQA guard roadmap
+# keystoneQA Guard roadmap
 
 Guards planned for `keystoneqa-guard` after the current set. The current set covers the tag taxonomy, kebab-case
 feature paths, step coverage and the architecture rules, plus severity, baseline, suppressions and the report.

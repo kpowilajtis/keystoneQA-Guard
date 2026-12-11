@@ -57,7 +57,7 @@ public final class SarifReport {
         log.put("version", "2.1.0");
         ObjectNode run = log.putArray("runs").addObject();
         ObjectNode driver = run.putObject("tool").putObject("driver");
-        driver.put("name", "KeystoneQA Guard");
+        driver.put("name", "keystoneQA Guard");
         driver.put("informationUri", "https://github.com/keystoneqa/keystoneqa-guard");
         String version = SarifReport.class.getPackage().getImplementationVersion();
         if (version != null) {

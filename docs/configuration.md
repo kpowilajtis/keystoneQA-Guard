@@ -39,6 +39,7 @@ They can be set, from lowest to highest priority:
 | `keystoneqa.guard.environments-dir` | `src/test/resources/environments` | Environment files (`<environment>.properties`, `.yml` or `.yaml`) read by the `references.*` checks. |
 | `keystoneqa.guard.baseline` | `src/test/resources/keystoneqa-guards-baseline.yml` | Baseline file. |
 | `keystoneqa.guard.baseline.update` | `false` | `true` regenerates the baseline instead of enforcing it. Command line only, never commit it. |
+| `keystoneqa.guard.continue-on-failure` | `false` | `true` lets the build go on when a check fails: the check's test is reported as skipped (aborted) with the failure message, logged at error level, and still shown as failed in the report. In the [guards-first setup](installation.md#34-run-the-guards-before-the-tests) the project's tests then run after the guards. Configuration errors still fail. |
 | `keystoneqa.guard.report-dir` | Maven `target/keystoneqa-guards`, Gradle `build/keystoneqa-guards` | Report directory. |
 
 Notes:

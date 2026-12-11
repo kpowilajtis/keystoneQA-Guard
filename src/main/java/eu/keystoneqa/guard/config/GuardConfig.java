@@ -27,7 +27,7 @@ import java.util.regex.PatternSyntaxException;
 import java.util.stream.Collectors;
 
 /**
- * Configuration of all KeystoneQA guards, one section per guard.
+ * Configuration of all keystoneQA guards, one section per guard.
  *
  * <p>Read from the project's {@code keystoneqa-guards.yml} (test classpath) layered over keystoneqa-guard defaults: nested
  * mappings are merged key by key, any other value (list, scalar) replaces the default. A project therefore writes only

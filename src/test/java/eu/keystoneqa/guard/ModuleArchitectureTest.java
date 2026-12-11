@@ -8,7 +8,7 @@ import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
 import eu.keystoneqa.guard.architecture.KeystoneRules;
 
-/** Applies the KeystoneQA design rules to the production code of {@code keystoneqa-guard}. */
+/** Applies the keystoneQA design rules to the production code of {@code keystoneqa-guard}. */
 @AnalyzeClasses(packages = "eu.keystoneqa.guard", importOptions = ImportOption.DoNotIncludeTests.class)
 class ModuleArchitectureTest {
 

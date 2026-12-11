@@ -1,4 +1,4 @@
-# Contributing to KeystoneQA Guard
+# Contributing to keystoneQA Guard
 
 Thanks for helping. Bug reports, check proposals, documentation fixes and code are all welcome.
 

@@ -33,7 +33,7 @@ A YAML mapping from check id to a list of violation keys, sorted, with a fixed h
 ([user guide §9](../../docs/user-guide.md#9-the-baseline)):
 
 ```yaml
-# KeystoneQA guard baseline: known violations that do not fail the build (existing debt).
+# keystoneQA Guard baseline: known violations that do not fail the build (existing debt).
 # GENERATED - do not edit by hand. Regenerate with: mvn test -Dkeystoneqa.guard.baseline.update=true
 # Entries that no longer occur fail the build until removed, so this file only shrinks.
 architecture.no-thread-sleep:

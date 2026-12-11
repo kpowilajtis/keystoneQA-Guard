@@ -47,7 +47,10 @@ its `run` method.
    appended; other statuses at info level.
 8. **Status `FAIL`:** throw an `AssertionError` with the message
    `<check> (severity fail in <config resource>, report: <absolute path of report.html>)` followed by
-   `CheckResult.describeProblems()`.
+   `CheckResult.describeProblems()`. With `keystoneqa.guard.continue-on-failure=true` the same message is logged at
+   error level and thrown as `TestAbortedException` (prefixed `FAILED, not failing the build because
+   keystoneqa.guard.continue-on-failure=true: `), so the test is skipped and the build continues; the report already
+   holds the `FAIL` result.
 
 `PASS` and `WARN` return normally, so the test passes. The user guide shows the resulting Surefire output
 ([user guide 7](../../docs/user-guide.md#7-reading-a-failure)); the summary line is visible only when the project has

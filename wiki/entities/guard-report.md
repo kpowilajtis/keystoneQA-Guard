@@ -51,7 +51,7 @@ The JSON file holds every field of `CheckResult`: `check`, `severity`, `status`,
   ([troubleshooting](../../docs/troubleshooting.md#the-report)).
 - **Thread safety.** The rewrite happens under one static lock; the code comment says guards may run in parallel JUnit
   threads.
-- **Errors.** An I/O failure throws `UncheckedIOException` (`Cannot write the KeystoneQA guard report to <dir>`),
+- **Errors.** An I/O failure throws `UncheckedIOException` (`Cannot write the keystoneQA Guard report to <dir>`),
   which fails the check.
 - **File links.** For the HTML page, locations from the [violation locator](violation-locator.md) are turned into
   links relative to the report directory, URI-encoded, so they survive moving the project; when that fails, an
@@ -60,7 +60,7 @@ The JSON file holds every field of `CheckResult`: `check`, `severity`, `status`,
 ## `report.md`
 
 ```
-# KeystoneQA guard report
+# keystoneQA Guard report
 
 Checks: 39 - {PASS=35, FAIL=4}
 

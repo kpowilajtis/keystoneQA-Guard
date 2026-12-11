@@ -19,7 +19,7 @@ environment files and test code. Its eight `references.*` [checks](../concepts/c
 nowhere: service tags without a matching folder or configuration, personas without credentials keys, payloads and
 schemas that do not exist or that nothing uses, environment files with different keys, performance simulations
 without SLAs, and tags whose page object or data file is missing. In the [guard engine](guard-engine.md) it is the
-group `references`, shown as `KeystoneQA guard: references`.
+group `references`, shown as `keystoneQA Guard: references`.
 
 ## When it runs
 

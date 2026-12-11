@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.function.BiFunction;
 
 /**
- * KeystoneQA guard: code conventions of the test code, on the compiled test classes and the test sources.
+ * keystoneQA Guard: code conventions of the test code, on the compiled test classes and the test sources.
  *
  * <p>Checks the {@code code.*} rules of {@code keystoneqa-guards.yml}: forbidden APIs, naming per layer, issue keys on
  * {@code TODO}/{@code FIXME}, no hard-coded URLs or credentials, no test-order dependency and one assertion library.
@@ -77,7 +77,7 @@ final class KeystoneCodeGuard implements GuardGroup {
 
     @Override
     public String displayName() {
-        return "KeystoneQA guard: code";
+        return "keystoneQA Guard: code";
     }
 
     @Override

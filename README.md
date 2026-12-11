@@ -1,4 +1,9 @@
-# KeystoneQA Guard
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/brand/keystoneqa-guard-on-dark.svg">
+  <img src="docs/images/brand/keystoneqa-guard-ink.svg" alt="keystoneQA Guard" height="56">
+</picture>
+
+# keystoneQA Guard
 
 [![CI](https://github.com/keystoneqa/keystoneqa-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/keystoneqa/keystoneqa-guard/actions/workflows/ci.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/eu.keystoneqa/keystoneqa-guard)](https://central.sonatype.com/artifact/eu.keystoneqa/keystoneqa-guard)
@@ -55,7 +60,7 @@ tags:
     suite: { tags: ["@smoke", "@regression"], min: 1, max: 1 }
 ```
 
-Then run `mvn test`. The guards appear as *KeystoneQA guard: features*, *gherkin*, *references*, *architecture* and
+Then run `mvn test`. The guards appear as *keystoneQA Guard: features*, *gherkin*, *references*, *architecture* and
 *code*, and reports are written to `target/keystoneqa-guards/` after every run, passed or failed: `report.html` to
 read in a browser, `report.md` for pull request comments, and `report.sarif` for inline annotations in GitHub code
 scanning and other SARIF tools.

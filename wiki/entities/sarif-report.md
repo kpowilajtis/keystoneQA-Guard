@@ -25,7 +25,7 @@ The roadmap's "JUnit XML / SARIF output" item is marked as implemented for SARIF
 | SARIF element | Value |
 |---|---|
 | `$schema`, `version` | `https://json.schemastore.org/sarif-2.1.0.json`, `2.1.0` |
-| `runs[0].tool.driver` | name `KeystoneQA Guard`, `informationUri` the GitHub repository, `version` the jar's `Implementation-Version` when present |
+| `runs[0].tool.driver` | name `keystoneQA Guard`, `informationUri` the GitHub repository, `version` the jar's `Implementation-Version` when present |
 | rules | one per check that ran (status not `OFF`), sorted by id: `id` and `name` the check id, `helpUri` the check's section of [`docs/checks.md`](../../docs/checks.md) (anchor = check id without dots), default level |
 | results | one per **new** violation; baselined and suppressed violations are left out |
 | `level` | `error` for severity `fail`, `warning` for severity `warn` |

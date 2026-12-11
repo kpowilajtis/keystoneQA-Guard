@@ -13,7 +13,7 @@ updated: 2026-12-09
 # Architecture package
 
 `eu.keystoneqa.guard.architecture` contains one class, `KeystoneRules`, with static factory methods that return
-ArchUnit `ArchRule`s for the KeystoneQA design principles: no static mutable state, no standard streams or
+ArchUnit `ArchRule`s for the keystoneQA design principles: no static mutable state, no standard streams or
 `java.util.logging`, no `Thread.sleep`, and a layering of step definitions, domain code and performance tests. The
 [architecture guard](architecture-guard.md) evaluates these rules as the `architecture.*` checks; a project can also
 use them directly in its own ArchUnit test, as the Javadoc example shows.

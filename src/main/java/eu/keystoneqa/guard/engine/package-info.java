@@ -10,7 +10,7 @@
  *   <li>feature guard: tag taxonomy, kebab-case feature paths, step definition coverage and hygiene;
  *   <li>Gherkin guard: declarative, well-formed feature files;
  *   <li>reference guard: features, folders, environment files, resources and simulations that fit together;
- *   <li>architecture guard: KeystoneQA design rules on the project's compiled test code;
+ *   <li>architecture guard: keystoneQA design rules on the project's compiled test code;
  *   <li>code guard: code conventions on the compiled test classes and the test sources.
  * </ul>
  *
@@ -34,6 +34,8 @@
  *       properties files;
  *   <li>{@code keystoneqa.guard.baseline} ({@code src/test/resources/keystoneqa-guards-baseline.yml}) and
  *       {@code keystoneqa.guard.baseline.update} ({@code false}): ratchet baseline;
+ *   <li>{@code keystoneqa.guard.continue-on-failure} ({@code false}): {@code true} reports failing checks as skipped,
+ *       so the build continues with the project's tests;
  *   <li>{@code keystoneqa.guard.report-dir} ({@code target/keystoneqa-guards}): report directory.
  * </ul>
  *

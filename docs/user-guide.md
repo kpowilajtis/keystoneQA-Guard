@@ -548,7 +548,7 @@ accepted, nothing new may be added, and the file can only shrink.
 **File.** `src/test/resources/keystoneqa-guards-baseline.yml`, generated, committed with the project:
 
 ```yaml
-# KeystoneQA guard baseline: known violations that do not fail the build (existing debt).
+# keystoneQA Guard baseline: known violations that do not fail the build (existing debt).
 # GENERATED - do not edit by hand. Regenerate with: mvn test -Dkeystoneqa.guard.baseline.update=true
 # Entries that no longer occur fail the build until removed, so this file only shrinks.
 architecture.no-thread-sleep:
@@ -694,7 +694,7 @@ It follows the light or dark setting of the system and prints the open checks.
 `report.md` starts with a summary of all checks:
 
 ```
-# KeystoneQA guard report
+# keystoneQA Guard report
 
 Checks: 39 - {PASS=35, FAIL=4}
 
@@ -809,7 +809,7 @@ Own check ids are not known to `keystoneqa-guards.yml`, so they cannot be config
 not be written to the guards' baseline file (it rejects unknown check ids). Use a separate baseline file as above.
 Writing to the same report directory adds the check to `report.html`, `report.md` and `report.sarif`.
 
-To propose a check for every KeystoneQA project, see [development](development.md#adding-a-check).
+To propose a check for every keystoneQA project, see [development](development.md#adding-a-check).
 
 ## 14. Team practices
 

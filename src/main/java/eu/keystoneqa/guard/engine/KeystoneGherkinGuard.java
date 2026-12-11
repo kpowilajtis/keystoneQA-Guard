@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.function.BiFunction;
 
 /**
- * KeystoneQA guard: keeps the Gherkin of the feature files readable and declarative.
+ * keystoneQA Guard: keeps the Gherkin of the feature files readable and declarative.
  *
  * <p>Checks the {@code gherkin.*} rules of {@code keystoneqa-guards.yml} on the parsed feature files: banned phrases,
  * one {@code When} per scenario, scenario size, unique scenario names, outline examples, empty features, title case and
@@ -66,7 +66,7 @@ final class KeystoneGherkinGuard implements GuardGroup {
 
     @Override
     public String displayName() {
-        return "KeystoneQA guard: gherkin";
+        return "keystoneQA Guard: gherkin";
     }
 
     @Override

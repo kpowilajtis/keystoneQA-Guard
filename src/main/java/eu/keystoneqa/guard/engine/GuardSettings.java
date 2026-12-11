@@ -53,6 +53,12 @@ final class GuardSettings {
     /** {@code true} regenerates the baseline instead of enforcing it. Default {@code false}. */
     static final String BASELINE_UPDATE = "keystoneqa.guard.baseline.update";
 
+    /**
+     * {@code true} reports a failing check as aborted (skipped) instead of failed, so the build goes on to the project's
+     * tests; the report still shows it as failed. Default {@code false}.
+     */
+    static final String CONTINUE_ON_FAILURE = "keystoneqa.guard.continue-on-failure";
+
     /** Directory of the guard report. Default {@code target/keystoneqa-guards}. */
     static final String REPORT_DIR = "keystoneqa.guard.report-dir";
 
@@ -137,6 +143,10 @@ final class GuardSettings {
 
     boolean updateBaseline() {
         return parameters.apply(BASELINE_UPDATE).map(Boolean::parseBoolean).orElse(false);
+    }
+
+    boolean continueOnFailure() {
+        return parameters.apply(CONTINUE_ON_FAILURE).map(Boolean::parseBoolean).orElse(false);
     }
 
     Path reportDir() {

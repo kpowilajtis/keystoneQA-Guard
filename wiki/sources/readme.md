@@ -49,7 +49,7 @@ Quick start ([README, quick start](../../README.md#quick-start)):
    their [tag taxonomy](../concepts/tag-taxonomy.md) ([rules file](../entities/rules-file.md)). The README shows the
    `yaml-language-server` schema comment pointing at the schema on the `main` branch.
 
-After `mvn test` the guards appear as *KeystoneQA guard: features*, *gherkin*, *references*, *architecture* and
+After `mvn test` the guards appear as *keystoneQA Guard: features*, *gherkin*, *references*, *architecture* and
 *code*. Reports are written to `target/keystoneqa-guards/` after every run, passed or failed: `report.html`
 ([HTML report](../entities/html-report.md)), `report.md` for pull request comments
 ([guard report](../entities/guard-report.md)) and `report.sarif` ([SARIF report](../entities/sarif-report.md)).

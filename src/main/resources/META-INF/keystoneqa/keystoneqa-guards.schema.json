@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://raw.githubusercontent.com/keystoneqa/keystoneqa-guard/main/src/main/resources/META-INF/keystoneqa/keystoneqa-guards.schema.json",
-  "title": "KeystoneQA guards (keystoneqa-guards.yml)",
-  "description": "Rules the tests of a KeystoneQA project must follow, checked on every `mvn test`. Values not set here come from the KeystoneQA defaults.",
+  "title": "keystoneQA guards (keystoneqa-guards.yml)",
+  "description": "Rules the tests of a keystoneQA project must follow, checked on every `mvn test`. Values not set here come from the keystoneQA defaults.",
   "type": "object",
   "additionalProperties": false,
   "properties": {

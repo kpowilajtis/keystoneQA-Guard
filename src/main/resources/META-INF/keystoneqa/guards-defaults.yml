@@ -1,4 +1,4 @@
-# KeystoneQA guard defaults. A project's keystoneqa-guards.yml is merged over this file (mappings key by key, lists
+# keystoneQA Guard defaults. A project's keystoneqa-guards.yml is merged over this file (mappings key by key, lists
 # and scalars replace). Severities: fail (violations fail the build), warn (reported only), off (check skipped).
 tags:
   unknown-tags: fail

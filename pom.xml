@@ -7,7 +7,7 @@
     <groupId>eu.keystoneqa</groupId>
     <artifactId>keystoneqa-guard</artifactId>
     <version>0.1.0-SNAPSHOT</version>
-    <name>KeystoneQA :: Guard</name>
+    <name>keystoneQA Guard</name>
     <description>Guards for JUnit 5 and Cucumber test projects, delivered as a JUnit Platform engine: add the dependency and the guards run with the project's tests. Tag taxonomy, feature paths, step definition coverage and architecture rules, with severities, a ratchet baseline, expiring suppressions and a guard report, configured in keystoneqa-guards.yml</description>
     <url>https://github.com/keystoneqa/keystoneqa-guard</url>
     <inceptionYear>2025</inceptionYear>
@@ -22,7 +22,7 @@
 
     <developers>
         <developer>
-            <name>KeystoneQA contributors</name>
+            <name>keystoneQA contributors</name>
             <url>https://github.com/keystoneqa/keystoneqa-guard/graphs/contributors</url>
         </developer>
     </developers>

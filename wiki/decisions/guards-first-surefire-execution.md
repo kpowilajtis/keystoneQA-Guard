@@ -48,6 +48,8 @@ For Gradle the same idea is a separate `Test` task that includes only the engine
 - A guard failure ends the build in the `keystoneqa-guards` execution; `default-test` does not start
   (build 1 of `guards-first`).
 - `-Dkeystoneqa.guard.enabled=false`, `-Dtest='OrderTest,Keystone*'`, the baseline and the report work as before.
+- `-Dkeystoneqa.guard.continue-on-failure=true` turns failing checks into skipped tests, so the guard execution
+  passes and `default-test` still runs (build 4 of `guards-first`); the report keeps the failures.
 - `mvn test-compile` and `mvn process-test-classes` also run the guards.
 - The guards' JUnit XML moves to `target/surefire-reports/keystoneqa-guards/`; CI collectors need
   `target/surefire-reports/**/TEST-*.xml` ([CI integration](../concepts/ci-integration.md)).

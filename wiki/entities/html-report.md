@@ -18,7 +18,10 @@ people read in a browser. The [guard report](guard-report.md) rewrites it after 
 all `checks/*.json`, and a failing check's message names its absolute path. The page is self-contained: the
 stylesheet [`report.css`](../../src/main/resources/META-INF/keystoneqa/report/report.css) and the script
 [`report.js`](../../src/main/resources/META-INF/keystoneqa/report/report.js) are read from the jar and inlined, the
-ring chart is inline SVG, and fonts are system font stacks. See
+ring chart is inline SVG, and fonts are the brand stack `Inter, system-ui, sans-serif` without an embedded font file.
+The keystoneQA Guard logo (`logo.svg`) is inlined in the header and the Guard favicon (`favicon.svg`) as a
+`data:` URI. The favicon is an unmodified brand release 1.0 asset; the logo is the Guard lockup cut from the brand
+overview, with \
 [self-contained HTML report](../decisions/self-contained-html-report.md). The
 [changelog](../../CHANGELOG.md#unreleased) introduces the page in the unreleased version.
 
@@ -26,7 +29,7 @@ ring chart is inline SVG, and fonts are system font stacks. See
 
 | Part | Content |
 |---|---|
-| Header band | "KeystoneQA Guard report", the latest evaluation time of all checks, and the library version when the jar has an `Implementation-Version` |
+| Header band | a Guard green stripe on top, the keystoneQA Guard logo with "Check report", the latest evaluation time of all checks, the library version when the jar has an `Implementation-Version`, and the theme toggle; the page title ends in "keystoneQA Guard report" |
 | Summary panel | a status badge (*Build fails*, *Passes with warnings*, *Passes*, *Switched off*, or *Not run*), the headline (for example *5 of 39 checks fail*), a lead sentence, and four figures: new violations, baselined, suppressed, housekeeping (stale baseline entries + expired + unused suppressions) |
 | Ring chart | one segment per status (fail, warn, pass, off) with a legend; the centre shows the pass rate of the checks that ran |
 | *Checks per guard* table | one row per guard: a stacked bar of its check statuses, fail / warn / pass / off counts and new violations |
@@ -60,9 +63,13 @@ ring chart is inline SVG, and fonts are system font stacks. See
 - filtering by status and a case-insensitive search over the text of each check; guards and menu entries with no
   match are hidden, and checks opened by a search are closed again when the search is cleared; Escape clears it;
 - navigation to `#check-<id>` or `#guard-<key>`: resets the filters when the target is hidden and opens the check;
-- highlighting the guard in the side menu that is currently in view (`IntersectionObserver`).
+- highlighting the guard in the side menu that is currently in view (`IntersectionObserver`);
+- the light/dark theme toggle, which sets `data-theme` on `<html>` and remembers the choice in `localStorage`.
+  A small script in the head applies the saved choice before the page paints.
 
-`report.css` follows the system's light or dark setting (`prefers-color-scheme`), has responsive layouts at 1080,
+`report.css` uses the keystoneQA brand release 1.0 tokens (`--kqa-*`) with the brand's light and dark roles. The page opens
+in the dark theme (`data-theme="dark"`) unless the reader chose light before; print is always light. Statuses always carry a word and a glyph, never colour
+alone. It has responsive layouts at 1080,
 900 and 680 pixels, turns off the ring animation under `prefers-reduced-motion`, and has print styles that hide the
 toolbar and menu.
 

@@ -7,7 +7,7 @@ versions) are in the [installation manual](installation.md#12-installation-probl
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| No `KeystoneQA guard: ...` tests in the output at all | The dependency is missing in the module, or `keystoneqa.guard.enabled=false` is set somewhere (`junit-platform.properties`, `-D`, Surefire `configurationParameters`) | `mvn dependency:tree -Dincludes=eu.keystoneqa`; search for `keystoneqa.guard.enabled` |
+| No `keystoneQA Guard: ...` tests in the output at all | The dependency is missing in the module, or `keystoneqa.guard.enabled=false` is set somewhere (`junit-platform.properties`, `-D`, Surefire `configurationParameters`) | `mvn dependency:tree -Dincludes=eu.keystoneqa`; search for `keystoneqa.guard.enabled` |
 | Only `KeystoneArchitectureGuard` and `KeystoneCodeGuard` run | No `src/test/resources/features` (or the configured `features-dir`): the feature, Gherkin and reference guards are only contributed for projects with feature files (the reference guard also for projects with environment files) | Expected for API-only projects. Otherwise set `keystoneqa.guard.features-dir` |
 | Only `KeystoneFeatureGuard`, `KeystoneGherkinGuard` and `KeystoneReferenceGuard` run | No `target/test-classes`: the project has no compiled test code | Expected for feature-only modules |
 | `mvn test -Dtest=OrderTest` runs no guard | `-Dtest` filters the guards like any test class | Add them: `-Dtest='OrderTest,Keystone*'` |
@@ -148,8 +148,8 @@ keeps its old result. Compare the *Evaluated* column, or run `mvn clean test`.
 
 1. Look for the summary line each check logs through SLF4J (`<check>: STATUS (severity x) - n new, ...`). It is
    visible when the project has an SLF4J binding, such as Logback, on the test classpath.
-2. Run the module or test package in the IDE; the guards appear as *KeystoneQA guard: features* and
-   *KeystoneQA guard: architecture* with one test per check.
+2. Run the module or test package in the IDE; the guards appear as *keystoneQA Guard: features* and
+   *keystoneQA Guard: architecture* with one test per check.
 3. Open an [issue](https://github.com/keystoneqa/keystoneqa-guard/issues/new/choose) with the library version,
    the full message, `junit-platform.properties` and `keystoneqa-guards.yml`, or ask in
    [Discussions](https://github.com/keystoneqa/keystoneqa-guard/discussions).

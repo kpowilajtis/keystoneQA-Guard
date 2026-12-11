@@ -22,7 +22,7 @@ import org.junit.platform.engine.support.descriptor.MethodSource;
 import org.opentest4j.TestAbortedException;
 
 /**
- * JUnit Platform engine that runs the KeystoneQA guards in every project that has {@code keystoneqa-guard} on its
+ * JUnit Platform engine that runs the keystoneQA guards in every project that has {@code keystoneqa-guard} on its
  * test classpath: no test class, Surefire configuration or other code is needed in the project.
  *
  * <p>The engine is registered through {@code META-INF/services/org.junit.platform.engine.TestEngine}, so Maven
@@ -63,7 +63,7 @@ public final class KeystoneGuardEngine implements TestEngine {
 
     @Override
     public TestDescriptor discover(EngineDiscoveryRequest request, UniqueId uniqueId) {
-        EngineDescriptor engine = new EngineDescriptor(uniqueId, "KeystoneQA guards");
+        EngineDescriptor engine = new EngineDescriptor(uniqueId, "keystoneQA Guard");
         GuardSettings settings = GuardSettings.from(request.getConfigurationParameters());
         if (!settings.enabled()) {
             return engine;

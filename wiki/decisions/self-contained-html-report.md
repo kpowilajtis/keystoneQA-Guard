@@ -45,7 +45,7 @@ offline and as a CI artifact"), and the [changelog](../../CHANGELOG.md#unrelease
   ([guard report](../entities/guard-report.md)).
 - Interactivity is optional: without script the filter and search toolbar is hidden and the rest of the page still
   works, with failing and warning checks open by default.
-- Light and dark mode, responsive layout, reduced motion and print come from the inlined stylesheet, not from a
+- Light and dark themes (dark by default, with a toggle), responsive layout, reduced motion and print come from the inlined stylesheet, not from a
   framework.
 - The approach matches the library's general stance of making no network calls
   ([no network access](no-network-access.md)).

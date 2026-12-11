@@ -1,5 +1,5 @@
 /**
- * Configuration of the KeystoneQA guards: {@code keystoneqa-guards.yml} of a project, layered over the defaults shipped
+ * Configuration of the keystoneQA guards: {@code keystoneqa-guards.yml} of a project, layered over the defaults shipped
  * in {@code META-INF/keystoneqa/guards-defaults.yml}.
  *
  * <p>Each guard owns one top-level section ({@code tags}, {@code features}, {@code steps}, {@code architecture}). A new

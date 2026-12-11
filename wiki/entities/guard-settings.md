@@ -34,6 +34,7 @@ is a JUnit Platform configuration parameter, so it can be set in `src/test/resou
 | `keystoneqa.guard.environments-dir` | `src/test/resources/environments` | environment files |
 | `keystoneqa.guard.baseline` | `src/test/resources/keystoneqa-guards-baseline.yml` | [baseline](../concepts/baseline.md) file |
 | `keystoneqa.guard.baseline.update` | `false` | `true` regenerates the baseline instead of enforcing it |
+| `keystoneqa.guard.continue-on-failure` | `false` | `true`: [enforcement](enforcement.md) ends a failing check's test as aborted (skipped) instead of failed, so the build continues; the report keeps `FAIL` |
 | `keystoneqa.guard.report-dir` | `target/keystoneqa-guards`; Gradle `build/keystoneqa-guards` | [guard report](guard-report.md) directory |
 
 ## Behaviour

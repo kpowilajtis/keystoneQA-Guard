@@ -15,8 +15,8 @@ import org.junit.jupiter.api.DynamicTest;
 /**
  * Ready-made JUnit checks that keep the feature files of a test project consistent.
  *
- * <p>Every KeystoneQA project already runs them, with severities, baseline and suppressions, through
- * the KeystoneQA guard engine ({@link eu.keystoneqa.guard.engine.KeystoneGuardEngine}). Use them directly only for extra checks, for example on
+ * <p>Every keystoneQA project already runs them, with severities, baseline and suppressions, through
+ * the keystoneQA Guard engine ({@link eu.keystoneqa.guard.engine.KeystoneGuardEngine}). Use them directly only for extra checks, for example on
  * a second feature directory:
  *
  * <pre>{@code

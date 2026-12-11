@@ -9,7 +9,7 @@ import java.nio.file.Path;
 import java.util.List;
 
 /**
- * KeystoneQA guard: keeps the feature files and their step definitions consistent as the suite grows.
+ * keystoneQA Guard: keeps the feature files and their step definitions consistent as the suite grows.
  *
  * <p>Checks {@code features.tag-taxonomy}, {@code features.kebab-case-paths} and the {@code steps.*} checks, each
  * with the severity, suppressions and baseline configured for it; a check that is {@code off} is reported as skipped.
@@ -51,7 +51,7 @@ final class KeystoneFeatureGuard implements GuardGroup {
 
     @Override
     public String displayName() {
-        return "KeystoneQA guard: features";
+        return "keystoneQA Guard: features";
     }
 
     @Override

@@ -19,7 +19,7 @@ updated: 2026-12-09
 [architecture guard](architecture-guard.md). Its seven `code.*` [checks](../concepts/check.md) ban APIs the project
 lists with their replacement, keep classes named `*Steps`, `*Client` and so on in their layer, require an issue key on
 every `TODO`/`FIXME`, forbid hard-coded URLs and credentials, forbid test-order dependencies and enforce one
-assertion library. In the [guard engine](guard-engine.md) it is the group `code`, shown as `KeystoneQA guard: code`.
+assertion library. In the [guard engine](guard-engine.md) it is the group `code`, shown as `keystoneQA Guard: code`.
 
 ## When it runs
 

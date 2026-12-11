@@ -58,7 +58,7 @@ during discovery, so configuration problems cannot break discovery and hide the 
 ### 2. Test descriptors
 
 The tree is engine → guard group (a container with the group's class as `ClassSource`, displayed as
-`KeystoneQA guard: features`) → check (a test with `MethodSource(<group class>, <check id>)`, displayed as
+`keystoneQA Guard: features`) → check (a test with `MethodSource(<group class>, <check id>)`, displayed as
 `<check id>: <description>`). Build tools therefore show a guard like a test class and a check like a test method:
 Surefire writes `TEST-eu.keystoneqa.guard.engine.KeystoneFeatureGuard.xml` and names a failed check
 `eu.keystoneqa.guard.engine.KeystoneFeatureGuard.features.tag-taxonomy`.
