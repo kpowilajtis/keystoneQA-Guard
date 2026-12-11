@@ -6,7 +6,7 @@
 # keystoneQA Guard
 
 [![CI](https://github.com/keystoneqa/keystoneqa-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/keystoneqa/keystoneqa-guard/actions/workflows/ci.yml)
-[![Maven Central](https://img.shields.io/maven-central/v/eu.keystoneqa/keystoneqa-guard)](https://central.sonatype.com/artifact/eu.keystoneqa/keystoneqa-guard)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.kpowilajtis/keystoneqa-guard)](https://central.sonatype.com/artifact/io.github.kpowilajtis/keystoneqa-guard)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 `keystoneqa-guard` keeps JUnit 5 test projects, with or without Cucumber, from drifting. Add it as a test dependency
@@ -33,7 +33,7 @@ any configuration.
 
 ```xml
 <dependency>
-    <groupId>eu.keystoneqa</groupId>
+    <groupId>io.github.kpowilajtis</groupId>
     <artifactId>keystoneqa-guard</artifactId>
     <version>0.1.0</version>
     <scope>test</scope>
@@ -106,3 +106,4 @@ Bug reports, check proposals and pull requests are welcome: read [CONTRIBUTING.m
 
 [Apache License 2.0](LICENSE). The keystoneQA names, logos and icons are brand assets and not covered by it; they
 ship unmodified in the jar and in the generated reports. See [NOTICE](NOTICE).
+
