@@ -50,7 +50,7 @@
         <!-- Reproducible builds: fixed timestamp in the jars; update it on release. -->
         <project.build.outputTimestamp>2026-12-07T00:00:00Z</project.build.outputTimestamp>
 
-        <cucumber.version>7.20.1</cucumber.version>
+        <cucumber.version>7.34.9</cucumber.version>
         <junit.version>5.11.4</junit.version>
         <jackson.version>2.23.0</jackson.version>
         <assertj.version>3.27.3</assertj.version>
