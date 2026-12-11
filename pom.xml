@@ -6,7 +6,7 @@
 
     <groupId>eu.keystoneqa</groupId>
     <artifactId>keystoneqa-guard</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.0</version>
     <name>keystoneQA Guard</name>
     <description>Guards for JUnit 5 and Cucumber test projects, delivered as a JUnit Platform engine: add the dependency and the guards run with the project's tests. Tag taxonomy, feature paths, step definition coverage and architecture rules, with severities, a ratchet baseline, expiring suppressions and a guard report, configured in keystoneqa-guards.yml</description>
     <url>https://github.com/keystoneqa/keystoneqa-guard</url>
@@ -48,24 +48,24 @@
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- Reproducible builds: fixed timestamp in the jars; update it on release. -->
-        <project.build.outputTimestamp>2026-12-07T00:00:00Z</project.build.outputTimestamp>
+        <project.build.outputTimestamp>2026-12-11T16:12:27Z</project.build.outputTimestamp>
 
-        <cucumber.version>7.34.9</cucumber.version>
-        <junit.version>5.14.5</junit.version>
+        <cucumber.version>7.20.1</cucumber.version>
+        <junit.version>5.11.4</junit.version>
         <jackson.version>2.23.0</jackson.version>
-        <assertj.version>3.27.7</assertj.version>
+        <assertj.version>3.27.3</assertj.version>
         <archunit.version>1.5.1</archunit.version>
-        <slf4j.version>2.0.20</slf4j.version>
-        <logback.version>1.6.8</logback.version>
+        <slf4j.version>2.0.16</slf4j.version>
+        <logback.version>1.5.18</logback.version>
 
-        <compiler-plugin.version>3.16.0</compiler-plugin.version>
-        <surefire.version>3.6.1</surefire.version>
-        <enforcer-plugin.version>3.7.0</enforcer-plugin.version>
-        <source-plugin.version>3.4.0</source-plugin.version>
-        <javadoc-plugin.version>3.12.0</javadoc-plugin.version>
-        <jar-plugin.version>3.5.1</jar-plugin.version>
+        <compiler-plugin.version>3.13.0</compiler-plugin.version>
+        <surefire.version>3.5.2</surefire.version>
+        <enforcer-plugin.version>3.5.0</enforcer-plugin.version>
+        <source-plugin.version>3.3.1</source-plugin.version>
+        <javadoc-plugin.version>3.11.2</javadoc-plugin.version>
+        <jar-plugin.version>3.4.2</jar-plugin.version>
         <invoker-plugin.version>3.10.1</invoker-plugin.version>
-        <spotless.version>3.12.0</spotless.version>
+        <spotless.version>2.44.2</spotless.version>
         <palantir-java-format.version>2.50.0</palantir-java-format.version>
         <cyclonedx-plugin.version>2.9.3</cyclonedx-plugin.version>
         <gpg-plugin.version>3.2.8</gpg-plugin.version>
@@ -414,3 +414,4 @@
         </profile>
     </profiles>
 </project>
+
