@@ -5,6 +5,8 @@ All notable changes to `keystoneqa-guard` are documented here. The format follow
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-11
+
 ### Added
 
 - `keystoneqa.guard.continue-on-failure` (default `false`): `true` reports failing checks as skipped instead of
