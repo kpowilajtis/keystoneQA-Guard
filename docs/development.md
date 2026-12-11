@@ -169,7 +169,7 @@ a version tag is pushed.
 
 **One-time setup** (repository owner):
 
-1. Register the namespace `eu.keystoneqa` on the [Central Portal](https://central.sonatype.com) and verify it (a DNS
+1. Register the namespace `io.github.kpowilajtis` on the [Central Portal](https://central.sonatype.com) and verify it (GitHub
    `TXT` record on `keystoneqa.eu`). Alternatively use the namespace `io.github.<user or org>`, which GitHub
    verifies, and change the `groupId` in `pom.xml` and the docs.
 2. Generate a user token on the Central Portal (*Account > Generate User Token*).
@@ -252,3 +252,4 @@ code disagree. This repository is its source; the wiki never changes it.
 - Messages are user documentation: they say what is wrong, where, and what to do, and they are covered by tests.
   When a message changes, update [troubleshooting.md](troubleshooting.md) and [checks.md](checks.md).
 - Records for configuration and values; no mutable static state (the library obeys its own rules).
+
