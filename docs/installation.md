@@ -40,7 +40,7 @@ What the dependency adds to the test classpath:
 
 ## 2. Get the artifact
 
-`keystoneqa-guard` is published to [Maven Central](https://central.sonatype.com/artifact/eu.keystoneqa/keystoneqa-guard).
+`keystoneqa-guard` is published to [Maven Central](https://central.sonatype.com/artifact/io.github.kpowilajtis/keystoneqa-guard).
 Maven and Gradle resolve it from there by default: no repository declaration, account or token is needed.
 
 - **Corporate proxy (Nexus, Artifactory).** If your builds resolve through a proxy of Maven Central, the artifact is
@@ -84,7 +84,7 @@ A complete minimal `pom.xml` for a JUnit 5 API test project:
 
     <dependencies>
         <dependency>
-            <groupId>eu.keystoneqa</groupId>
+                <groupId>io.github.kpowilajtis</groupId>
             <artifactId>keystoneqa-guard</artifactId>
             <version>0.1.0</version>
             <scope>test</scope>
@@ -145,7 +145,7 @@ JUnit BOM:
 
 <dependencies>
     <dependency>
-        <groupId>eu.keystoneqa</groupId>
+                <groupId>io.github.kpowilajtis</groupId>
         <artifactId>keystoneqa-guard</artifactId>
         <version>0.1.0</version>
         <scope>test</scope>
@@ -262,7 +262,7 @@ dependencies {
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    testImplementation("eu.keystoneqa:keystoneqa-guard:0.1.0")
+    testImplementation("io.github.kpowilajtis:keystoneqa-guard:0.1.0")
 }
 
 tasks.test {
@@ -372,7 +372,7 @@ Checklist if the guards do not appear:
 |---|---|---|
 | No `Keystone*Guard` in the output, other tests run | `-Dtest=...` without the guards, or `keystoneqa.guard.enabled=false` | Run `mvn test` without `-Dtest`, check `junit-platform.properties` |
 | No `Keystone*Guard`, and `mvn dependency:tree` does not list `keystoneqa-guard` | Dependency missing or in the wrong module | Add the dependency to the module with the tests |
-| `Could not resolve ... eu.keystoneqa:keystoneqa-guard` | Wrong version, or the proxy does not mirror Maven Central | See [section 2](#2-get-the-artifact) |
+| `Could not resolve ... io.github.kpowilajtis:keystoneqa-guard` | Wrong version, or the proxy does not mirror Maven Central | See [section 2](#2-get-the-artifact) |
 | `TestEngine with ID 'keystoneqa-guards' failed to discover tests` | Incompatible JUnit versions | Import `junit-bom`, see [section 3](#3-add-the-dependency-maven) |
 
 More problems and their exact messages are in [troubleshooting](troubleshooting.md).
@@ -504,9 +504,10 @@ unchanged.
 
 | Message | Cause | Fix |
 |---|---|---|
-| `Could not find artifact eu.keystoneqa:keystoneqa-guard:jar:...` | Wrong version, offline build, or a proxy that does not mirror Maven Central | Check the [published versions](https://central.sonatype.com/artifact/eu.keystoneqa/keystoneqa-guard) and [section 2](#2-get-the-artifact) |
+| `Could not find artifact io.github.kpowilajtis:keystoneqa-guard:jar:...` | Wrong version, offline build, or a proxy that does not mirror Maven Central | Check the [published versions](https://central.sonatype.com/artifact/io.github.kpowilajtis/keystoneqa-guard) and [section 2](#2-get-the-artifact) |
 | `UnsupportedClassVersionError ... class file version 61.0` | Tests run on a JDK older than 17 | Use JDK 17+ (`java -version`, `mvn -version`) |
 | `NoSuchMethodError` or `ClassNotFoundException` in `org.junit.platform` | Mixed JUnit Platform versions | Import `org.junit:junit-bom` ([3](#3-add-the-dependency-maven)) |
 | `The step definition checks run Cucumber, which is not on the test classpath: add the test dependency io.cucumber:cucumber-java (7.x)` | Feature files, but no Cucumber | Add `cucumber-java` ([3.1](#31-cucumber-projects)) |
 | `Declare the glue packages as cucumber.glue in src/test/resources/junit-platform.properties` | Feature files, but no glue declared | [5](#5-base-properties) |
 | `Projects with feature files must define their tag taxonomy in keystoneqa-guards.yml on the test classpath (src/test/resources)` | No rules file | [6](#6-rules-file) |
+
