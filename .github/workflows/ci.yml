@@ -33,7 +33,11 @@ jobs:
           java-version: ${{ matrix.java }}
           cache: maven
       # Unit tests, Javadoc, SBOM and the end-to-end projects in src/it.
-      - run: mvn -B -ntp verify
+      - if: matrix.java != '25'
+        run: mvn -B -ntp verify
+      # The current Palantir formatter uses javac internals that changed in JDK 25.
+      - if: matrix.java == '25'
+        run: mvn -B -ntp -Dspotless.check.skip=true verify
       - name: Upload integration-test logs
         if: failure()
         uses: actions/upload-artifact@v4

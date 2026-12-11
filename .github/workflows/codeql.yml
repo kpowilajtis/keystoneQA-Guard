@@ -10,7 +10,7 @@ on:
 
 permissions:
   contents: read
-  security-events: write
+  actions: read
 
 jobs:
   analyze:
@@ -28,3 +28,13 @@ jobs:
           build-mode: manual
       - run: mvn -B -ntp -DskipTests -Dinvoker.skip -Dmaven.javadoc.skip -Dcyclonedx.skip package
       - uses: github/codeql-action/analyze@v3
+        with:
+          output: codeql-results
+          upload: never
+          upload-database: false
+      - name: Upload CodeQL results
+        uses: actions/upload-artifact@v4
+        with:
+          name: codeql-sarif
+          path: codeql-results/*.sarif
+          if-no-files-found: error
