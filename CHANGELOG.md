@@ -5,6 +5,8 @@ All notable changes to `keystoneqa-guard` are documented here. The format follow
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-11
+
 ## [0.1.0] - 2026-12-11
 
 ### Added
@@ -104,3 +106,4 @@ All notable changes to `keystoneqa-guard` are documented here. The format follow
 
 - Publishing to the GitLab package registry, `.gitlab-ci.yml` and `ci_settings.xml`.
 - The test classes `KeystoneFeatureGuardTest` and `KeystoneArchitectureGuardTest`, replaced by the engine.
+
